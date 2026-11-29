@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 810,
-   "sha256": "7b7376c39b96d74df923a44a94dd608bea52ebe3c5cf7882fd43a75e9587007e",
-   "url": "apk/itqan-public-810.apk",
-   "notes": "زر استثناء البطارية"
+   "version": 820,
+   "sha256": "6385ac4a1514fc8798abd8cf3a58980f924f555b9b9ae397e9dade93a2349993",
+   "url": "apk/itqan-public-820.apk",
+   "notes": "زر استثناء البطارية وإصلاح التثبيت"
   },
   "ntfy": {
-   "version": 810,
-   "sha256": "b7a00fe1573bcfba5c8607aaea819beea6ab002ae45c6c0440e8b46f229af1b5",
-   "url": "apk/itqan-ntfy-810.apk",
-   "notes": "زر استثناء البطارية"
+   "version": 820,
+   "sha256": "841b703523543cec5484e39bdb2db437a2ca8d2ebb04a885ead99ef7c839fd3d",
+   "url": "apk/itqan-ntfy-820.apk",
+   "notes": "زر استثناء البطارية وإصلاح التثبيت"
   }
  }
 }
