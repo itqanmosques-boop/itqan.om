@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 830,
-   "sha256": "22a67408ac187e8a102e27dc1d89426a7e9e2277448f08b8fdf13e08e3813ea8",
-   "url": "apk/itqan-public-830.apk",
-   "notes": "التنبيهات تعمل في الوضع الصامت · نغمات افتراضية جديدة"
+   "version": 840,
+   "sha256": "68dfbd6dec0ae2437f9944f39f8ad598befebab6cc3f3cb377089b40e2b9cb2f",
+   "url": "apk/itqan-public-840.apk",
+   "notes": "شاشة متناسقة مهما كان حجم الخط أو حجم الشاشة"
   },
   "ntfy": {
-   "version": 830,
-   "sha256": "21a8f606dfbaaa16136f5ba0c85fd49628e7f2d3d4cc7489ecb9d626e4b3bcaf",
-   "url": "apk/itqan-ntfy-830.apk",
-   "notes": "التنبيهات تعمل في الوضع الصامت · نغمات افتراضية جديدة"
+   "version": 840,
+   "sha256": "4d0f65d8ce794ad26254fc3971e5413e024d305c3e82edef9b95d4dfa1f2e76b",
+   "url": "apk/itqan-ntfy-840.apk",
+   "notes": "شاشة متناسقة مهما كان حجم الخط أو حجم الشاشة"
   }
  }
 }
