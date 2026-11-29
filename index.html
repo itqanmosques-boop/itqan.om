@@ -333,7 +333,7 @@ function pickBg(k,day){var land=innerWidth>=innerHeight,all=BGS[k]||[[k,'L']];if
 
 var lastEvMin=null;
 function inAppAlerts(n,T,IQ){if(SIM)return;var nowMin=Math.floor(n.sec/60);if(lastEvMin===null){lastEvMin=nowMin;return}if(nowMin===lastEvMin)return;lastEvMin=nowMin;
- if(!window.ItqanNative||!ItqanNative.play)return;var sA=(CFG.sAd!=null&&!/fajr|extra/.test(CFG.sAd))?CFG.sAd:'iqama_8',sQ=CFG.sIq!=null?CFG.sIq:'iqama_4',sP=CFG.sPre!=null?CFG.sPre:'chime_announce',snd=null;
+ if(!window.ItqanNative||!ItqanNative.play)return;var sA=(CFG.sAd!=null&&!/fajr|extra/.test(CFG.sAd))?CFG.sAd:'chime_announce',sQ=CFG.sIq!=null?CFG.sIq:'chime_airplane',sP=CFG.sPre!=null?CFG.sPre:'chime_announce',snd=null;
  ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var iq=IQ&&IQ[k]!=null;
   if(CFG.nAd!==0&&!muted('ad',k)&&T[k]===nowMin)snd=sA;
   else if(CFG.nIq!==0&&iq&&!muted('iq',k)&&IQ[k]-(CFG.nIqPre||0)===nowMin)snd=snd||sQ;
@@ -390,7 +390,7 @@ function $(i){return document.getElementById(i)}
 function openSet(){setTimeout(function(){try{fxRefresh();upRender();fsiRender()}catch(e){}},0);var sm=$('sMethod');var _cc=countryCode(),_m=METHODS[_cc]||METHODS.XX;sm.innerHTML='<option value="auto">تلقائي حسب الدولة — '+(_m.n||'')+'</option>'+Object.keys(LBL).map(function(k){return '<option value="'+k+'">'+LBL[k]+' — '+METHODS[k].n+'</option>'}).join('');
  sm.value=CFG.method;$('sAsr').value=String(+CFG.asr||0);$('sLocMode').value=CFG.locMode;$('sName').value=loc.name||'';$('sLat').value=loc.lat;$('sLng').value=loc.lng;$('sFmt').value=CFG.fmt;$('sImg').value=CFG.img||'full';$('sOr').value=CFG.orient||'auto';
  $('sAuto').textContent='الدولة المكتشفة: '+(LBL[countryCode()]||countryCode())+' · المنطقة الزمنية: '+devTz();
- fillSel('sdAd',ADHANS.concat(IQAMAS.slice(4),CHIMES,NOSND),CFG.sAd!=null?CFG.sAd:'iqama_8');fillSel('sdIq',IQAMAS.concat(CHIMES,ADHANS,NOSND),CFG.sIq!=null?CFG.sIq:'iqama_4');fillSel('sdPre',CHIMES.concat(NOSND),CFG.sPre!=null?CFG.sPre:'chime_announce');
+ fillSel('sdAd',ADHANS.concat(IQAMAS.slice(4),CHIMES,NOSND),CFG.sAd!=null?CFG.sAd:'chime_announce');fillSel('sdIq',IQAMAS.concat(CHIMES,ADHANS,NOSND),CFG.sIq!=null?CFG.sIq:'chime_airplane');fillSel('sdPre',CHIMES.concat(NOSND),CFG.sPre!=null?CFG.sPre:'chime_announce');
  if(!CFG.ntfy){CFG.ntfy='itqan-test-'+Math.random().toString(36).slice(2,10);saveCfg()}$('monOn').value=CFG.monOn===0?'0':'1';$('monTopic').value=monTopic();simUi();
  var ast=(window.ItqanNative&&ItqanNative.autostartState)?ItqanNative.autostartState():'off';$('sAuto2').value=ast==='off'?'0':'1';if(ast==='needs_permission')$('autoHint').textContent='مفعّل، لكن ينقصه إذن "العرض فوق التطبيقات". اختر مفعّل واحفظ لفتح صفحة الإذن.';
  $('sMq').value=(CFG.mq==='pick'&&CFG.plW)?'place':(CFG.mq||'off');setTimeout(plShow,0);$('iqSrc').value=CFG.iqSrc||'server';$('nIqPre').value=CFG.nIqPre||0;$('iqErr').textContent='';
@@ -469,7 +469,7 @@ function pushAlerts(){if(!window.ItqanNative||SIM||PV)return;try{
  for(var d=0;d<14;d++){var dd=new Date(base.getTime()+d*864e5),y=dd.getUTCFullYear(),m=dd.getUTCMonth()+1,da=dd.getUTCDate(),mid0=Date.UTC(y,m-1,da)-off*3600e3,
   T=compute(y,m,da,LA,LO,M,off,isRamadan(dd)),Q=iqamaFor(T)||{};
   ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var at=function(min){return mid0+min*60000};
-   var sA=(CFG.sAd!=null&&!/fajr|extra/.test(CFG.sAd))?CFG.sAd:'iqama_8',sQ=CFG.sIq!=null?CFG.sIq:'iqama_4',sP=CFG.sPre!=null?CFG.sPre:'chime_announce';
+   var sA=(CFG.sAd!=null&&!/fajr|extra/.test(CFG.sAd))?CFG.sAd:'chime_announce',sQ=CFG.sIq!=null?CFG.sIq:'chime_airplane',sP=CFG.sPre!=null?CFG.sPre:'chime_announce';
    var mA=muted('ad',k),mQ=muted('iq',k);
    if(CFG.beep!==0&&!mQ&&Q[k]!=null)ev.push({snd:'chime_beep',t:at(Q[k]-1),title:'بعد دقيقة إقامة '+NAMES[k],text:place});
    if(CFG.nPre>0&&!mA)ev.push({snd:sP,t:at(T[k]-CFG.nPre),title:'بعد '+CFG.nPre+(CFG.nPre>2&&CFG.nPre<11?' دقائق':' دقيقة')+' أذان '+NAMES[k],text:place});
@@ -613,7 +613,7 @@ function monStart(){if(PUBLIC)return;try{var n=omanNow(),M=activeMethod(),T=comp
   +'طريقة الحساب: '+(M.n||'؟')+' · العصر '+(M.asr==2?'حنفي':'جمهور')+' · المنطقة الزمنية UTC'+(n.tz>=0?'+':'')+n.tz+'\n'
   +'المسجد: '+iqSrcTxt(useMq)+(useMq&&MQ.mid?' · رقم '+MQ.mid:'')+' · مصدر الإقامة '+(CFG.iqSrc==='manual'?'يدوي':'خادم ب')+'\n'
   +'اليوم: '+iqLine(T,IQ)+'\nالعدّاد الآن: '+document.getElementById('nextLbl').textContent+' '+document.getElementById('cd').textContent
-  +'\nالأصوات: أذان '+(CFG.sAd||'iqama_8')+' · إقامة '+(CFG.sIq||'iqama_4')+' · تنبيه قبل '+(CFG.nPre||0)+'د · صافرة قبل الإقامة '+(CFG.beep===0?'متوقفة':'مفعّلة');
+  +'\nالأصوات: أذان '+(CFG.sAd||'chime_announce')+' · إقامة '+(CFG.sIq||'chime_airplane')+' · تنبيه قبل '+(CFG.nPre||0)+'د · صافرة قبل الإقامة '+(CFG.beep===0?'متوقفة':'مفعّلة');
  monPost('ساعة إتقان · تقرير التشغيل',msg)}catch(e){monPost('⚠️ ساعة إتقان · خطأ في التقرير',String(e))}}
 
 function fxNum(v){v=String(v||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٫,]/g,'.').trim();var n=parseFloat(v);return isFinite(n)?n:NaN}
