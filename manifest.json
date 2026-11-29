@@ -1,0 +1,17 @@
+{
+ "web": null,
+ "apk": {
+  "public": {
+   "version": 800,
+   "sha256": "dcd381da2b71812a8c5b6c377600e010b7b12279309ba2a165bcdba96eea158a",
+   "url": "apk/itqan-public-800.apk",
+   "notes": "تحديثات من GitHub"
+  },
+  "ntfy": {
+   "version": 800,
+   "sha256": "82dc01d1a1db49197dac00b8a2ceb1fe60b6e5ca053fe151e96d3b4154fe2e9c",
+   "url": "apk/itqan-ntfy-800.apk",
+   "notes": "تحديثات من GitHub"
+  }
+ }
+}
