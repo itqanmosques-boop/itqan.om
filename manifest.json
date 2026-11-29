@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 820,
-   "sha256": "6385ac4a1514fc8798abd8cf3a58980f924f555b9b9ae397e9dade93a2349993",
-   "url": "apk/itqan-public-820.apk",
-   "notes": "زر استثناء البطارية وإصلاح التثبيت"
+   "version": 830,
+   "sha256": "22a67408ac187e8a102e27dc1d89426a7e9e2277448f08b8fdf13e08e3813ea8",
+   "url": "apk/itqan-public-830.apk",
+   "notes": "التنبيهات تعمل في الوضع الصامت · نغمات افتراضية جديدة"
   },
   "ntfy": {
-   "version": 820,
-   "sha256": "841b703523543cec5484e39bdb2db437a2ca8d2ebb04a885ead99ef7c839fd3d",
-   "url": "apk/itqan-ntfy-820.apk",
-   "notes": "زر استثناء البطارية وإصلاح التثبيت"
+   "version": 830,
+   "sha256": "21a8f606dfbaaa16136f5ba0c85fd49628e7f2d3d4cc7489ecb9d626e4b3bcaf",
+   "url": "apk/itqan-ntfy-830.apk",
+   "notes": "التنبيهات تعمل في الوضع الصامت · نغمات افتراضية جديدة"
   }
  }
 }
