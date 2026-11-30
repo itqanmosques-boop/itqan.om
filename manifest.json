@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 870,
-   "sha256": "ae7be24e4b77da9fec4a38e7990f610383886c48748cc7697cd9b71689627e6b",
-   "url": "apk/itqan-public-870.apk",
-   "notes": "البوكس: الوضع العمودي وإصلاح البطارية"
+   "version": 880,
+   "sha256": "57247619f6edf898b83c4b76dd02da977ededcd6506b7520a22cae7cd5efdc47",
+   "url": "apk/itqan-public-880.apk",
+   "notes": "إصلاح خطأ التحليل في البوكس · نسبة التنزيل"
   },
   "ntfy": {
-   "version": 870,
-   "sha256": "e66f15b23acf0380487489656d47075537aa33730d3e22c9743d7900f0e2316c",
-   "url": "apk/itqan-ntfy-870.apk",
-   "notes": "البوكس: الوضع العمودي وإصلاح البطارية"
+   "version": 880,
+   "sha256": "3b6c3397db247acd9055d8f7f53d2111bc451d6fcd502f023e1a22a2377977bb",
+   "url": "apk/itqan-ntfy-880.apk",
+   "notes": "إصلاح خطأ التحليل في البوكس · نسبة التنزيل"
   }
  }
 }
