@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 910,
-   "sha256": "72ced4349aa5a007128d471409b6c0408f76d1d9a34586faa9cf455ddafb6aeb",
-   "url": "apk/itqan-public-910.apk",
-   "notes": "فحص التحديث كل ساعة · تقرير البوكس أدق"
+   "version": 920,
+   "sha256": "745774d1b6d1b0b945cba51af8fec68f859695d332e66bc5f7d73314e4a95da9",
+   "url": "apk/itqan-public-920.apk",
+   "notes": "البوكس: بدل الشاشة السوداء تُفتح إعدادات الأمان"
   },
   "ntfy": {
-   "version": 910,
-   "sha256": "ca0d468be07dee3e03b0e35fdab685d989c40ce675aa34a1d3f7a28a8c4d6c6a",
-   "url": "apk/itqan-ntfy-910.apk",
-   "notes": "فحص التحديث كل ساعة · تقرير البوكس أدق"
+   "version": 920,
+   "sha256": "91cdc5236113434ea6dca1aac9d7895ecf5c2fa60b880651f5dbfb016198178e",
+   "url": "apk/itqan-ntfy-920.apk",
+   "notes": "البوكس: بدل الشاشة السوداء تُفتح إعدادات الأمان"
   }
  }
 }
