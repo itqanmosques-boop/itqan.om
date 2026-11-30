@@ -3,13 +3,24 @@
 <head>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ساعة إتقان"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0F14">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=18;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=19;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}#smMic.on{background:#E9C46A;color:#111;animation:smp 1s infinite}@keyframes smp{50%{transform:scale(1.08)}}
 #smBar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:#E9C46A;color:#111;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.4)}#smBar[hidden]{display:none}#smBar span{flex:1}#smBar button{background:none;border:0;font-size:20px;color:#111}
 #smAsk{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:60;background:#0E141B;border:1px solid #E9C46A;border-radius:18px;padding:14px;color:#F5F1E8;display:flex;flex-direction:column;gap:6px}#smAsk[hidden]{display:none}#smQ{color:#aab;font-size:14px}#smAns{font-size:17px;line-height:1.7}#smAskX{align-self:flex-start;background:none;border:0;color:#E9C46A;font-size:18px}
 #smChip{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 8px);left:50%;transform:translateX(-50%);z-index:40;background:rgba(14,20,27,.9);border:1px solid #2a9d8f;color:#8fe0d4;border-radius:999px;padding:4px 12px;font-size:13px}#smChip[hidden]{display:none}
 #smDiagBtn{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 8px);right:10px;z-index:40;background:#7a2e2e;color:#fff;border:0;border-radius:999px;padding:6px 12px;font-size:14px}#smDiagBtn[hidden]{display:none}
 .smRow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}.smRow span{flex:1;line-height:1.6}
+html.dev-tv #cpBtn{display:none}
+#cp{position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;background:rgba(5,8,12,.88)}#cp[hidden]{display:none}
+#cp .cpb{width:min(92vw,420px);background:#0E141B;border:1px solid #E9C46A;border-radius:24px;padding:18px;text-align:center;color:#F5F1E8;display:flex;flex-direction:column;gap:10px;align-items:center}
+#cpDial{position:relative;width:min(70vw,300px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(233,196,106,.5);background:radial-gradient(circle,#16202b,#0b0f14);transition:transform .15s linear}
+#cpDial i{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-style:normal;font-weight:800;color:#e76f51}
+#cpDial em{position:absolute;font-style:normal;color:#aab;font-size:13px}
+#cpArrow{position:absolute;left:50%;top:50%;width:0;height:0;transition:transform .15s linear}
+#cpArrow:before{content:"";position:absolute;left:-14px;top:-46%;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:min(30vw,125px) solid #E9C46A;transform:translateY(-100%)}
+#cpArrow:after{content:"🕌";position:absolute;left:-14px;top:calc(-1*min(36vw,150px));font-size:26px}
+#cpName{font-weight:800;color:#E9C46A;font-size:19px}#cpInfo{font-size:15px;color:#cdd}#cpHint{font-size:13px;color:#9aa}
+#cp.ok #cpDial{border-color:#2a9d8f;box-shadow:0 0 30px rgba(42,157,143,.5)}
 </style>
 <title>ساعة إتقان</title>
 <style>
@@ -184,13 +195,15 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 <div id="smChip" hidden>🕌 داخل المسجد · أصوات الساعة صامتة</div>
 <button type="button" id="smDiagBtn" hidden aria-label="تشخيص الساعة"></button>
 <div id="smDiag" class="wd" hidden><div class="wbox"><div class="whead"><b>التشخيص الذاتي</b><button class="gear" id="smDiagX" type="button" aria-label="إغلاق">✕</button></div><div class="hint" id="smDiagMsg"></div><div id="smDiagList"></div></div></div>
+<div id="cp" hidden><div class="cpb"><div style="display:flex;width:100%;justify-content:space-between;align-items:center"><b>بوصلة المسجد</b><button class="gear" id="cpX" type="button" aria-label="إخفاء البوصلة">✕</button></div>
+<div id="cpName"></div><div id="cpDial"><i>N</i><div id="cpArrow"></div></div><div id="cpInfo"></div><div id="cpHint"></div></div></div>
 <div id="pvBar" hidden><span id="pvName"></span><button type="button" id="pvClose" aria-label="إغلاق المعاينة">✕</button></div>
 <div id="updBar" hidden><span id="updTxt"></span><span id="updPb" hidden style="flex:0 0 30%;height:8px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden"><i id="updPf" style="display:block;height:100%;width:0;background:#E9C46A;transition:width .3s"></i></span><button type="button" id="updGo">تحديث</button><button type="button" id="updX" aria-label="لاحقاً">✕</button></div>
 <div id="adk" hidden><div class="adbox"><button type="button" id="adkX" aria-label="إغلاق">✕</button><div id="adkT"></div><div id="adkTm"></div><div class="adDua"></div></div></div>
 <div id="webGate" hidden><div class="gb"><b>ساعة إتقان</b><div>اضغط «ابدأ» ليعمل صوت الأذان والإقامة وتبقى الشاشة مضاءة، ويُحدَّد موقعك لحساب المواقيت.</div><div style="font-size:13px;color:#aab">يعمل الصوت والصفحة مفتوحة فقط. لإضافتها إلى الشاشة الرئيسية: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</div><button type="button" id="webGo">ابدأ</button></div></div>
 <div id="bg"></div><div id="shade"></div>
 <div id="app">
- <div class="top"><div class="place" id="place">جارٍ تحديد الموقع…</div><div style="display:flex;gap:10px;align-items:center"><div class="brand">إتقان</div><button class="gear" id="smMic" type="button" aria-label="اسأل الساعة" hidden>🎤</button><button class="gear" id="worldBtn" type="button" aria-label="مواقيت العالم"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button><button class="gear" id="gearBtn" type="button" aria-label="الإعدادات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
+ <div class="top"><div style="display:flex;gap:8px;align-items:center;min-width:0"><div class="place" id="place">جارٍ تحديد الموقع…</div><button class="gear" id="cpBtn" type="button" aria-label="بوصلة المسجد">🧭</button></div><div style="display:flex;gap:10px;align-items:center"><div class="brand">إتقان</div><button class="gear" id="smMic" type="button" aria-label="اسأل الساعة" hidden>🎤</button><button class="gear" id="worldBtn" type="button" aria-label="مواقيت العالم"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button><button class="gear" id="gearBtn" type="button" aria-label="الإعدادات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
  <div class="ring">
   <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="110" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/><circle id="arc" cx="120" cy="120" r="110" fill="none" stroke="#E9C46A" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 691" style="filter:drop-shadow(0 0 8px rgba(233,196,106,.6))"/></svg>
   <div class="c"><div class="now" id="now">--:--</div><div class="lbl" id="nextLbl"></div><div class="cd" id="cd"></div><div class="iqbig" id="iqbig"></div></div>
@@ -292,7 +305,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 </div></div>
 <div id="mq" role="dialog" aria-modal="true" aria-labelledby="mqT"><div class="box"><h3 id="mqT"></h3><div id="mqBody"></div></div></div>
 <script src="cities.js"></script>
-<script>var WEBV=18;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
+<script>var WEBV=19;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
 try{var _d=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'phone';document.documentElement.classList.add('dev-'+_d);if(_d!=='phone')document.documentElement.classList.add('big')}catch(e){}
 
 var METHODS={
@@ -799,6 +812,30 @@ document.addEventListener('DOMContentLoaded',function(){SM.big=document.document
  [['smLeave','smLeave'],['smVol','smVol'],['smVoice','smVoice']].forEach(function(p){var el=$(p[0]);if(!el)return;el.value=CFG[p[1]]===0?'0':'1';el.onchange=function(){CFG[p[1]]=+el.value;saveCfg();if(m)m.hidden=!(smOn('smVoice')&&smCanListen())}});
  var bf=$('smBufInfo');if(bf)bf.textContent='هامش الوصول المتعلَّم: '+smBuf()+' دقائق قبل الإقامة';
  setTimeout(function(){smDiag(false)},4000);setInterval(function(){smDiag(false)},5*60000);setInterval(function(){smDiag(true)},60*60000)});
+
+/* بوصلة المسجد */
+var CP={on:false,head:null,abs:false};
+function cpTarget(){var m=(PV&&MQ)||MQ||WMQ;if(!m||!isFinite(+m.lat))return null;return {n:(m.n||'المسجد'),lat:+m.lat,lon:+(m.lon!=null?m.lon:m.lng)}}
+function cpBearing(a,b,c,d){var r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return (Math.atan2(y,x)/r+360)%360}
+function cpDir(b){return ['الشمال','الشمال الشرقي','الشرق','الجنوب الشرقي','الجنوب','الجنوب الغربي','الغرب','الشمال الغربي'][Math.round(b/45)%8]}
+function cpRender(){if(!CP.on)return;var t=cpTarget();if(!t){$('cpName').textContent='لم يُحدَّد مسجد بعد';$('cpInfo').textContent='اختر مسجداً أو فعّل الموقع';return}
+ if(!loc||!isFinite(loc.lat)){$('cpName').textContent=t.n;$('cpInfo').textContent='جارٍ تحديد موقعك…';return}
+ var br=cpBearing(loc.lat,loc.lng,t.lat,t.lon),d=distKm(loc.lat,loc.lng,t.lat,t.lon);$('cpName').textContent=t.n;
+ var ds=d<1?Math.round(d*1000)+' متر':d.toFixed(d<10?1:0)+' كم';
+ if(CP.head==null){$('cpDial').style.transform='rotate(0deg)';$('cpArrow').style.transform='rotate('+br+'deg)';$('cpInfo').textContent=ds+' · باتجاه '+cpDir(br)+' ('+Math.round(br)+'°)';$('cp').classList.remove('ok');return}
+ var rel=(br-CP.head+360)%360;$('cpDial').style.transform='rotate('+(-CP.head)+'deg)';$('cpArrow').style.transform='rotate('+br+'deg)';
+ var ok=rel<12||rel>348;$('cp').classList.toggle('ok',ok);
+ $('cpInfo').textContent=ds+' · '+(ok?'أنت متجه إلى المسجد ✓':(rel<180?'استدر يميناً '+Math.round(rel)+'°':'استدر يساراً '+Math.round(360-rel)+'°'))}
+function cpScr(){try{return (screen.orientation&&screen.orientation.angle)||window.orientation||0}catch(e){return 0}}
+function cpOri(e){var h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if(e.absolute||e.type==='deviceorientationabsolute'){if(e.alpha!=null)h=(360-e.alpha)%360}else return;
+ if(h==null)return;h=(h+cpScr()+360)%360;CP.head=CP.head==null?h:(function(a,b){var df=((b-a+540)%360)-180;return (a+df*0.25+360)%360})(CP.head,h);$('cpHint').textContent='أمسك الجهاز مستوياً · البوصلة تعمل';cpRender()}
+function cpOpen(){CP.on=true;$('cp').hidden=false;CP.head=null;$('cpHint').textContent='حرّك الجهاز على شكل 8 لمعايرة البوصلة';
+ var add=function(){if('ondeviceorientationabsolute' in window)window.addEventListener('deviceorientationabsolute',cpOri);window.addEventListener('deviceorientation',cpOri)};
+ try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')add();else $('cpHint').textContent='اسمح بالوصول إلى الحركة والاتجاه لتعمل البوصلة'}).catch(add)}else add()}catch(e){add()}
+ setTimeout(function(){if(CP.on&&CP.head==null)$('cpHint').textContent='لا توجد بوصلة في هذا الجهاز · السهم يشير بالنسبة للشمال الحقيقي'},4000);
+ cpRender();clearInterval(CP.t);CP.t=setInterval(cpRender,2000)}
+function cpClose(){CP.on=false;$('cp').hidden=true;clearInterval(CP.t);window.removeEventListener('deviceorientationabsolute',cpOri);window.removeEventListener('deviceorientation',cpOri)}
+document.addEventListener('DOMContentLoaded',function(){var b=$('cpBtn');if(b)b.onclick=function(e){e.stopPropagation();cpOpen()};$('cpX').onclick=cpClose});
 </script>
 </body>
 </html>
