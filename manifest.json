@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 890,
-   "sha256": "4f2205ea6f38674aa347d36df71b1feb34359f24db916ac46c9d05ed935538c6",
-   "url": "apk/itqan-public-890.apk",
-   "notes": "تحديث تلقائي بدون تدخل"
+   "version": 900,
+   "sha256": "7f87e245b777b064370639b5c64d2f7117ea49a8ceba2a87e248f0f6aba320c8",
+   "url": "apk/itqan-public-900.apk",
+   "notes": "تحديث اختبار للتثبيت التلقائي"
   },
   "ntfy": {
-   "version": 890,
-   "sha256": "432400e7cf3773bc11c4083a6168d164331dca76acbfaa1966874c92d1b9c072",
-   "url": "apk/itqan-ntfy-890.apk",
-   "notes": "تحديث تلقائي بدون تدخل"
+   "version": 900,
+   "sha256": "06aa0ee70f4c602f2d7766278c7524515bd90d2e8bd87a40f9bd3be051ef5764",
+   "url": "apk/itqan-ntfy-900.apk",
+   "notes": "تحديث اختبار للتثبيت التلقائي"
   }
  }
 }
