@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 850,
-   "sha256": "23766ea5d36334ace581eb479eae77803cfa1e89e6a0422fcd645c053d5b9ecb",
-   "url": "apk/itqan-public-850.apk",
-   "notes": "الوضع الصامت يُسكت التنبيهات"
+   "version": 860,
+   "sha256": "83cf174abc133bd3dd867147ddbd18efbb3d9bbd3cf32338dd9ef0be75599cb0",
+   "url": "apk/itqan-public-860.apk",
+   "notes": "ذكاء: تنبيه اخرج الآن، الصوت حسب المكان، تشخيص ذاتي، مساعد صوتي"
   },
   "ntfy": {
-   "version": 850,
-   "sha256": "ef2287bea66f3de0a8a89a42f92bf3a22156c678ff8ae9d330f889cd8fe65736",
-   "url": "apk/itqan-ntfy-850.apk",
-   "notes": "الوضع الصامت يُسكت التنبيهات"
+   "version": 860,
+   "sha256": "bb9098ef7cc9cb16ecfe6e564767b8acbecdcc1d3a307870d1d1a4a5e673839a",
+   "url": "apk/itqan-ntfy-860.apk",
+   "notes": "ذكاء: تنبيه اخرج الآن، الصوت حسب المكان، تشخيص ذاتي، مساعد صوتي"
   }
  }
 }
