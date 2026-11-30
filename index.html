@@ -3,7 +3,7 @@
 <head>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ساعة إتقان"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0F14">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=11;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <title>ساعة إتقان</title>
 <style>
@@ -188,7 +188,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
   <div class="date"><b id="hijri"></b><div id="greg"></div></div>
   <div class="grid" id="grid"></div>
  </div>
- <div class="note" style="display:flex;flex-direction:column;gap:2px;align-items:center"><div id="note">الحساب: وزارة الأوقاف · الفجر 18° · العشاء 18° · +5 د للظهر والعصر والمغرب · توقيت عُمان</div><div class="sig">© adamnet AlKhusaibi</div></div>
+ <div class="note" style="display:flex;flex-direction:column;gap:2px;align-items:center"><div id="note">الحساب: وزارة الأوقاف · الفجر 18° · العشاء 18° · +5 د للظهر والعصر والمغرب · توقيت عُمان</div><div class="sig">© adamnet AlKhusaibi <span id="sigV" dir="ltr" style="opacity:.75"></span></div></div>
 </div>
 
 <div id="set" role="dialog" aria-modal="true" aria-label="الإعدادات"><div class="box">
@@ -267,12 +267,12 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
   <label for="sImg">صورة المسجد<select id="sImg"><option value="full">كاملة بحجم الشاشة</option><option value="shade">مع تظليل أسفلها</option></select></label>
   <label for="sFmt">صيغة الوقت<select id="sFmt"><option value="12">12 ساعة</option><option value="24">24 ساعة</option></select></label>
  </fieldset>
- <div class="hint" style="text-align:center">ساعة إتقان · تصميم وتطوير <span dir="ltr">adamnet AlKhusaibi</span></div>
+ <div class="hint" style="text-align:center">ساعة إتقان · تصميم وتطوير <span dir="ltr">adamnet AlKhusaibi <span class="sigV2"></span></span></div>
  <div style="display:flex;gap:10px"><button class="btn" id="saveSet" type="button" style="flex:1">حفظ</button><button class="btn sec" id="resetSet" type="button">إعادة الضبط</button></div>
 </div></div>
 <div id="mq" role="dialog" aria-modal="true" aria-labelledby="mqT"><div class="box"><h3 id="mqT"></h3><div id="mqBody"></div></div></div>
 <script src="cities.js"></script>
-<script>var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
+<script>var WEBV=11;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
 try{var _d=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'phone';document.documentElement.classList.add('dev-'+_d);if(_d!=='phone')document.documentElement.classList.add('big')}catch(e){}
 
 var METHODS={
@@ -495,6 +495,7 @@ function playHtml(n,t){stopHtml();var a=(IS_WEB&&WEBAUD)?WEBAUD:new Audio();a.sr
 var HTML_SND={chime_beep:1};if(IS_WEB){['adhan_algeria','adhan_aqsa','adhan_colombia','adhan_daghriri','adhan_madinah_fajr','adhan_makkah','adhan_qatami','adhan_qatar_amadi','adhan_qatar_fakhro','adhan_recording2','chime_airplane','chime_announce','chime_bell'].forEach(function(k){HTML_SND[k]=1})}for(var _q=1;_q<=11;_q++)HTML_SND["iqama_"+_q]=1;
 function playSnd(n){if(!n||n==='off')return;var t=trimOf(n);stopHtml();
  if(!window.ItqanNative){if(HTML_SND[n])playHtml(n,t);return}
+ if(ItqanNative.isSilent&&ItqanNative.isSilent()){var h0=document.getElementById('sdHint');if(h0)h0.textContent='الجهاز على الوضع الصامت · لا يُشغَّل الصوت';return}
  if(ItqanNative.playRange)ItqanNative.playRange(n,t.s||0,t.e||0);else ItqanNative.play(n);
  if(HTML_SND[n])setTimeout(function(){var a=(ItqanNative.position?ItqanNative.position():'0,0,0').split(',');if(a[2]!=='1'){playHtml(n,t);if(!tPoll)tPoll=setInterval(tTick,250);var h=document.getElementById('sdHint');if(h)h.textContent='شُغّل عبر المشغّل البديل · '+(ItqanNative.diag?ItqanNative.diag(n):'')}},1200)}
 var tDurMs=0,tSel='',tPoll=null,tDrag=false;
@@ -695,6 +696,11 @@ if(IS_WEB){(function(){
   startGeo()});
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(function(r){setInterval(function(){r.update()},3600000)});var rl=0;navigator.serviceWorker.addEventListener('controllerchange',function(){if(rl)return;rl=1;location.reload()})}
 })()}
+
+(function(){function vs(){var t='';try{if(window.ItqanNative&&ItqanNative.updateState){var u=JSON.parse(ItqanNative.updateState());if(u&&u.app){var a=+u.app;t='v'+Math.floor(a/100)+'.'+Math.floor(a%100/10)+(typeof WEBV!=='undefined'?'.'+(u.web||WEBV):'')}}}catch(e){}
+ if(!t)t='v'+(typeof WEBV!=='undefined'?'w'+WEBV:'web');
+ var e=document.getElementById('sigV');if(e)e.textContent='· '+t;document.querySelectorAll('.sigV2').forEach(function(x){x.textContent='· '+t})}
+ if(document.readyState!=='loading')vs();else document.addEventListener('DOMContentLoaded',vs);setTimeout(vs,3000)})();
 </script>
 </body>
 </html>
