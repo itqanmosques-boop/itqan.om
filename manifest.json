@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 860,
-   "sha256": "83cf174abc133bd3dd867147ddbd18efbb3d9bbd3cf32338dd9ef0be75599cb0",
-   "url": "apk/itqan-public-860.apk",
-   "notes": "ذكاء: تنبيه اخرج الآن، الصوت حسب المكان، تشخيص ذاتي، مساعد صوتي"
+   "version": 870,
+   "sha256": "ae7be24e4b77da9fec4a38e7990f610383886c48748cc7697cd9b71689627e6b",
+   "url": "apk/itqan-public-870.apk",
+   "notes": "البوكس: الوضع العمودي وإصلاح البطارية"
   },
   "ntfy": {
-   "version": 860,
-   "sha256": "bb9098ef7cc9cb16ecfe6e564767b8acbecdcc1d3a307870d1d1a4a5e673839a",
-   "url": "apk/itqan-ntfy-860.apk",
-   "notes": "ذكاء: تنبيه اخرج الآن، الصوت حسب المكان، تشخيص ذاتي، مساعد صوتي"
+   "version": 870,
+   "sha256": "e66f15b23acf0380487489656d47075537aa33730d3e22c9743d7900f0e2316c",
+   "url": "apk/itqan-ntfy-870.apk",
+   "notes": "البوكس: الوضع العمودي وإصلاح البطارية"
   }
  }
 }
