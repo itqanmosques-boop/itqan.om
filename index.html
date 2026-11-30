@@ -3,7 +3,7 @@
 <head>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ساعة إتقان"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0F14">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=13;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=18;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}#smMic.on{background:#E9C46A;color:#111;animation:smp 1s infinite}@keyframes smp{50%{transform:scale(1.08)}}
 #smBar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:#E9C46A;color:#111;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.4)}#smBar[hidden]{display:none}#smBar span{flex:1}#smBar button{background:none;border:0;font-size:20px;color:#111}
 #smAsk{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:60;background:#0E141B;border:1px solid #E9C46A;border-radius:18px;padding:14px;color:#F5F1E8;display:flex;flex-direction:column;gap:6px}#smAsk[hidden]{display:none}#smQ{color:#aab;font-size:14px}#smAns{font-size:17px;line-height:1.7}#smAskX{align-self:flex-start;background:none;border:0;color:#E9C46A;font-size:18px}
@@ -185,7 +185,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 <button type="button" id="smDiagBtn" hidden aria-label="تشخيص الساعة"></button>
 <div id="smDiag" class="wd" hidden><div class="wbox"><div class="whead"><b>التشخيص الذاتي</b><button class="gear" id="smDiagX" type="button" aria-label="إغلاق">✕</button></div><div class="hint" id="smDiagMsg"></div><div id="smDiagList"></div></div></div>
 <div id="pvBar" hidden><span id="pvName"></span><button type="button" id="pvClose" aria-label="إغلاق المعاينة">✕</button></div>
-<div id="updBar" hidden><span id="updTxt"></span><button type="button" id="updGo">تحديث</button><button type="button" id="updX" aria-label="لاحقاً">✕</button></div>
+<div id="updBar" hidden><span id="updTxt"></span><span id="updPb" hidden style="flex:0 0 30%;height:8px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden"><i id="updPf" style="display:block;height:100%;width:0;background:#E9C46A;transition:width .3s"></i></span><button type="button" id="updGo">تحديث</button><button type="button" id="updX" aria-label="لاحقاً">✕</button></div>
 <div id="adk" hidden><div class="adbox"><button type="button" id="adkX" aria-label="إغلاق">✕</button><div id="adkT"></div><div id="adkTm"></div><div class="adDua"></div></div></div>
 <div id="webGate" hidden><div class="gb"><b>ساعة إتقان</b><div>اضغط «ابدأ» ليعمل صوت الأذان والإقامة وتبقى الشاشة مضاءة، ويُحدَّد موقعك لحساب المواقيت.</div><div style="font-size:13px;color:#aab">يعمل الصوت والصفحة مفتوحة فقط. لإضافتها إلى الشاشة الرئيسية: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</div><button type="button" id="webGo">ابدأ</button></div></div>
 <div id="bg"></div><div id="shade"></div>
@@ -292,7 +292,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 </div></div>
 <div id="mq" role="dialog" aria-modal="true" aria-labelledby="mqT"><div class="box"><h3 id="mqT"></h3><div id="mqBody"></div></div></div>
 <script src="cities.js"></script>
-<script>var WEBV=13;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
+<script>var WEBV=18;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
 try{var _d=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'phone';document.documentElement.classList.add('dev-'+_d);if(_d!=='phone')document.documentElement.classList.add('big')}catch(e){}
 
 var METHODS={
@@ -393,14 +393,14 @@ function tick(){
  document.getElementById('hijri').textContent=hij;
  try{document.getElementById('greg').textContent=new Intl.DateTimeFormat('ar-OM',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(n.date)}catch(e){}
  document.getElementById('note').textContent='الحساب: '+M.n+(M.manual?' · مضبوط يدوياً':(M.v?' · مُتحقَّق منه':' · تقريبي'))+(M.asr===2?' · العصر حنفي':'')+' · '+(n.tz>=0?'UTC+':'UTC')+n.tz;
- document.getElementById('place').textContent=farMq?((loc.name||'موقعك')+' · بعيد عن المسجد'):(CFG.mq==='near'&&!MQ&&mqErr?(loc.name||'موقعك')+' · لا مسجد قريب':useMq?mqLabel(MQ):loc.name)||(loc.lat.toFixed(3)+'، '+loc.lng.toFixed(3));
+ document.getElementById('place').textContent=farMq?((loc.name||'موقعك')+' · بعيد عن المسجد'):(CFG.mq==='near'&&!MQ&&WMQ?WMQ.n+' · أذان فقط':CFG.mq==='near'&&!MQ&&mqErr?(loc.name||'موقعك')+' · لا مسجد قريب':useMq?mqLabel(MQ):loc.name)||(loc.lat.toFixed(3)+'، '+loc.lng.toFixed(3));
 }
 function isRamadan(d){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',month:'numeric'}).format(d)==='9'}catch(e){return false}}
 window.onNativeLocation=function(lat,lng,name,cc){if(typeof CFG!=='undefined'&&CFG.locMode==='manual'){loc.cc=cc||loc.cc;return}var moved=!isFinite(loc.lat)||distKm(loc.lat,loc.lng,lat,lng)>1;loc={lat:lat,lng:lng,name:name||(moved?'':loc.name),cc:cc||(moved?'':loc.cc),gps:1};var nearMv=!isFinite(window.__nqLa)||distKm(window.__nqLa,window.__nqLo,lat,lng)>0.15;if(CFG.mq==='near'&&(moved||(nearMv&&Date.now()-(window.__nqT||0)>60000))){window.__nqLa=lat;window.__nqLo=lng;window.__nqT=Date.now();setTimeout(refreshMq,500)}try{localStorage.setItem('itqan.loc',JSON.stringify(loc))}catch(e){}tick()};
 
 var CFG={method:'auto',asr:0,locMode:'auto',fmt:'12',adj:{}};
 try{var c=JSON.parse(localStorage.getItem('itqan.cfg')||'null');if(c)for(var k in c)CFG[k]=c[k]}catch(e){}
-if(CFG.mq==null)CFG.mq='near';CFG.monOn=0;if(PUBLIC)CFG.monOn=0;
+if(CFG.mq==null)CFG.mq='near';if(PUBLIC)CFG.monOn=0;
 try{if(window.ItqanNative&&ItqanNative.orient&&CFG.orient)ItqanNative.orient(CFG.orient)}catch(e){}
 CFG.nPre=0;CFG.nIqPre=0;
 if(CFG.methodV!==2){CFG.method='auto';CFG.asr=0;CFG.methodV=2;try{localStorage.setItem('itqan.cfg',JSON.stringify(CFG))}catch(e){}}
@@ -442,14 +442,15 @@ function distKm(a,b,c,d){var R=6371,x=rad(c-a),y=rad(d-b),h=Math.sin(x/2)*Math.s
 function apiQ(body){return fetch(API+'/s/q',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(r.status===404)return {none:1};if(!r.ok)throw new Error('http '+r.status);return r.json()})}
 function mqLabel(x){return x?((x.kind&&x.n&&x.n.indexOf(x.kind)!==0?x.kind+' ':'')+(x.n||'')):''}
 function setMq(x){if(PV){PV.saved=x;return}MQ=x;try{localStorage.setItem('itqan.mq',JSON.stringify(x))}catch(e){}tick();pushAlerts()}
-function refreshMq(){if(PV)return;mqErr='';if(!CFG.mq||CFG.mq==='off')return;
+var WMQ=null;function wmqFind(){var R=[1000,3000,5000],i=0;(function st(){rpc('osm_near',{lat:loc.lat,lon:loc.lng,r_m:R[i]}).then(function(a){if(!a||!a.length){if(++i<R.length)return st();WMQ=null;mqErr='لا مسجد ضمن 5 كم';tick();return}var x=a[0];WMQ={n:x.name||('مسجد '+(x.area||'')),lat:x.lat,lon:x.lon,area:x.area,d:x.dist_m,osm:x.osm_id};mqErr='';tick()}).catch(function(){WMQ=null;mqErr='لا مسجد ضمن 5 كم';tick()})})()}
+function refreshMq(){if(PV)return;mqErr='';if(CFG.mq!=='near')WMQ=null;if(!CFG.mq||CFG.mq==='off')return;
  if(CFG.mq==='pick'&&CFG.mid){apiQ({mid:CFG.mid}).then(function(j){if(j&&j.item)setMq(j.item);else{MQ=null;mqErr='مسجدك لم تُضبط إقامته بعد';tick()}}).catch(function(){mqErr='لا اتصال بالخادم · آخر نسخة محفوظة'});return}
  if(!loc.gps&&CFG.locMode!=='manual')return;
  var radii=[1000,2000],ri=0;
  (function step(){fetch(API+'/mosques?lat='+loc.lat+'&lon='+loc.lng+'&r='+radii[ri]).then(function(r){return r.json()}).then(function(j){var it=(j&&j.items)||[];
-  if(!it.length){if(++ri<radii.length)return step();return apiQ({lat:loc.lat,lon:loc.lng,r:5}).then(function(j2){var L=(j2&&j2.items)||[];if(!L.length){MQ=null;mqErr='لا مسجد ضمن 5 كم';tick();return}var b2=null,d2=1e9;L.forEach(function(x){var d=distKm(loc.lat,loc.lng,+x.lat,+x.lon);if(d<d2){d2=d;b2=x}});if(MQ&&MQ.mid===b2.mid)return;CFG.mid=b2.mid;saveCfg();setMq(b2)})}
+  if(!it.length){if(++ri<radii.length)return step();return apiQ({lat:loc.lat,lon:loc.lng,r:5}).then(function(j2){var L=(j2&&j2.items)||[];if(!L.length){MQ=null;return wmqFind()}var b2=null,d2=1e9;L.forEach(function(x){var d=distKm(loc.lat,loc.lng,+x.lat,+x.lon);if(d<d2){d2=d;b2=x}});WMQ=null;if(MQ&&MQ.mid===b2.mid)return;CFG.mid=b2.mid;saveCfg();setMq(b2)})}
   var best=null,bd=1e9;it.forEach(function(x){var d=distKm(loc.lat,loc.lng,+x.lat,+x.lon);if(d<bd){bd=d;best=x}});
-  if(MQ&&MQ.mid===best.id&&CFG.mid===best.id)return;useMosque(best)}).catch(function(){mqErr='لا اتصال بالخادم · آخر نسخة محفوظة'})})()}
+  WMQ=null;if(MQ&&MQ.mid===best.id&&CFG.mid===best.id)return;useMosque(best)}).catch(function(){mqErr='لا اتصال بالخادم · آخر نسخة محفوظة'})})()}
 function mosqueName(x){var n=x.label||x.name||'';return /^(مسجد|جامع)/.test(n)?n:('مسجد '+n)}
 function useMosque(x){CFG.mid=x.id;saveCfg();
  if(x.settings_version>1)apiQ({mid:x.id}).then(function(j){if(j&&j.item)setMq(j.item)}).catch(function(){});
@@ -565,7 +566,7 @@ var SIMX=365/7;
 function nowMs(){return SIM?SIM.v0+(Date.now()-SIM.r0)*SIMX:Date.now()}
 function monTopic(){var t=(CFG.monTopic||'itqan-test-98221');return /^[A-Za-z0-9_-]{6,64}$/.test(t)?t:'itqan-test-98221'}
 function monCfg(){if(window.ItqanNative&&ItqanNative.monConfig)ItqanNative.monConfig(CFG.monOn!==0,monTopic())}
-function monPost(title,msg){return;if(PUBLIC)return;if(CFG.monOn===0)return;if(window.ItqanNative&&ItqanNative.monPost)return ItqanNative.monPost(title,msg);
+function monPost(title,msg){if(PUBLIC)return;if(CFG.monOn===0)return;if(window.ItqanNative&&ItqanNative.monPost)return ItqanNative.monPost(title,msg);
  try{fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:monTopic(),title:title,message:msg,tags:['mosque']})})}catch(e){}}
 function hm(m){m=((Math.floor(m)%1440)+1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)}
 var MON={shown:Date.now(),lbl:null,day:null,ev:[],bad:[],lastReal:0,lastPulse:0,stats:{days:0,ev:0,bad:0}};
@@ -627,7 +628,7 @@ function wMosques(){var cc=$('wCc').value,c=(WCITIES[cc]||[])[+$('wCity').value]
 document.addEventListener('DOMContentLoaded',function(){$('worldBtn').onclick=wOpen;$('wClose').onclick=function(){$('world').hidden=true};$('wCc').onchange=wCities;$('wCity').onchange=function(){W.mq=null;$('wMq').innerHTML='';$('wMqMsg').textContent='';wShow()};$('wMqBtn').onclick=wMosques;setInterval(function(){if(!$('world').hidden)wShow()},30000)});
 
 var DEVN={phone:'هاتف',tablet:'تابلت',tv:'تلفاز/بوكس'};
-function monStart(){return;if(PUBLIC)return;try{var n=omanNow(),M=activeMethod(),T=compute(n.y,n.m,n.d,loc.lat,loc.lng,M,n.tz,isRamadan(n.date)),dev=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'';
+function monStart(){if(PUBLIC)return;try{var n=omanNow(),M=activeMethod(),T=compute(n.y,n.m,n.d,loc.lat,loc.lng,M,n.tz,isRamadan(n.date)),dev=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'';
  var useMq=CFG.mq&&CFG.mq!=='off'&&MQ;if(useMq){var lt=+MQ.lat,lo=+MQ.lon;T=compute(n.y,n.m,n.d,lt,lo,M,n.tz,isRamadan(n.date))}
  var msg='فُتحت الساعة '+new Date().toLocaleTimeString('ar-OM')+' · '+(DEVN[dev]||'متصفح')+' · الاتجاه '+(innerWidth>innerHeight?'أفقي':'عمودي')+' '+innerWidth+'×'+innerHeight+'\n'
   +((window.ItqanNative&&ItqanNative.diag)?ItqanNative.diag()+'\n':'')
@@ -674,7 +675,12 @@ function mqbOpen(){var c=loc.gps?{lat:loc.lat,lon:loc.lng}:(MQ?{lat:+MQ.lat,lon:
   it.forEach(function(x){var b=document.createElement('button');b.type='button';var d=distKm(c.lat,c.lon,+x.lat,+x.lon);
    b.innerHTML='<div><b></b><small></small></div><span></span>';b.querySelector('b').textContent=(x.n||'مسجد')+(cur&&cur.mid===x.mid?' ✓':'');
    b.querySelector('small').textContent=(d<1?Math.round(d*1000)+' م':d.toFixed(1)+' كم');b.querySelector('span').textContent=iqNext(x);
-   b.onclick=function(){pvStart(x)};$('mqbList').appendChild(b)})}).catch(function(){$('mqbMsg').textContent='لا اتصال بالخادم'})})()}
+   b.onclick=function(){pvStart(x)};$('mqbList').appendChild(b)});
+  rpc('osm_near',{lat:c.lat,lon:c.lon,r_m:it.length?1000:3000}).then(function(a){a=(a||[]).filter(function(w){return !it.some(function(x){return distKm(+x.lat,+x.lon,w.lat,w.lon)<0.08})});if(!a.length){if(!it.length)$('mqbMsg').textContent='لا توجد مساجد قريبة';return}
+   var h=document.createElement('div');h.className='hint';h.style.marginTop='10px';h.textContent='مساجد أخرى من خريطة العالم ('+a.length+') · أذان فقط بدون إقامة مضبوطة';$('mqbList').appendChild(h);if(!it.length)$('mqbMsg').textContent=a.length+' مسجداً قريباً من خريطة العالم';
+   a.forEach(function(w){var b=document.createElement('button');b.type='button';b.style.opacity='.85';b.innerHTML='<div><b></b><small></small></div><span></span>';b.querySelector('b').textContent=w.name||('مسجد '+(w.area||''));b.querySelector('small').textContent=(w.dist_m<1000?Math.round(w.dist_m)+' م':(w.dist_m/1000).toFixed(1)+' كم')+(w.area?' · '+w.area:'');b.querySelector('span').textContent='🗺️';
+    b.onclick=function(){var u='https://www.openstreetmap.org/?mlat='+w.lat+'&mlon='+w.lon+'#map=18/'+w.lat+'/'+w.lon;try{if(window.ItqanNative&&ItqanNative.openExternal)ItqanNative.openExternal(u);else window.open(u,'_blank')}catch(e){}};$('mqbList').appendChild(b)})}).catch(function(){})
+  }).catch(function(){$('mqbMsg').textContent='لا اتصال بالخادم'})})()}
 function pvStart(x){if(!PV)PV={saved:MQ};MQ=x;$('mqb').hidden=true;$('pvName').textContent='عرض مؤقت: '+(x.n||'مسجد')+' · لا يُحفظ';$('pvBar').hidden=false;document.body.classList.add('pv');var pl=document.getElementById('place');if(pl)pl.textContent=x.n||'';tick()}
 function pvEnd(){if(!PV)return;MQ=PV.saved;PV=null;$('pvBar').hidden=true;document.body.classList.remove('pv');var pl=document.getElementById('place');if(pl&&MQ)pl.textContent=MQ.n||pl.textContent;tick()}
 document.addEventListener('DOMContentLoaded',function(){var pl=document.getElementById('place');if(pl)pl.addEventListener('click',mqbOpen);$('mqbClose').onclick=function(){$('mqb').hidden=true};$('pvClose').onclick=pvEnd});
@@ -683,12 +689,12 @@ function upState(){try{return JSON.parse(ItqanNative.updateState())}catch(e){ret
 function upRender(){var u=upState(),el=$('upInfo');if(!u){if(el)el.textContent='التحديث يعمل داخل التطبيق على الجهاز فقط';return}
  var vn=function(c){return (Math.floor(c/100))+'.'+(Math.floor(c/10)%10)};
  var t='التطبيق '+vn(u.app)+' · الواجهة رقم '+u.web+(u.web>u.bundled?' (محدّثة من الإنترنت)':'')+(u.checked?' · آخر فحص '+new Date(u.checked).toLocaleString('ar-OM'):'')+(u.err?' · تعذّر الفحص':'');
- if(u.install)t+='\nالتثبيت: '+({downloading:'جارٍ التنزيل',installing:'جارٍ التجهيز','waiting for approval':'بانتظار ضغطك على «تثبيت»',done:'اكتمل'}[u.install]||u.install.replace('downloading','جارٍ التنزيل'));
+ if(u.install)t+='\nالتثبيت: '+({downloading:'جارٍ التنزيل',installing:'جارٍ التجهيز','waiting for approval':'بانتظار ضغطك على «تثبيت»','need unknown sources':'فعّل «مصادر غير معروفة» لساعة إتقان من إعدادات الأمان ثم أعد المحاولة',done:'اكتمل'}[u.install]||u.install.replace('downloading','جارٍ التنزيل'));
  if(el)el.textContent=t;var has=u.apk&&u.apk.version>u.app;if($('upApk')){$('upApk').hidden=!has;if(has)$('upApk').textContent='تحديث التطبيق إلى '+vn(u.apk.version)}
- var bar=$('updBar');if(bar){var dis=+(localStorage.getItem('itqan.updx')||0);bar.hidden=!(has&&dis!==u.apk.version);if(has)$('updTxt').textContent='يتوفر تحديث للتطبيق '+vn(u.apk.version)+(u.apk.notes?' · '+u.apk.notes:'')}}
-document.addEventListener('DOMContentLoaded',function(){if(!$('upCheck'))return;
+ var bar=$('updBar');if(bar){var dis=+(localStorage.getItem('itqan.updx')||0);if(!(goP&&!$('updPb').hidden)){bar.hidden=!(has&&dis!==u.apk.version);if(has)$('updTxt').textContent='يتوفر تحديث للتطبيق '+vn(u.apk.version)+(u.apk.notes?' · '+u.apk.notes:'')}}}
+var goP=null;document.addEventListener('DOMContentLoaded',function(){if(!$('upCheck'))return;
  $('upCheck').onclick=function(){if(window.ItqanNative&&ItqanNative.checkUpdate){ItqanNative.checkUpdate();$('upInfo').textContent='جارٍ الفحص…';setTimeout(upRender,6000)}};
- var goT=0,go=function(){if(Date.now()-goT<60000)return;goT=Date.now();if(window.ItqanNative&&ItqanNative.installApk){ItqanNative.installApk();setTimeout(upRender,1500)}};$('upApk').onclick=go;$('updGo').onclick=go;
+ var goT=0,go=function(){if(Date.now()-goT<60000)return;goT=Date.now();if(window.ItqanNative&&ItqanNative.installApk){ItqanNative.installApk();$('updBar').hidden=false;$('updGo').disabled=true;$('updTxt').textContent='جارٍ التنزيل… 0%';$('updPb').hidden=false;$('updPf').style.width='0%';clearInterval(goP);goP=setInterval(function(){var u=upState()||{},st=String(u.install||''),m=st.match(/(\d+)%/);if(m){$('updPf').style.width=m[1]+'%';$('updTxt').textContent='جارٍ التنزيل… '+m[1]+'%'}else if(st==='installing'){$('updPf').style.width='100%';$('updTxt').textContent='اكتمل التنزيل · جارٍ تجهيز التثبيت…'}else if(st==='waiting for approval'){$('updTxt').textContent='اضغط «تثبيت» في نافذة النظام'}else if(st==='need unknown sources'){$('updTxt').textContent='مرة واحدة فقط: في إعدادات الجهاز افتح «الأمان والقيود» ← «مصادر غير معروفة» وفعّل «ساعة إتقان»، ثم ارجع واضغط «تحديث»';$('updGo').disabled=false;goT=0;$('updPb').hidden=true;clearInterval(goP)}else if(st==='done'){$('updTxt').textContent='اكتمل التحديث ✓';clearInterval(goP)}else if(st.indexOf('error')===0){$('updTxt').textContent='تعذّر التحديث: '+st.slice(6)+' · اضغط «تحديث» للمحاولة مجدداً';$('updGo').disabled=false;goT=0;$('updPb').hidden=true;clearInterval(goP)}},500)}};$('upApk').onclick=go;$('updGo').onclick=go;
  $('updX').onclick=function(){var u=upState();if(u&&u.apk)localStorage.setItem('itqan.updx',u.apk.version);$('updBar').hidden=true};
  setInterval(upRender,15000);setTimeout(upRender,2500)});
 
