@@ -3,7 +3,7 @@
 <head>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ساعة إتقان"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0F14">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=11;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=12;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <title>ساعة إتقان</title>
 <style>
@@ -199,7 +199,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
   <div class="hint" id="sAuto"></div>
  </fieldset>
  <fieldset><legend>المسجد والإقامة (خادم ب)</legend>
-  <label for="sMq">المصدر<select id="sMq"><option value="off">بدون إقامة</option><option value="near">تلقائي (أقرب مسجد 350 م)</option><option value="pick">مسجد أختاره</option><option value="place">يدوي: المحافظة ثم الولاية ثم المسجد</option></select></label>
+  <label for="sMq">المصدر<select id="sMq"><option value="off">بدون إقامة</option><option value="near">تلقائي (أقرب مسجد)</option><option value="pick">مسجد أختاره</option><option value="place">يدوي: المحافظة ثم الولاية ثم المسجد</option></select></label>
   <div id="plBox" style="display:none;flex-direction:column;gap:8px"><label for="plG">المحافظة<select id="plG"><option value="">…</option></select></label><label for="plW">الولاية<select id="plW"><option value="">اختر المحافظة أولاً</option></select></label><label for="plM">المسجد<select id="plM"><option value="">اختر الولاية أولاً</option></select></label><div class="hint" id="plInfo"></div></div>
   <button class="btn sec" id="findMq" type="button">ابحث عن المساجد القريبة</button>
   <div id="mList" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -272,7 +272,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 </div></div>
 <div id="mq" role="dialog" aria-modal="true" aria-labelledby="mqT"><div class="box"><h3 id="mqT"></h3><div id="mqBody"></div></div></div>
 <script src="cities.js"></script>
-<script>var WEBV=11;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
+<script>var WEBV=12;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
 try{var _d=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'phone';document.documentElement.classList.add('dev-'+_d);if(_d!=='phone')document.documentElement.classList.add('big')}catch(e){}
 
 var METHODS={
@@ -376,7 +376,7 @@ function tick(){
  document.getElementById('place').textContent=farMq?((loc.name||'موقعك')+' · بعيد عن المسجد'):(CFG.mq==='near'&&!MQ&&mqErr?(loc.name||'موقعك')+' · لا مسجد قريب':useMq?mqLabel(MQ):loc.name)||(loc.lat.toFixed(3)+'، '+loc.lng.toFixed(3));
 }
 function isRamadan(d){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',month:'numeric'}).format(d)==='9'}catch(e){return false}}
-window.onNativeLocation=function(lat,lng,name,cc){if(typeof CFG!=='undefined'&&CFG.locMode==='manual'){loc.cc=cc||loc.cc;return}var moved=!isFinite(loc.lat)||distKm(loc.lat,loc.lng,lat,lng)>1;loc={lat:lat,lng:lng,name:name||(moved?'':loc.name),cc:cc||(moved?'':loc.cc),gps:1};if(moved&&CFG.mq==='near')setTimeout(refreshMq,500);try{localStorage.setItem('itqan.loc',JSON.stringify(loc))}catch(e){}tick()};
+window.onNativeLocation=function(lat,lng,name,cc){if(typeof CFG!=='undefined'&&CFG.locMode==='manual'){loc.cc=cc||loc.cc;return}var moved=!isFinite(loc.lat)||distKm(loc.lat,loc.lng,lat,lng)>1;loc={lat:lat,lng:lng,name:name||(moved?'':loc.name),cc:cc||(moved?'':loc.cc),gps:1};var nearMv=!isFinite(window.__nqLa)||distKm(window.__nqLa,window.__nqLo,lat,lng)>0.15;if(CFG.mq==='near'&&(moved||(nearMv&&Date.now()-(window.__nqT||0)>60000))){window.__nqLa=lat;window.__nqLo=lng;window.__nqT=Date.now();setTimeout(refreshMq,500)}try{localStorage.setItem('itqan.loc',JSON.stringify(loc))}catch(e){}tick()};
 
 var CFG={method:'auto',asr:0,locMode:'auto',fmt:'12',adj:{}};
 try{var c=JSON.parse(localStorage.getItem('itqan.cfg')||'null');if(c)for(var k in c)CFG[k]=c[k]}catch(e){}
@@ -425,11 +425,11 @@ function setMq(x){if(PV){PV.saved=x;return}MQ=x;try{localStorage.setItem('itqan.
 function refreshMq(){if(PV)return;mqErr='';if(!CFG.mq||CFG.mq==='off')return;
  if(CFG.mq==='pick'&&CFG.mid){apiQ({mid:CFG.mid}).then(function(j){if(j&&j.item)setMq(j.item);else{MQ=null;mqErr='مسجدك لم تُضبط إقامته بعد';tick()}}).catch(function(){mqErr='لا اتصال بالخادم · آخر نسخة محفوظة'});return}
  if(!loc.gps&&CFG.locMode!=='manual')return;
- fetch(API+'/mosques?lat='+loc.lat+'&lon='+loc.lng+'&r=350').then(function(r){return r.json()}).then(function(j){var it=(j&&j.items)||[];
-  if(!it.length){MQ=null;mqErr='لا مسجد ضمن 350 متراً';tick();return}
-  if(it.length===1)return useMosque(it[0]);
-  var key=it.map(function(x){return x.id}).join(',');if(CFG.mqAsked===key&&CFG.mid&&it.some(function(x){return x.id===CFG.mid}))return useMosque(it.filter(function(x){return x.id===CFG.mid})[0]);
-  CFG.mqAsked=key;saveCfg();chooseMosque(it)}).catch(function(){mqErr='لا اتصال بالخادم · آخر نسخة محفوظة'})}
+ var radii=[1000,2000],ri=0;
+ (function step(){fetch(API+'/mosques?lat='+loc.lat+'&lon='+loc.lng+'&r='+radii[ri]).then(function(r){return r.json()}).then(function(j){var it=(j&&j.items)||[];
+  if(!it.length){if(++ri<radii.length)return step();return apiQ({lat:loc.lat,lon:loc.lng,r:5}).then(function(j2){var L=(j2&&j2.items)||[];if(!L.length){MQ=null;mqErr='لا مسجد ضمن 5 كم';tick();return}var b2=null,d2=1e9;L.forEach(function(x){var d=distKm(loc.lat,loc.lng,+x.lat,+x.lon);if(d<d2){d2=d;b2=x}});if(MQ&&MQ.mid===b2.mid)return;CFG.mid=b2.mid;saveCfg();setMq(b2)})}
+  var best=null,bd=1e9;it.forEach(function(x){var d=distKm(loc.lat,loc.lng,+x.lat,+x.lon);if(d<bd){bd=d;best=x}});
+  if(MQ&&MQ.mid===best.id&&CFG.mid===best.id)return;useMosque(best)}).catch(function(){mqErr='لا اتصال بالخادم · آخر نسخة محفوظة'})})()}
 function mosqueName(x){var n=x.label||x.name||'';return /^(مسجد|جامع)/.test(n)?n:('مسجد '+n)}
 function useMosque(x){CFG.mid=x.id;saveCfg();
  if(x.settings_version>1)apiQ({mid:x.id}).then(function(j){if(j&&j.item)setMq(j.item)}).catch(function(){});
@@ -648,12 +648,13 @@ function iqNext(rec){var n=omanNow(),M=activeMethod(),T=compute(n.y,n.m,n.d,+rec
  return IQ.fajr!=null?'إقامة الفجر '+fmtClock(IQ.fajr):'—'}
 function fmtClock(m){m=((Math.round(m)%1440)+1440)%1440;var h=Math.floor(m/60);return CFG.fmt==='24'?p2(h)+':'+p2(m%60):p2(h%12||12)+':'+p2(m%60)+(h<12?' ص':' م')}
 function mqbOpen(){var c=loc.gps?{lat:loc.lat,lon:loc.lng}:(MQ?{lat:+MQ.lat,lon:+MQ.lon}:{lat:loc.lat,lon:loc.lng});$('mqb').hidden=false;$('mqbList').innerHTML='';$('mqbMsg').textContent='جارٍ البحث عن المساجد القريبة…';
- apiQ({lat:c.lat,lon:c.lon,r:5}).then(function(j){var it=(j&&j.items)||[];var cur=(PV&&MQ)||MQ;
-  $('mqbMsg').textContent=it.length?(it.length+' مسجداً ضُبطت إقامتها ضمن 5 كم · اضغط مسجداً لعرض ساعته'):'لا توجد مساجد مضبوطة الإقامة ضمن 5 كم';
+ var RR=[1,3,5],rk=0;(function q(){apiQ({lat:c.lat,lon:c.lon,r:RR[rk]}).then(function(j){var it=(j&&j.items)||[];if(!it.length&&++rk<RR.length)return q();var cur=(PV&&MQ)||MQ;
+  it.sort(function(a,b){return distKm(c.lat,c.lon,+a.lat,+a.lon)-distKm(c.lat,c.lon,+b.lat,+b.lon)});var rr=RR[Math.min(rk,RR.length-1)];
+  $('mqbMsg').textContent=it.length?(it.length+' مسجداً ضُبطت إقامتها ضمن '+rr+' كم · الأقرب أولاً · اضغط مسجداً لعرض ساعته'):'لا توجد مساجد مضبوطة الإقامة ضمن 5 كم';
   it.forEach(function(x){var b=document.createElement('button');b.type='button';var d=distKm(c.lat,c.lon,+x.lat,+x.lon);
    b.innerHTML='<div><b></b><small></small></div><span></span>';b.querySelector('b').textContent=(x.n||'مسجد')+(cur&&cur.mid===x.mid?' ✓':'');
    b.querySelector('small').textContent=(d<1?Math.round(d*1000)+' م':d.toFixed(1)+' كم');b.querySelector('span').textContent=iqNext(x);
-   b.onclick=function(){pvStart(x)};$('mqbList').appendChild(b)})}).catch(function(){$('mqbMsg').textContent='لا اتصال بالخادم'})}
+   b.onclick=function(){pvStart(x)};$('mqbList').appendChild(b)})}).catch(function(){$('mqbMsg').textContent='لا اتصال بالخادم'})})()}
 function pvStart(x){if(!PV)PV={saved:MQ};MQ=x;$('mqb').hidden=true;$('pvName').textContent='عرض مؤقت: '+(x.n||'مسجد')+' · لا يُحفظ';$('pvBar').hidden=false;document.body.classList.add('pv');var pl=document.getElementById('place');if(pl)pl.textContent=x.n||'';tick()}
 function pvEnd(){if(!PV)return;MQ=PV.saved;PV=null;$('pvBar').hidden=true;document.body.classList.remove('pv');var pl=document.getElementById('place');if(pl&&MQ)pl.textContent=MQ.n||pl.textContent;tick()}
 document.addEventListener('DOMContentLoaded',function(){var pl=document.getElementById('place');if(pl)pl.addEventListener('click',mqbOpen);$('mqbClose').onclick=function(){$('mqb').hidden=true};$('pvClose').onclick=pvEnd});
