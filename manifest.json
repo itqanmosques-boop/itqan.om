@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 930,
-   "sha256": "f080d2c6344856ee91902aef2787a0fda9572336462140f1b30058f7eb12ec3e",
-   "url": "apk/itqan-public-930.apk",
-   "notes": "بوصلة المسجد ومساجد العالم مضمّنة"
+   "version": 940,
+   "sha256": "9da6072a8f06adedeac5dce3c69943cda35fef9ba694ea975ac2dcc7956e1a3d",
+   "url": "apk/itqan-public-940.apk",
+   "notes": "معرّف ثابت للجهاز لعدّ أدق"
   },
   "ntfy": {
-   "version": 930,
-   "sha256": "9d0451f07370f8f9dafc75a67d80b8c059c90705b879b59dbdf69a9983d35499",
-   "url": "apk/itqan-ntfy-930.apk",
-   "notes": "بوصلة المسجد ومساجد العالم مضمّنة"
+   "version": 940,
+   "sha256": "1667551af1e2fe21eef5b609c3916d02a4d2eafe973812246b6064149c5928d1",
+   "url": "apk/itqan-ntfy-940.apk",
+   "notes": "معرّف ثابت للجهاز لعدّ أدق"
   }
  }
 }
