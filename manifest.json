@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 920,
-   "sha256": "745774d1b6d1b0b945cba51af8fec68f859695d332e66bc5f7d73314e4a95da9",
-   "url": "apk/itqan-public-920.apk",
-   "notes": "البوكس: بدل الشاشة السوداء تُفتح إعدادات الأمان"
+   "version": 930,
+   "sha256": "f080d2c6344856ee91902aef2787a0fda9572336462140f1b30058f7eb12ec3e",
+   "url": "apk/itqan-public-930.apk",
+   "notes": "بوصلة المسجد ومساجد العالم مضمّنة"
   },
   "ntfy": {
-   "version": 920,
-   "sha256": "91cdc5236113434ea6dca1aac9d7895ecf5c2fa60b880651f5dbfb016198178e",
-   "url": "apk/itqan-ntfy-920.apk",
-   "notes": "البوكس: بدل الشاشة السوداء تُفتح إعدادات الأمان"
+   "version": 930,
+   "sha256": "9d0451f07370f8f9dafc75a67d80b8c059c90705b879b59dbdf69a9983d35499",
+   "url": "apk/itqan-ntfy-930.apk",
+   "notes": "بوصلة المسجد ومساجد العالم مضمّنة"
   }
  }
 }
