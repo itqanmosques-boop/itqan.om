@@ -3,7 +3,7 @@
 <head>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ساعة إتقان"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0F14">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=20;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=21;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}#smMic.on{background:#E9C46A;color:#111;animation:smp 1s infinite}@keyframes smp{50%{transform:scale(1.08)}}
 #smBar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:#E9C46A;color:#111;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.4)}#smBar[hidden]{display:none}#smBar span{flex:1}#smBar button{background:none;border:0;font-size:20px;color:#111}
 #smAsk{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:60;background:#0E141B;border:1px solid #E9C46A;border-radius:18px;padding:14px;color:#F5F1E8;display:flex;flex-direction:column;gap:6px}#smAsk[hidden]{display:none}#smQ{color:#aab;font-size:14px}#smAns{font-size:17px;line-height:1.7}#smAskX{align-self:flex-start;background:none;border:0;color:#E9C46A;font-size:18px}
@@ -251,8 +251,6 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
   <div id="iqRows" style="display:flex;flex-direction:column;gap:10px"></div>
   <div class="hint">لكل صلاة: بعد عدد دقائق من الأذان (1 إلى 90)، أو وقت ثابت يكون بعد الأذان.</div>
   <div class="hint" id="iqErr" style="color:#F2A65A"></div>
-  <button class="btn" type="button" id="iqSend">💾 حفظ وإرسال الإقامة إلى خادم ب</button>
-  <div class="hint" id="iqSendInfo">يحفظ الأوقات على هذه الساعة ويرسلها مباشرة لمسجدك في خادم ب، فتظهر في كل ساعات المسجد.</div>
  </fieldset>
  <fieldset><legend>الذكاء</legend>
   <label for="smLeave">تنبيه «اخرج الآن» قبل الإقامة<select id="smLeave"><option value="1">مفعّل</option><option value="0">متوقف</option></select></label>
@@ -307,7 +305,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 </div></div>
 <div id="mq" role="dialog" aria-modal="true" aria-labelledby="mqT"><div class="box"><h3 id="mqT"></h3><div id="mqBody"></div></div></div>
 <script src="cities.js"></script>
-<script>var WEBV=20;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
+<script>var WEBV=21;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
 try{var _d=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'phone';document.documentElement.classList.add('dev-'+_d);if(_d!=='phone')document.documentElement.classList.add('big')}catch(e){}
 
 var METHODS={
@@ -838,16 +836,6 @@ function cpOpen(){CP.on=true;$('cp').hidden=false;CP.head=null;$('cpHint').textC
  cpRender();clearInterval(CP.t);CP.t=setInterval(cpRender,2000)}
 function cpClose(){CP.on=false;$('cp').hidden=true;clearInterval(CP.t);window.removeEventListener('deviceorientationabsolute',cpOri);window.removeEventListener('deviceorientation',cpOri)}
 document.addEventListener('DOMContentLoaded',function(){var b=$('cpBtn');if(b)b.onclick=function(e){e.stopPropagation();cpOpen()};$('cpX').onclick=cpClose});
-
-function iqCollect(){var o={},bad='';['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var t=$('iqt_'+k).value,v=$('iqv_'+k).value;if(!t||!v)return;if(t==='d'){var d=Math.round(+v);if(!(d>=1&&d<=90)){bad=bad||('إقامة '+NAMES[k]+': من 1 إلى 90 دقيقة');return}}o[k]={t:t,v:t==='d'?String(Math.round(+v)):v}});return {o:o,bad:bad}}
-function iqSendNow(){var c=iqCollect();if(c.bad){$('iqErr').textContent=c.bad;return}if(!Object.keys(c.o).length){$('iqErr').textContent='أدخل إقامة صلاة واحدة على الأقل';return}
- CFG.iqm=c.o;saveCfg();
- var m=MQ;if(!m||!m.mid){$('iqErr').textContent='حُفظت على هذه الساعة. لإرسالها للخادم اختر مسجداً من خادم ب أولاً (أقرب مسجد أو المحافظة ← الولاية ← المسجد)';return}
- var x={id:m.mid,name:m.n||m.name||'',wilayat:m.w||m.wilayat||'',lat:+m.lat,lon:+(m.lon!=null?m.lon:m.lng)};
- $('iqErr').textContent='';closeSet();setupForm(x);
- Object.keys(c.o).forEach(function(k){var r=c.o[k];$('st_'+k).value=r.t;$('st_'+k).onchange&&$('st_'+k).onchange();$('sv_'+k).value=r.v});
- if(tokFor(x.id))saveSetup(x)}
-document.addEventListener('DOMContentLoaded',function(){var b=$('iqSend');if(b)b.onclick=iqSendNow});
 </script>
 </body>
 </html>
