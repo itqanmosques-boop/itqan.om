@@ -3,7 +3,7 @@
 <head>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ساعة إتقان"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0F14">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=21;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=22;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}#smMic.on{background:#E9C46A;color:#111;animation:smp 1s infinite}@keyframes smp{50%{transform:scale(1.08)}}
 #smBar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:#E9C46A;color:#111;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.4)}#smBar[hidden]{display:none}#smBar span{flex:1}#smBar button{background:none;border:0;font-size:20px;color:#111}
 #smAsk{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:60;background:#0E141B;border:1px solid #E9C46A;border-radius:18px;padding:14px;color:#F5F1E8;display:flex;flex-direction:column;gap:6px}#smAsk[hidden]{display:none}#smQ{color:#aab;font-size:14px}#smAns{font-size:17px;line-height:1.7}#smAskX{align-self:flex-start;background:none;border:0;color:#E9C46A;font-size:18px}
@@ -305,7 +305,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 </div></div>
 <div id="mq" role="dialog" aria-modal="true" aria-labelledby="mqT"><div class="box"><h3 id="mqT"></h3><div id="mqBody"></div></div></div>
 <script src="cities.js"></script>
-<script>var WEBV=21;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
+<script>var WEBV=22;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
 try{var _d=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'phone';document.documentElement.classList.add('dev-'+_d);if(_d!=='phone')document.documentElement.classList.add('big')}catch(e){}
 
 var METHODS={
@@ -463,7 +463,7 @@ function refreshMq(){if(PV)return;mqErr='';if(CFG.mq!=='near')WMQ=null;if(!CFG.m
  (function step(){fetch(API+'/mosques?lat='+loc.lat+'&lon='+loc.lng+'&r='+radii[ri]).then(function(r){return r.json()}).then(function(j){var it=(j&&j.items)||[];
   if(!it.length){if(++ri<radii.length)return step();return apiQ({lat:loc.lat,lon:loc.lng,r:5}).then(function(j2){var L=(j2&&j2.items)||[];if(!L.length){MQ=null;return wmqFind()}var b2=null,d2=1e9;L.forEach(function(x){var d=distKm(loc.lat,loc.lng,+x.lat,+x.lon);if(d<d2){d2=d;b2=x}});WMQ=null;if(MQ&&MQ.mid===b2.mid)return;CFG.mid=b2.mid;saveCfg();setMq(b2)})}
   var best=null,bd=1e9;it.forEach(function(x){var d=distKm(loc.lat,loc.lng,+x.lat,+x.lon);if(d<bd){bd=d;best=x}});
-  WMQ=null;if(MQ&&MQ.mid===best.id&&CFG.mid===best.id)return;useMosque(best)}).catch(function(){mqErr='لا اتصال بالخادم · آخر نسخة محفوظة'})})()}
+  WMQ=null;if(MQ&&MQ.mid===best.id&&CFG.mid===best.id)return;useMosque(best)}).catch(function(){mqErr='لا اتصال بالخادم · آخر نسخة محفوظة';if(!MQ)wmqFind()})})()}
 function mosqueName(x){var n=x.label||x.name||'';return /^(مسجد|جامع)/.test(n)?n:('مسجد '+n)}
 function useMosque(x){CFG.mid=x.id;saveCfg();
  if(x.settings_version>1)apiQ({mid:x.id}).then(function(j){if(j&&j.item)setMq(j.item)}).catch(function(){});
@@ -777,7 +777,8 @@ function smDiag(fix){var L=[],N=window.ItqanNative;
  try{if(N&&N.batteryOk&&!N.batteryOk())L.push({t:'توفير البطارية قد يوقف التنبيهات',f:function(){N.batteryAsk()},b:'استثناء'})}catch(e){}
  try{if(N&&N.fullScreenOk&&!N.fullScreenOk())L.push({t:'نافذة الأذان فوق شاشة القفل غير مسموحة',f:function(){N.fullScreenAsk()},b:'سماح'})}catch(e){}
  if(navigator.onLine===false)L.push({t:'لا يوجد اتصال بالإنترنت: المواقيت تعمل، لكن الإقامة والتحديثات تتأخر',w:1});
- if(CFG.mq==='near'&&!MQ&&!SM.big){L.push({t:'لم يُحدَّد مسجد قريب بعد'+(mqErr?' ('+mqErr+')':''),f:function(){refreshMq()},b:'إعادة البحث'});if(fix)try{refreshMq()}catch(e){}}
+ if(CFG.mq==='near'&&!MQ&&!WMQ&&loc&&loc.gps&&!SM.big&&Date.now()-(SM.rq||0)>50000){SM.rq=Date.now();try{refreshMq()}catch(e){}}
+ if(CFG.mq==='near'&&!MQ&&!WMQ&&!SM.big){L.push({t:'لم يُحدَّد مسجد قريب بعد'+(mqErr?' ('+mqErr+')':''),f:function(){refreshMq()},b:'إعادة البحث'});if(fix)try{refreshMq()}catch(e){}}
  if(CFG.mq==='near'&&!loc.gps&&!SM.big)L.push({t:'الموقع غير مفعّل: فعّل GPS ليُختار أقرب مسجد',w:1});
  if(fix){try{lastSched='';pushAlerts()}catch(e){}}
  SM.diag=L;var b=$('smDiagBtn');if(b){b.hidden=!L.length;b.textContent='🩺 '+L.length}return L}
@@ -811,7 +812,7 @@ document.addEventListener('DOMContentLoaded',function(){SM.big=document.document
  $('smDiagBtn').onclick=smDiagOpen;$('smDiagX').onclick=function(){$('smDiag').hidden=true};var dr=$('smDiagRun');if(dr)dr.onclick=smDiagOpen;
  [['smLeave','smLeave'],['smVol','smVol'],['smVoice','smVoice']].forEach(function(p){var el=$(p[0]);if(!el)return;el.value=CFG[p[1]]===0?'0':'1';el.onchange=function(){CFG[p[1]]=+el.value;saveCfg();if(m)m.hidden=!(smOn('smVoice')&&smCanListen())}});
  var bf=$('smBufInfo');if(bf)bf.textContent='هامش الوصول المتعلَّم: '+smBuf()+' دقائق قبل الإقامة';
- setTimeout(function(){smDiag(false)},4000);setInterval(function(){smDiag(false)},5*60000);setInterval(function(){smDiag(true)},60*60000)});
+ setTimeout(function(){smDiag(false)},4000);setTimeout(function(){smDiag(false)},15000);setInterval(function(){smDiag(false)},60000);setInterval(function(){smDiag(true)},60*60000)});
 
 /* بوصلة المسجد */
 var CP={on:false,head:null,abs:false};
