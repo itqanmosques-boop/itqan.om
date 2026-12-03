@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 940,
-   "sha256": "9da6072a8f06adedeac5dce3c69943cda35fef9ba694ea975ac2dcc7956e1a3d",
-   "url": "apk/itqan-public-940.apk",
-   "notes": "معرّف ثابت للجهاز لعدّ أدق"
+   "version": 950,
+   "sha256": "caa2dea4805cefb5e4c02fdd5569827431695be9b1a5bbaf27efcd474daa9a86",
+   "url": "apk/itqan-public-950.apk",
+   "notes": "إصلاح إشعار «اخرج الآن» ورسالة null"
   },
   "ntfy": {
-   "version": 940,
-   "sha256": "1667551af1e2fe21eef5b609c3916d02a4d2eafe973812246b6064149c5928d1",
-   "url": "apk/itqan-ntfy-940.apk",
-   "notes": "معرّف ثابت للجهاز لعدّ أدق"
+   "version": 950,
+   "sha256": "c2043a247918a752bf97045b4f3b85550ad662ebbc78b01cf13e80d0d5de4f93",
+   "url": "apk/itqan-ntfy-950.apk",
+   "notes": "إصلاح إشعار «اخرج الآن» ورسالة null"
   }
  }
 }
