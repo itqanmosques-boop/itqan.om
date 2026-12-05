@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 950,
-   "sha256": "caa2dea4805cefb5e4c02fdd5569827431695be9b1a5bbaf27efcd474daa9a86",
-   "url": "apk/itqan-public-950.apk",
-   "notes": "إصلاح إشعار «اخرج الآن» ورسالة null"
+   "version": 960,
+   "sha256": "7f4285301abc153aac8b1f606fce0616efff25fd753dabe1edca316332db72aa",
+   "url": "apk/itqan-public-960.apk",
+   "notes": "إصلاح الأذان في أجهزة التلفاز"
   },
   "ntfy": {
-   "version": 950,
-   "sha256": "c2043a247918a752bf97045b4f3b85550ad662ebbc78b01cf13e80d0d5de4f93",
-   "url": "apk/itqan-ntfy-950.apk",
-   "notes": "إصلاح إشعار «اخرج الآن» ورسالة null"
+   "version": 960,
+   "sha256": "7dec3858f4f69aa6979e695d3d782347cf2d3f28193823d263a1df9e2216ad13",
+   "url": "apk/itqan-ntfy-960.apk",
+   "notes": "إصلاح الأذان في أجهزة التلفاز"
   }
  }
 }
