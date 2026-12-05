@@ -3,7 +3,7 @@
 <head>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ساعة إتقان"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0F14">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=29;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=30;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}#smMic.on{background:#E9C46A;color:#111;animation:smp 1s infinite}@keyframes smp{50%{transform:scale(1.08)}}
 #smBar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:#E9C46A;color:#111;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.4)}#smBar[hidden]{display:none}#smBar span{flex:1}#smBar button{background:none;border:0;font-size:20px;color:#111}
 #smAsk{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:60;background:#0E141B;border:1px solid #E9C46A;border-radius:18px;padding:14px;color:#F5F1E8;display:flex;flex-direction:column;gap:6px}#smAsk[hidden]{display:none}#smQ{color:#aab;font-size:14px}#smAns{font-size:17px;line-height:1.7}#smAskX{align-self:flex-start;background:none;border:0;color:#E9C46A;font-size:18px}
@@ -21,6 +21,7 @@ html.dev-tv #cpBtn{display:none}
 #cpArrow:after{content:"🕌";position:absolute;left:-14px;top:calc(-1*min(36vw,150px));font-size:26px}
 #cpName{font-weight:800;color:#E9C46A;font-size:19px}#cpInfo{font-size:15px;color:#cdd}#cpHint{font-size:13px;color:#9aa}
 #cp.ok #cpDial{border-color:#2a9d8f;box-shadow:0 0 30px rgba(42,157,143,.5)}
+#set .box>h2{position:sticky;top:calc(-1*max(20px,env(safe-area-inset-top)));z-index:5;background:rgb(7,11,20);margin:0 -4px;padding:10px 4px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 </style>
 <title>ساعة إتقان</title>
 <style>
@@ -216,7 +217,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 </div>
 
 <div id="set" role="dialog" aria-modal="true" aria-label="الإعدادات"><div class="box">
- <h2>الإعدادات <button class="btn sec" id="closeSet" type="button">إغلاق</button></h2>
+ <h2>الإعدادات <span style="display:inline-flex;gap:8px"><button class="btn" id="saveSet" type="button">حفظ</button><button class="btn sec" id="closeSet" type="button">إغلاق</button></span></h2>
  <fieldset><legend>طريقة الحساب</legend>
   <label for="sMethod">الطريقة<select id="sMethod"></select></label>
   <label for="sAsr">مذهب العصر<select id="sAsr"><option value="0">تلقائي حسب الدولة</option><option value="1">الجمهور (ظل المثل)</option><option value="2">الحنفي (ظل المثلين)</option></select></label>
@@ -311,11 +312,11 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
  </fieldset>
  <fieldset><legend>الأجهزة</legend><div id="devCnt" style="line-height:1.9">جارٍ العدّ…</div><div class="hint">عدد الأجهزة التي تعمل عليها الساعة (يُحسب بمعرّف مجهول لكل جهاز، بلا أي بيانات شخصية).</div></fieldset>
 <div class="hint" style="text-align:center">ساعة إتقان · تصميم وتطوير <span dir="ltr">adamnet AlKhusaibi <span class="sigV2"></span></span></div>
- <div style="display:flex;gap:10px"><button class="btn" id="saveSet" type="button" style="flex:1">حفظ</button><button class="btn sec" id="resetSet" type="button">إعادة الضبط</button></div>
+ <div style="display:flex;gap:10px"><button class="btn sec" id="resetSet" type="button" style="flex:1">إعادة الضبط</button></div>
 </div></div>
 <div id="mq" role="dialog" aria-modal="true" aria-labelledby="mqT"><div class="box"><h3 id="mqT"></h3><div id="mqBody"></div></div></div>
 <script src="cities.js"></script>
-<script>var WEBV=29;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
+<script>var WEBV=30;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
 try{var _d=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'phone';document.documentElement.classList.add('dev-'+_d);if(_d!=='phone')document.documentElement.classList.add('big')}catch(e){}
 
 var METHODS={
@@ -423,7 +424,7 @@ window.onNativeLocation=function(lat,lng,name,cc){if(typeof CFG!=='undefined'&&C
 
 var CFG={method:'auto',asr:0,locMode:'auto',fmt:'12',adj:{}};
 try{var c=JSON.parse(localStorage.getItem('itqan.cfg')||'null');if(c)for(var k in c)CFG[k]=c[k]}catch(e){}
-if(CFG.mq==null)CFG.mq='near';CFG.monOn=0;if(PUBLIC)CFG.monOn=0;
+if(CFG.mq==null)CFG.mq='near';if(PUBLIC)CFG.monOn=0;
 try{if(window.ItqanNative&&ItqanNative.orient&&CFG.orient)ItqanNative.orient(CFG.orient)}catch(e){}
 CFG.nPre=0;CFG.nIqPre=0;
 if(CFG.methodV!==2){CFG.method='auto';CFG.asr=0;CFG.methodV=2;try{localStorage.setItem('itqan.cfg',JSON.stringify(CFG))}catch(e){}}
@@ -589,7 +590,7 @@ var SIMX=365;if(SIM&&SIM.x!==SIMX){try{var _v=SIM.v0+(Date.now()-SIM.r0)*(SIM.x|
 function nowMs(){return SIM?SIM.v0+(Date.now()-SIM.r0)*SIMX:Date.now()}
 function monTopic(){var t=(CFG.monTopic||'itqan-test-98221');return /^[A-Za-z0-9_-]{6,64}$/.test(t)?t:'itqan-test-98221'}
 function monCfg(){if(window.ItqanNative&&ItqanNative.monConfig)ItqanNative.monConfig(CFG.monOn!==0,monTopic())}
-function monPost(title,msg){return;if(PUBLIC)return;if(CFG.monOn===0)return;if(window.ItqanNative&&ItqanNative.monPost)return ItqanNative.monPost(title,msg);
+function monPost(title,msg){if(PUBLIC)return;if(CFG.monOn===0)return;if(window.ItqanNative&&ItqanNative.monPost)return ItqanNative.monPost(title,msg);
  try{fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:monTopic(),title:title,message:msg,tags:['mosque']})})}catch(e){}}
 function hm(m){m=((Math.floor(m)%1440)+1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)}
 var MON={shown:Date.now(),lbl:null,day:null,ev:[],bad:[],lastReal:0,lastPulse:0,stats:{days:0,ev:0,bad:0}};
@@ -651,7 +652,7 @@ function wMosques(){var cc=$('wCc').value,c=(WCITIES[cc]||[])[+$('wCity').value]
 document.addEventListener('DOMContentLoaded',function(){$('worldBtn').onclick=wOpen;$('wClose').onclick=function(){$('world').hidden=true};$('wCc').onchange=wCities;$('wCity').onchange=function(){W.mq=null;$('wMq').innerHTML='';$('wMqMsg').textContent='';wShow()};$('wMqBtn').onclick=wMosques;setInterval(function(){if(!$('world').hidden)wShow()},30000)});
 
 var DEVN={phone:'هاتف',tablet:'تابلت',tv:'تلفاز/بوكس'};
-function monStart(){return;if(PUBLIC)return;try{var n=omanNow(),M=activeMethod(),T=compute(n.y,n.m,n.d,loc.lat,loc.lng,M,n.tz,isRamadan(n.date)),dev=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'';
+function monStart(){if(PUBLIC)return;try{var n=omanNow(),M=activeMethod(),T=compute(n.y,n.m,n.d,loc.lat,loc.lng,M,n.tz,isRamadan(n.date)),dev=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'';
  var useMq=CFG.mq&&CFG.mq!=='off'&&MQ;if(useMq){var lt=+MQ.lat,lo=+MQ.lon;T=compute(n.y,n.m,n.d,lt,lo,M,n.tz,isRamadan(n.date))}
  var msg='فُتحت الساعة '+new Date().toLocaleTimeString('ar-OM')+' · '+(DEVN[dev]||'متصفح')+' · الاتجاه '+(innerWidth>innerHeight?'أفقي':'عمودي')+' '+innerWidth+'×'+innerHeight+'\n'
   +((window.ItqanNative&&ItqanNative.diag)?ItqanNative.diag()+'\n':'')
