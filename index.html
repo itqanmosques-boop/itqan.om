@@ -3,7 +3,7 @@
 <head>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ساعة إتقان"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0F14">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=31;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=32;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}#smMic.on{background:#E9C46A;color:#111;animation:smp 1s infinite}@keyframes smp{50%{transform:scale(1.08)}}
 #smBar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:#E9C46A;color:#111;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.4)}#smBar[hidden]{display:none}#smBar span{flex:1}#smBar button{background:none;border:0;font-size:20px;color:#111}
 #smAsk{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:60;background:#0E141B;border:1px solid #E9C46A;border-radius:18px;padding:14px;color:#F5F1E8;display:flex;flex-direction:column;gap:6px}#smAsk[hidden]{display:none}#smQ{color:#aab;font-size:14px}#smAns{font-size:17px;line-height:1.7}#smAskX{align-self:flex-start;background:none;border:0;color:#E9C46A;font-size:18px}
@@ -22,6 +22,15 @@ html.dev-tv #cpBtn{display:none}
 #cpName{font-weight:800;color:#E9C46A;font-size:19px}#cpInfo{font-size:15px;color:#cdd}#cpHint{font-size:13px;color:#9aa}
 #cp.ok #cpDial{border-color:#2a9d8f;box-shadow:0 0 30px rgba(42,157,143,.5)}
 #set .box>h2{position:sticky;top:calc(-1*max(20px,env(safe-area-inset-top)));z-index:5;background:rgb(7,11,20);margin:0 -4px;padding:10px 4px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#srp{position:fixed;inset:0;z-index:66;background:rgba(5,8,12,.94);overflow:auto;padding:max(16px,env(safe-area-inset-top)) 14px 30px}#srp[hidden]{display:none}
+#srp .in{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px;color:#F5F1E8}
+#srp .hero{border-radius:22px;padding:18px;background:linear-gradient(135deg,#1b2a24,#0e141b);border:1px solid #2a9d8f;text-align:center}
+#srp .hero.bad{border-color:#e76f51;background:linear-gradient(135deg,#2a1b1b,#0e141b)}
+#srp .big{font-size:42px;font-weight:900;color:#E9C46A;line-height:1.1}#srp .seal{font-size:46px}
+#srp .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#srp .kp div{background:#0E141B;border:1px solid rgba(233,196,106,.3);border-radius:14px;padding:10px 6px;text-align:center}#srp .kp b{display:block;font-size:20px;color:#E9C46A}#srp .kp span{font-size:12px;color:#aab}
+#srp table{width:100%;border-collapse:collapse;font-size:14px}#srp td,#srp th{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:center}#srp th{color:#E9C46A}
+#srp .btn{background:#E9C46A;color:#111;border:0;border-radius:12px;padding:8px 14px;font-weight:800;font-size:15px}#srp .btn.sec{background:transparent;color:#F5F1E8;border:1px solid rgba(255,255,255,.3)}
+#srp .card{background:#0E141B;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px}#srp h3{margin:0 0 8px;color:#E9C46A;font-size:16px}
 </style>
 <title>ساعة إتقان</title>
 <style>
@@ -198,6 +207,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 <div id="smDiag" class="wd" hidden><div class="wbox"><div class="whead"><b>التشخيص الذاتي</b><button class="gear" id="smDiagX" type="button" aria-label="إغلاق">✕</button></div><div class="hint" id="smDiagMsg"></div><div id="smDiagList"></div></div></div>
 <div id="cp" hidden><div class="cpb"><div style="display:flex;width:100%;justify-content:space-between;align-items:center"><b>بوصلة المسجد</b><button class="gear" id="cpX" type="button" aria-label="إخفاء البوصلة">✕</button></div>
 <div id="cpName"></div><div id="cpDial"><i>N</i><div id="cpArrow"></div></div><div id="cpInfo"></div><div id="cpHint"></div></div></div>
+<div id="srp" hidden><div class="in"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">📊 تقرير اختبار السنوات</b><span style="display:flex;gap:8px"><button class="btn" id="srpSh" type="button">مشاركة</button><button class="btn sec" id="srpX" type="button">إغلاق</button></span></div><div id="srpBody"></div></div></div>
 <div id="pvBar" hidden><span id="pvName"></span><button type="button" id="pvClose" aria-label="إغلاق المعاينة">✕</button></div>
 <div id="updBar" hidden><span id="updTxt"></span><span id="updPb" hidden style="flex:0 0 30%;height:8px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden"><i id="updPf" style="display:block;height:100%;width:0;background:#E9C46A;transition:width .3s"></i></span><button type="button" id="updGo">تحديث</button><button type="button" id="updX" aria-label="لاحقاً">✕</button></div>
 <div id="adk" hidden><div class="adbox"><button type="button" id="adkX" aria-label="إغلاق">✕</button><div id="adkT"></div><div id="adkTm"></div><div class="adDua"></div></div></div>
@@ -294,7 +304,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
  <fieldset class="monOnly"><legend>المراقبة المستمرة (ntfy)</legend>
   <label for="monOn">تقارير على مدار الساعة<select id="monOn"><option value="1">مفعّلة</option><option value="0">متوقفة</option></select></label>
   <label for="monTopic">القناة<input id="monTopic" type="text" dir="ltr" maxlength="64"></label>
-  <button class="btn sec" id="simBtn" type="button">ابدأ اختبار سنة في أسبوع</button>
+  <button class="btn sec" id="simBtn" type="button">ابدأ اختبار سنة في أسبوع</button><button class="btn sec" id="simRep" type="button">📊 تقرير الاختبار الكامل</button>
   <div class="hint">نبض كل 15 دقيقة والساعة مفتوحة أو مغلقة، ورسالة عند كل أذان وإقامة: وقت التنفيذ الفعلي، والتأخر، وهل تجمّدت الشاشة، وكيف ظهرت الإقامة. اختبار السنة يسرّع الوقت 365 مرة فتمرّ السنة كاملة في يوم واحد، ويمرّ كل يوم في 4 دقائق تقريباً، ويرسل تقريراً لكل يوم، ويبدأ سنة جديدة بعد كل سنة حتى تُوقفه. الأصوات والتنبيهات متوقفة أثناءه، والساعة تعرض الوقت المسرَّع.</div>
   <div class="hint" id="monMsg"></div>
  </fieldset>
@@ -316,7 +326,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 </div></div>
 <div id="mq" role="dialog" aria-modal="true" aria-labelledby="mqT"><div class="box"><h3 id="mqT"></h3><div id="mqBody"></div></div></div>
 <script src="cities.js"></script>
-<script>var WEBV=31;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
+<script>var WEBV=32;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
 try{var _d=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'phone';document.documentElement.classList.add('dev-'+_d);if(_d!=='phone')document.documentElement.classList.add('big')}catch(e){}
 
 var METHODS={
@@ -609,10 +619,12 @@ function monTick(n,T,IQ,lbl,useMq,cur){var rn=Date.now(),day=n.y+'-'+p2(n.m)+'-'
     monPost('ساعة إتقان · '+hm(vm),m+'\nالإقامة المعروضة اليوم: '+iqLine(T,IQ))}}
   MON.lbl=lbl}
  if(rn-MON.lastPulse>10000){MON.lastPulse=rn;if(window.ItqanNative&&ItqanNative.pulse)ItqanNative.pulse((SIM?'وضع اختبار السنة · اليوم الافتراضي '+day+'\n':'')+'المصدر: '+iqSrcTxt(useMq)+'\nاليوم: '+iqLine(T,IQ)+'\nالعدّاد: '+lbl+' '+document.getElementById('cd').textContent)}
- if(SIM&&nowMs()>=SIM.end){monDay();var st=MON.stats;monPost('✅ ساعة إتقان · انتهت السنة '+(SIM.n||1),'أيام: '+st.days+' · تحوّلات العرض: '+st.ev+' · ملاحظات: '+st.bad+'\nبدأ '+new Date(SIM.r0).toLocaleString('ar-OM')+' وانتهى الآن.');SIM.n=(SIM.n||1)+1;SIM.v0=nowMs();SIM.r0=Date.now();SIM.end=SIM.v0+365*864e5;MON.stats={days:0,ev:0,bad:0};try{localStorage.setItem('itqan.sim',JSON.stringify(SIM))}catch(e){}monPost('ساعة إتقان · بدأت السنة '+SIM.n,'الاختبار مستمر حتى تُوقفه يدوياً')}}
+ if(SIM&&nowMs()>=SIM.end){monDay();var st=MON.stats;try{var YY=JSON.parse(localStorage.getItem('itqan.simyears')||'[]');YY.push({n:SIM.n||1,days:st.days,ev:st.ev,bad:st.bad,from:new Date(SIM.r0).toISOString(),to:new Date().toISOString(),end:MON.day});localStorage.setItem('itqan.simyears',JSON.stringify(YY))}catch(e){}monPost('✅ ساعة إتقان · انتهت السنة '+(SIM.n||1),'أيام: '+st.days+' · تحوّلات العرض: '+st.ev+' · ملاحظات: '+st.bad+'\nبدأ '+new Date(SIM.r0).toLocaleString('ar-OM')+' وانتهى الآن.');SIM.n=(SIM.n||1)+1;SIM.v0=nowMs();SIM.r0=Date.now();SIM.end=SIM.v0+365*864e5;MON.stats={days:0,ev:0,bad:0};try{localStorage.setItem('itqan.sim',JSON.stringify(SIM))}catch(e){}monPost('ساعة إتقان · بدأت السنة '+SIM.n,'الاختبار مستمر حتى تُوقفه يدوياً')}}
 function monDay(){var st=MON.stats;st.days++;st.ev+=MON.ev.length;st.bad+=MON.bad.length;try{localStorage.setItem('itqan.simstats',JSON.stringify(st))}catch(e){}
+ try{if(SIM&&MON.T){var H=JSON.parse(localStorage.getItem('itqan.simhist')||'[]'),T0=MON.T;H.push([MON.day,SIM.n||1,Math.round(T0.fajr),Math.round(T0.dhuhr),Math.round(T0.asr),Math.round(T0.maghrib),Math.round(T0.isha),MON.ev.length,MON.bad.length,MON.bad.length?MON.bad.join(' | ').slice(0,200):'']);if(H.length>2200)H=H.slice(H.length-2200);localStorage.setItem('itqan.simhist',JSON.stringify(H))}}catch(e){}
  if(!MON.T)return;var ok=!MON.bad.length&&MON.ev.length>=5;
  if(SIM&&ok&&st.days%30!==0)return;
+ if(!ok){var Yb=[];try{Yb=JSON.parse(localStorage.getItem('itqan.simyears')||'[]')}catch(e){}var td=Yb.reduce(function(a,y){return a+y.days},0)+st.days,tb=Yb.reduce(function(a,y){return a+y.bad},0)+st.bad;monPost('🚨 ساعة إتقان · خلل'+(SIM?' في الاختبار · السنة '+(SIM.n||1):''),'اليوم: '+MON.day+'\n'+(MON.bad.length?MON.bad.join('\n'):'ظهر على الشاشة '+MON.ev.length+' تحوّلات فقط (المتوقع 10)')+'\n\nالمجموع حتى الآن: '+td+' يوماً · '+tb+' ملاحظة\nالمصدر: '+MON.src+'\n'+iqLine(MON.T,MON.IQ))}
  monPost((ok?'':'⚠️ ')+'ساعة إتقان · يوم '+MON.day+(SIM?' (مسرَّع)':''),'المصدر: '+MON.src+'\n'+iqLine(MON.T,MON.IQ)+'\nما ظهر على الشاشة ('+MON.ev.length+'):\n'+MON.ev.join('\n')+(MON.bad.length?'\nملاحظات:\n'+MON.bad.join('\n'):'\nلا ملاحظات'))}
 function simUi(){var b=$('simBtn');if(!b)return;b.textContent=SIM?'أوقف اختبار السنة':'ابدأ اختبار سنة في أسبوع';$('monMsg').textContent=SIM?('جارٍ · السنة '+(SIM.n||1)+' · تنتهي '+new Date(SIM.r0+(SIM.end-SIM.v0)/SIMX).toLocaleString('ar-OM')+' ثم تبدأ التالية'):''}
 document.addEventListener('visibilitychange',function(){MON.lastReal=0;MON.shown=Date.now()});
@@ -882,6 +894,37 @@ document.addEventListener('DOMContentLoaded',function(){var b=$('iqSave');if(b)b
   a.onclick=function(){wa(free+'\n\n📲 لأجهزة أندرويد وبوكس التلفاز، نزّل آخر نسخة:\n'+APK+'\n\nبعد التنزيل افتح الملف واضغط «تثبيت». إذا طُلب السماح بالتثبيت من مصدر غير معروف فاسمح به مرة واحدة. وفي البوكس يمكن فتح الرابط من تطبيق Downloader.')};
   i.onclick=function(){wa(free+'\n\n🍏 للآيفون والآيباد:\n'+WEB+'\n\n1. افتح الرابط في Safari\n2. اضغط زر المشاركة (المربع والسهم)\n3. اختر «إضافة إلى الشاشة الرئيسية»\nفتظهر أيقونة الساعة وتتحدث وحدها.')};
   if(/iPhone|iPad|iPod/.test(navigator.userAgent)){i.className='btn';a.className='btn sec';i.parentNode.insertBefore(i,a)}})})();
+
+function srpOpen(){var H=[],Y=[],st={};try{H=JSON.parse(localStorage.getItem('itqan.simhist')||'[]');Y=JSON.parse(localStorage.getItem('itqan.simyears')||'[]');st=MON.stats||JSON.parse(localStorage.getItem('itqan.simstats')||'{}')}catch(e){}
+ var curN=SIM?(SIM.n||1):null,ar=function(n){return Number(n||0).toLocaleString('ar')};
+ var totDays=Y.reduce(function(a,y){return a+(y.days||0)},0)+(SIM?(st.days||0):0),totEv=Y.reduce(function(a,y){return a+(y.ev||0)},0)+(SIM?(st.ev||0):0),totBad=Y.reduce(function(a,y){return a+(y.bad||0)},0)+(SIM?(st.bad||0):0);
+ var first=Y.length?Y[0].from:(SIM?new Date(SIM.r0).toISOString():null),lastDay=H.length?H[H.length-1][0]:(MON.day||'—');
+ var hrs=first?Math.max(1,(Date.now()-new Date(first).getTime())/36e5):0;
+ var ok=totBad===0,h='';
+ h+='<div class="hero'+(ok?'':' bad')+'"><div class="seal">'+(ok?'🏅':'⚠️')+'</div><div class="big">'+ar(totDays)+' يوماً</div><div>اختُبرت الساعة '+(totDays>=365?'<b>'+ar(Math.floor(totDays/365))+' سنة</b> و':'')+ar(totDays%365)+' يوماً افتراضياً في '+ar(Math.round(hrs))+' ساعة حقيقية</div><div style="margin-top:8px;font-size:18px;color:'+(ok?'#8fe0d4':'#F2A65A')+'">'+(ok?'✓ صفر أخطاء · الساعة اجتازت الاختبار':'وُجدت '+ar(totBad)+' ملاحظة · راجعها أدناه')+'</div><div style="font-size:12px;color:#9aa;margin-top:6px">آخر يوم افتراضي: '+lastDay+(SIM?' · الاختبار جارٍ في السنة '+ar(curN):' · الاختبار متوقف')+'</div></div>';
+ h+='<div class="kp"><div><b>'+ar(Y.length+(SIM?1:0))+'</b><span>سنوات</span></div><div><b>'+ar(totDays)+'</b><span>أيام</span></div><div><b>'+ar(totEv)+'</b><span>تحوّل عرض</span></div><div><b style="color:'+(ok?'#8fe0d4':'#F2A65A')+'">'+ar(totBad)+'</b><span>ملاحظات</span></div></div>';
+ h+='<div class="card"><h3>السنوات</h3><table><tr><th>السنة</th><th>الأيام</th><th>التحوّلات</th><th>الملاحظات</th><th>النتيجة</th></tr>';
+ Y.forEach(function(y){h+='<tr><td>'+ar(y.n)+'</td><td>'+ar(y.days)+'</td><td>'+ar(y.ev)+'</td><td>'+ar(y.bad)+'</td><td>'+(y.bad?'⚠️':'✅')+'</td></tr>'});
+ if(SIM)h+='<tr><td>'+ar(curN)+'</td><td>'+ar(st.days)+'</td><td>'+ar(st.ev)+'</td><td>'+ar(st.bad)+'</td><td>⏳ جارية</td></tr>';
+ if(!Y.length&&!SIM)h+='<tr><td colspan="5">لا توجد بيانات بعد</td></tr>';
+ h+='</table>'+(Y.length<((SIM?curN:1)-1)?'<div class="hint">السنوات التي انتهت قبل إضافة هذا التقرير لا تفاصيل لها هنا؛ المجموع الكلي يشملها من تقارير الجهاز.</div>':'')+'</div>';
+ // curve of last 365 days
+ var L=H.slice(-366);if(L.length>20){var W=600,Hh=230,pad=34,ks=[[2,'الفجر','#7fb3ff'],[3,'الظهر','#E9C46A'],[4,'العصر','#f4a261'],[5,'المغرب','#e76f51'],[6,'العشاء','#b388ff']];var mn=1440,mx=0;L.forEach(function(r){for(var i=2;i<=6;i++){mn=Math.min(mn,r[i]);mx=Math.max(mx,r[i])}});mn=Math.floor(mn/60)*60;mx=Math.ceil(mx/60)*60;
+  var X=function(i){return pad+(W-pad*2)*i/(L.length-1)},Yv=function(v){return Hh-pad+(-(Hh-pad*2))*(v-mn)/(mx-mn)};
+  var svg='<svg viewBox="0 0 '+W+' '+Hh+'" style="width:100%;height:auto;direction:ltr">';for(var g=mn;g<=mx;g+=120){svg+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+Yv(g)+'" y2="'+Yv(g)+'" stroke="rgba(255,255,255,.08)"/><text x="4" y="'+(Yv(g)+4)+'" fill="#889" font-size="11">'+String(Math.floor(g/60)).padStart(2,'0')+':00</text>'}
+  ks.forEach(function(k){var d='';L.forEach(function(r,i){d+=(i?'L':'M')+X(i).toFixed(1)+' '+Yv(r[k[0]]).toFixed(1)});svg+='<path d="'+d+'" fill="none" stroke="'+k[2]+'" stroke-width="2"/>'});
+  L.forEach(function(r,i){if(r[8])svg+='<circle cx="'+X(i)+'" cy="'+(Hh-pad+12)+'" r="4" fill="#e76f51"/>'});
+  svg+='<text x="'+pad+'" y="'+(Hh-6)+'" fill="#889" font-size="11">'+L[0][0]+'</text><text x="'+(W-pad)+'" y="'+(Hh-6)+'" fill="#889" font-size="11" text-anchor="end">'+L[L.length-1][0]+'</text></svg>';
+  h+='<div class="card"><h3>منحنى المواقيت عبر السنة</h3>'+svg+'<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;justify-content:center">'+ks.map(function(k){return '<span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+k[2]+';vertical-align:middle"></i> '+k[1]+'</span>'}).join('')+'</div><div class="hint">كل خط صلاة عبر آخر '+ar(L.length)+' يوماً افتراضياً؛ النقاط الحمراء أسفل المنحنى أيام فيها ملاحظة.</div></div>';
+  var lo=function(k,f){var b=L[0];L.forEach(function(r){if(f(r[k],b[k]))b=r});return b},fm=function(v){return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')};
+  var ef=lo(2,function(a,b){return a<b}),lf=lo(2,function(a,b){return a>b}),em=lo(5,function(a,b){return a<b}),lm=lo(5,function(a,b){return a>b});
+  h+='<div class="card"><h3>أطراف السنة</h3><table><tr><th></th><th>الأبكر</th><th>الأخّر</th></tr><tr><td>الفجر</td><td>'+fm(ef[2])+'<br><small>'+ef[0]+'</small></td><td>'+fm(lf[2])+'<br><small>'+lf[0]+'</small></td></tr><tr><td>المغرب</td><td>'+fm(em[5])+'<br><small>'+em[0]+'</small></td><td>'+fm(lm[5])+'<br><small>'+lm[0]+'</small></td></tr></table></div>'}
+ var B=H.filter(function(r){return r[8]>0}).slice(-30);
+ h+='<div class="card"><h3>الأيام التي فيها ملاحظات</h3>'+(B.length?B.map(function(r){return '<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)"><b>'+r[0]+'</b> · '+r[9].replace(/</g,'&lt;')+'</div>'}).join(''):'<div style="color:#8fe0d4">لا يوجد أي يوم فيه ملاحظة ✓</div>')+'</div>';
+ h+='<div class="hint" style="text-align:center">'+(window.ItqanNative&&ItqanNative.deviceType?'الجهاز: '+ItqanNative.deviceType()+' · ':'')+'التقرير محفوظ داخل هذا الجهاز ويتجدد مع كل يوم</div>';
+ $('srpBody').innerHTML=h;$('srp').hidden=false;
+ $('srpSh').onclick=function(){var t='📊 تقرير اختبار ساعة إتقان\n'+ar(totDays)+' يوماً افتراضياً ('+(Y.length+(SIM?1:0))+' سنوات) في '+ar(Math.round(hrs))+' ساعة\nتحوّلات العرض: '+ar(totEv)+'\nالملاحظات: '+ar(totBad)+(ok?' ✓ اجتازت الاختبار':'')+'\nآخر يوم: '+lastDay;try{if(window.ItqanNative&&ItqanNative.openExternal)ItqanNative.openExternal('https://wa.me/?text='+encodeURIComponent(t));else window.open('https://wa.me/?text='+encodeURIComponent(t))}catch(e){}}}
+document.addEventListener('DOMContentLoaded',function(){var b=$('simRep');if(b)b.onclick=function(){closeSet();srpOpen()};var x=$('srpX');if(x)x.onclick=function(){$('srp').hidden=true}});
 </script>
 </body>
 </html>
