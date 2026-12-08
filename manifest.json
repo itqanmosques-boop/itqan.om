@@ -7,16 +7,16 @@
  },
  "apk": {
   "public": {
-   "version": 960,
-   "sha256": "7f4285301abc153aac8b1f606fce0616efff25fd753dabe1edca316332db72aa",
-   "url": "apk/itqan-public-960.apk",
-   "notes": "إصلاح الأذان في أجهزة التلفاز"
+   "version": 970,
+   "sha256": "1593fc36abf68c799ff0248c170577ef692213405584e5763dc5ecd35d189924",
+   "url": "apk/itqan-public-970.apk",
+   "notes": "مراقبة أدق للنبض وإعادة تحميل الشاشة"
   },
   "ntfy": {
-   "version": 960,
-   "sha256": "7dec3858f4f69aa6979e695d3d782347cf2d3f28193823d263a1df9e2216ad13",
-   "url": "apk/itqan-ntfy-960.apk",
-   "notes": "إصلاح الأذان في أجهزة التلفاز"
+   "version": 970,
+   "sha256": "733621e6b1c8dfede231e6f6313510026ee062b69267ee71fce4c12b507ef8e7",
+   "url": "apk/itqan-ntfy-970.apk",
+   "notes": "مراقبة أدق للنبض وإعادة تحميل الشاشة"
   }
  }
 }
