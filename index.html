@@ -3,7 +3,7 @@
 <head>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ساعة إتقان"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0F14">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=32;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=33;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}#smMic.on{background:#E9C46A;color:#111;animation:smp 1s infinite}@keyframes smp{50%{transform:scale(1.08)}}
 #smBar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:#E9C46A;color:#111;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.4)}#smBar[hidden]{display:none}#smBar span{flex:1}#smBar button{background:none;border:0;font-size:20px;color:#111}
 #smAsk{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:60;background:#0E141B;border:1px solid #E9C46A;border-radius:18px;padding:14px;color:#F5F1E8;display:flex;flex-direction:column;gap:6px}#smAsk[hidden]{display:none}#smQ{color:#aab;font-size:14px}#smAns{font-size:17px;line-height:1.7}#smAskX{align-self:flex-start;background:none;border:0;color:#E9C46A;font-size:18px}
@@ -31,6 +31,11 @@ html.dev-tv #cpBtn{display:none}
 #srp table{width:100%;border-collapse:collapse;font-size:14px}#srp td,#srp th{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:center}#srp th{color:#E9C46A}
 #srp .btn{background:#E9C46A;color:#111;border:0;border-radius:12px;padding:8px 14px;font-weight:800;font-size:15px}#srp .btn.sec{background:transparent;color:#F5F1E8;border:1px solid rgba(255,255,255,.3)}
 #srp .card{background:#0E141B;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px}#srp h3{margin:0 0 8px;color:#E9C46A;font-size:16px}
+#mapv{position:fixed;inset:0;z-index:68;background:#0B0F14;display:flex;flex-direction:column}#mapv[hidden]{display:none}
+#mapv .bar{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;color:#F5F1E8}#mapv .bar b{flex:1;font-size:17px}
+#mapv .bar button{background:#E9C46A;color:#111;border:0;border-radius:12px;padding:8px 14px;font-weight:800}
+#mapEl{flex:1;min-height:200px}#mapInfo{padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);color:#aab;font-size:13px}
+.mpop{direction:rtl;text-align:right;font-family:inherit;min-width:180px}.mpop b{font-size:15px}.mpop button{margin-top:6px;width:100%;background:#E9C46A;border:0;border-radius:10px;padding:8px;font-weight:800}
 </style>
 <title>ساعة إتقان</title>
 <style>
@@ -199,7 +204,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 <div id="wNow" class="hint"></div><table id="wTab"></table><div id="wMeth" class="hint"></div>
 <button class="btn sec" id="wMqBtn" type="button">المساجد في هذه المدينة</button><div id="wMqMsg" class="hint"></div><div id="wMq"></div></div></div>
 <div id="mqb" class="wd" hidden><div class="wbox"><div class="whead"><b>مساجد المنطقة</b><button class="gear" id="mqbClose" type="button" aria-label="إغلاق">✕</button></div>
-<div class="hint" id="mqbMsg"></div><div id="mqbList"></div></div></div>
+<div class="hint" id="mqbMsg"></div><button class="btn sec" id="mqbMap" type="button">🗺️ عرض هذه المساجد على الخريطة</button><div id="mqbList"></div></div></div>
 <div id="smBar" hidden><span id="smTxt"></span><button type="button" id="smX" aria-label="إغلاق">✕</button></div>
 <div id="smAsk" hidden><button type="button" id="smAskX" aria-label="إغلاق">✕</button><div id="smQ"></div><div id="smAns"></div></div>
 <div id="smChip" hidden>🕌 داخل المسجد · أصوات الساعة صامتة</div>
@@ -208,6 +213,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 <div id="cp" hidden><div class="cpb"><div style="display:flex;width:100%;justify-content:space-between;align-items:center"><b>بوصلة المسجد</b><button class="gear" id="cpX" type="button" aria-label="إخفاء البوصلة">✕</button></div>
 <div id="cpName"></div><div id="cpDial"><i>N</i><div id="cpArrow"></div></div><div id="cpInfo"></div><div id="cpHint"></div></div></div>
 <div id="srp" hidden><div class="in"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">📊 تقرير اختبار السنوات</b><span style="display:flex;gap:8px"><button class="btn" id="srpSh" type="button">مشاركة</button><button class="btn sec" id="srpX" type="button">إغلاق</button></span></div><div id="srpBody"></div></div></div>
+<div id="mapv" hidden><div class="bar"><b id="mapTitle">الخريطة</b><button type="button" id="mapX">إغلاق</button></div><div id="mapEl"></div><div id="mapInfo"></div></div>
 <div id="pvBar" hidden><span id="pvName"></span><button type="button" id="pvClose" aria-label="إغلاق المعاينة">✕</button></div>
 <div id="updBar" hidden><span id="updTxt"></span><span id="updPb" hidden style="flex:0 0 30%;height:8px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden"><i id="updPf" style="display:block;height:100%;width:0;background:#E9C46A;transition:width .3s"></i></span><button type="button" id="updGo">تحديث</button><button type="button" id="updX" aria-label="لاحقاً">✕</button></div>
 <div id="adk" hidden><div class="adbox"><button type="button" id="adkX" aria-label="إغلاق">✕</button><div id="adkT"></div><div id="adkTm"></div><div class="adDua"></div></div></div>
@@ -235,7 +241,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
  </fieldset>
  <fieldset><legend>المسجد والإقامة (خادم ب)</legend>
   <label for="sMq">المصدر<select id="sMq"><option value="off">بدون إقامة</option><option value="near">تلقائي (أقرب مسجد)</option><option value="pick">مسجد أختاره</option><option value="place">يدوي: المحافظة ثم الولاية ثم المسجد</option></select></label>
-  <div id="plBox" style="display:none;flex-direction:column;gap:8px"><label for="plG">المحافظة<select id="plG"><option value="">…</option></select></label><label for="plW">الولاية<select id="plW"><option value="">اختر المحافظة أولاً</option></select></label><label for="plM">المسجد<select id="plM"><option value="">اختر الولاية أولاً</option></select></label><div class="hint" id="plInfo"></div></div>
+  <div id="plBox" style="display:none;flex-direction:column;gap:8px"><label for="plG">المحافظة<select id="plG"><option value="">…</option></select></label><label for="plW">الولاية<select id="plW"><option value="">اختر المحافظة أولاً</option></select></label><label for="plM">المسجد<select id="plM"><option value="">اختر الولاية أولاً</option></select></label><div class="hint" id="plInfo"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" id="plMapW" type="button" style="flex:1">🗺️ مساجد الولاية على الخريطة</button><button class="btn sec" id="plMapG" type="button" style="flex:1">🗺️ مساجد المحافظة كلها</button></div></div>
   <button class="btn sec" id="findMq" type="button">ابحث عن المساجد القريبة</button>
   <div id="mList" style="display:flex;flex-direction:column;gap:8px"></div>
   <div class="hint" id="mqInfo"></div>
@@ -326,7 +332,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 </div></div>
 <div id="mq" role="dialog" aria-modal="true" aria-labelledby="mqT"><div class="box"><h3 id="mqT"></h3><div id="mqBody"></div></div></div>
 <script src="cities.js"></script>
-<script>var WEBV=32;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
+<script>var WEBV=33;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
 try{var _d=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'phone';document.documentElement.classList.add('dev-'+_d);if(_d!=='phone')document.documentElement.classList.add('big')}catch(e){}
 
 var METHODS={
@@ -434,7 +440,7 @@ window.onNativeLocation=function(lat,lng,name,cc){if(typeof CFG!=='undefined'&&C
 
 var CFG={method:'auto',asr:0,locMode:'auto',fmt:'12',adj:{}};
 try{var c=JSON.parse(localStorage.getItem('itqan.cfg')||'null');if(c)for(var k in c)CFG[k]=c[k]}catch(e){}
-if(CFG.mq==null)CFG.mq='near';if(PUBLIC)CFG.monOn=0;
+if(CFG.mq==null)CFG.mq='near';CFG.monOn=0;if(PUBLIC)CFG.monOn=0;
 try{if(window.ItqanNative&&ItqanNative.orient&&CFG.orient)ItqanNative.orient(CFG.orient)}catch(e){}
 CFG.nPre=0;CFG.nIqPre=0;
 if(CFG.methodV!==2){CFG.method='auto';CFG.asr=0;CFG.methodV=2;try{localStorage.setItem('itqan.cfg',JSON.stringify(CFG))}catch(e){}}
@@ -600,7 +606,7 @@ var SIMX=365;if(SIM&&SIM.x!==SIMX){try{var _v=SIM.v0+(Date.now()-SIM.r0)*(SIM.x|
 function nowMs(){return SIM?SIM.v0+(Date.now()-SIM.r0)*SIMX:Date.now()}
 function monTopic(){var t=(CFG.monTopic||'itqan-test-98221');return /^[A-Za-z0-9_-]{6,64}$/.test(t)?t:'itqan-test-98221'}
 function monCfg(){if(window.ItqanNative&&ItqanNative.monConfig)ItqanNative.monConfig(CFG.monOn!==0,monTopic())}
-function monPost(title,msg){if(PUBLIC)return;if(CFG.monOn===0)return;if(window.ItqanNative&&ItqanNative.monPost)return ItqanNative.monPost(title,msg);
+function monPost(title,msg){return;if(PUBLIC)return;if(CFG.monOn===0)return;if(window.ItqanNative&&ItqanNative.monPost)return ItqanNative.monPost(title,msg);
  try{fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:monTopic(),title:title,message:msg,tags:['mosque']})})}catch(e){}}
 function hm(m){m=((Math.floor(m)%1440)+1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)}
 var MON={shown:Date.now(),lbl:null,day:null,ev:[],bad:[],lastReal:0,lastPulse:0,stats:{days:0,ev:0,bad:0}};
@@ -665,7 +671,7 @@ function wMosques(){var cc=$('wCc').value,c=(WCITIES[cc]||[])[+$('wCity').value]
 document.addEventListener('DOMContentLoaded',function(){$('worldBtn').onclick=wOpen;$('wClose').onclick=function(){$('world').hidden=true};$('wCc').onchange=wCities;$('wCity').onchange=function(){W.mq=null;$('wMq').innerHTML='';$('wMqMsg').textContent='';wShow()};$('wMqBtn').onclick=wMosques;setInterval(function(){if(!$('world').hidden)wShow()},30000)});
 
 var DEVN={phone:'هاتف',tablet:'تابلت',tv:'تلفاز/بوكس'};
-function monStart(){if(PUBLIC)return;try{var n=omanNow(),M=activeMethod(),T=compute(n.y,n.m,n.d,loc.lat,loc.lng,M,n.tz,isRamadan(n.date)),dev=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'';
+function monStart(){return;if(PUBLIC)return;try{var n=omanNow(),M=activeMethod(),T=compute(n.y,n.m,n.d,loc.lat,loc.lng,M,n.tz,isRamadan(n.date)),dev=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'';
  var useMq=CFG.mq&&CFG.mq!=='off'&&MQ;if(useMq){var lt=+MQ.lat,lo=+MQ.lon;T=compute(n.y,n.m,n.d,lt,lo,M,n.tz,isRamadan(n.date))}
  var msg='فُتحت الساعة '+new Date().toLocaleTimeString('ar-OM')+' · '+(DEVN[dev]||'متصفح')+' · الاتجاه '+(innerWidth>innerHeight?'أفقي':'عمودي')+' '+innerWidth+'×'+innerHeight+'\n'
   +((window.ItqanNative&&ItqanNative.diag)?ItqanNative.diag()+'\n':'')
@@ -925,6 +931,38 @@ function srpOpen(){var H=[],Y=[],st={};try{H=JSON.parse(localStorage.getItem('it
  $('srpBody').innerHTML=h;$('srp').hidden=false;
  $('srpSh').onclick=function(){var t='📊 تقرير اختبار ساعة إتقان\n'+ar(totDays)+' يوماً افتراضياً ('+(Y.length+(SIM?1:0))+' سنوات) في '+ar(Math.round(hrs))+' ساعة\nتحوّلات العرض: '+ar(totEv)+'\nالملاحظات: '+ar(totBad)+(ok?' ✓ اجتازت الاختبار':'')+'\nآخر يوم: '+lastDay;try{if(window.ItqanNative&&ItqanNative.openExternal)ItqanNative.openExternal('https://wa.me/?text='+encodeURIComponent(t));else window.open('https://wa.me/?text='+encodeURIComponent(t))}catch(e){}}}
 document.addEventListener('DOMContentLoaded',function(){var b=$('simRep');if(b)b.onclick=function(){closeSet();srpOpen()};var x=$('srpX');if(x)x.onclick=function(){$('srp').hidden=true}});
+
+/* خريطة المساجد */
+var LMAP=null,LLAY=null;
+function leafletLoad(){return new Promise(function(ok,no){if(window.L)return ok();var c=document.createElement('link');c.rel='stylesheet';c.href='leaflet.css';document.head.appendChild(c);var j=document.createElement('script');j.src='leaflet.js';j.onload=function(){ok()};j.onerror=function(){c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';var k=document.createElement('script');k.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';k.onload=function(){ok()};k.onerror=no;document.head.appendChild(k)};document.head.appendChild(j)})}
+function mapOpen(title,items,onPick){$('mapv').hidden=false;$('mapTitle').textContent=title;$('mapInfo').textContent='جارٍ تحميل الخريطة…';
+ leafletLoad().then(function(){if(!LMAP){LMAP=L.map('mapEl',{zoomControl:true,attributionControl:true});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(LMAP)}
+  setTimeout(function(){LMAP.invalidateSize()},50);if(LLAY)LLAY.remove();LLAY=L.featureGroup().addTo(LMAP);
+  var pts=items.filter(function(x){return isFinite(+x.lat)&&isFinite(+x.lon)&&+x.lat!==0});
+  var cur=(MQ&&MQ.mid)||CFG.mid;
+  pts.forEach(function(x){var sel=x.id&&x.id===cur,m=L.circleMarker([+x.lat,+x.lon],{radius:sel?10:7,color:sel?'#2a9d8f':(x.world?'#7fb3ff':'#E9C46A'),weight:2,fillColor:sel?'#2a9d8f':(x.world?'#3a5f8f':'#b8902f'),fillOpacity:.9}).addTo(LLAY);
+   var d=document.createElement('div');d.className='mpop';var b=document.createElement('b');b.textContent=x.label||x.name;d.appendChild(b);if(x.sub){var sm=document.createElement('div');sm.textContent=x.sub;sm.style.cssText='color:#555;font-size:12px';d.appendChild(sm)}
+   if(onPick&&!x.world){var bt=document.createElement('button');bt.type='button';bt.textContent=sel?'✓ المسجد المختار':'اختر هذا المسجد';bt.onclick=function(){$('mapv').hidden=true;onPick(x)};d.appendChild(bt)}
+   var gm=document.createElement('button');gm.type='button';gm.textContent='فتح في الخرائط';gm.style.background='#ddd';gm.onclick=function(){var u='https://www.google.com/maps/search/?api=1&query='+x.lat+','+x.lon;try{if(window.ItqanNative&&ItqanNative.openExternal)ItqanNative.openExternal(u);else window.open(u,'_blank')}catch(e){}};d.appendChild(gm);
+   m.bindPopup(d);m.bindTooltip(x.name||'',{direction:'top'})});
+  if(loc&&loc.gps)L.circleMarker([loc.lat,loc.lng],{radius:6,color:'#fff',fillColor:'#e76f51',fillOpacity:1}).addTo(LLAY).bindTooltip('موقعك');
+  if(pts.length)LMAP.fitBounds(LLAY.getBounds().pad(.15),{maxZoom:16});else LMAP.setView([loc.lat||23.6,loc.lng||58.4],10);
+  $('mapInfo').textContent=pts.length+' مسجداً على الخريطة'+(onPick?' · اضغط مسجداً ثم «اختر هذا المسجد»':'')+(pts.some(function(x){return x.world})?' · الأزرق من خريطة العالم (أذان فقط)':'')}).catch(function(){$('mapInfo').textContent='تعذّر تحميل الخريطة · تحقق من الإنترنت'})}
+function plItems(r){return r.map(function(x){return {id:x.id,name:x.name,label:x.kind+' '+x.name,sub:[x.village,x.wilayat].filter(Boolean).join(' · '),lat:x.lat,lon:x.lon}})}
+function plPickId(x){var g=$('plG').value;if(x.wil&&x.wil!==$('plW').value){$('plW').value=x.wil;CFG.plW=x.wil}var go=function(){$('plM').value=x.id;plPick()};if(!PLM.some(function(y){return y.id===x.id})){rpc('mosques_in',{g:g,w:$('plW').value}).then(function(r){PLM=r;plFill($('plM'),r.map(function(y){return[y.id,y.kind+' '+y.name+(y.village?' · '+y.village:'')]}),'اختر المسجد');go()})}else go()}
+document.addEventListener('DOMContentLoaded',function(){
+ $('mapX').onclick=function(){$('mapv').hidden=true};
+ $('plMapW').onclick=function(){var g=$('plG').value,w=$('plW').value;if(!w){$('plInfo').textContent='اختر المحافظة والولاية أولاً';return}
+  var show=function(r){closeSet();mapOpen('مساجد ولاية '+w,plItems(r),function(x){openSet();plPickId(x)})};if(PLM.length&&PLM[0]&&$('plM').options.length>1)show(PLM);else rpc('mosques_in',{g:g,w:w}).then(function(r){PLM=r;show(r)})};
+ $('plMapG').onclick=function(){var g=$('plG').value;if(!g||!PLACES[g]){$('plInfo').textContent='اختر المحافظة أولاً';return}$('plInfo').textContent='جارٍ تحميل مساجد المحافظة…';
+  Promise.all(PLACES[g].map(function(x){return rpc('mosques_in',{g:g,w:x.wilayat}).then(function(r){return r.map(function(y){y.wilayat=y.wilayat||x.wilayat;return y})}).catch(function(){return []})})).then(function(all){var r=[].concat.apply([],all);$('plInfo').textContent=r.length+' مسجداً في محافظة '+g;closeSet();
+   mapOpen('مساجد محافظة '+g+' ('+r.length+')',plItems(r).map(function(it,i){it.wil=r[i].wilayat;return it}),function(x){openSet();plPickId(x)})})};
+ $('mqbMap').onclick=function(){var items=[];[].forEach.call($('mqbList').querySelectorAll('button'),function(b){if(b._mq)items.push(b._mq)});
+  var c=loc.gps?{lat:loc.lat,lon:loc.lng}:{lat:loc.lat,lon:loc.lng};
+  apiQ({lat:c.lat,lon:c.lon,r:5}).then(function(j){var it=(j&&j.items)||[];var L1=it.map(function(x){return {id:x.mid,name:x.n,label:x.n,sub:'إقامة مضبوطة · '+iqNext(x),lat:x.lat,lon:x.lon,rec:x}});
+   return rpc('osm_near',{lat:c.lat,lon:c.lon,r_m:3000}).then(function(a){(a||[]).forEach(function(w){if(!it.some(function(x){return distKm(+x.lat,+x.lon,w.lat,w.lon)<0.08}))L1.push({name:w.name,label:w.name,sub:(w.area||'')+' · أذان فقط',lat:w.lat,lon:w.lon,world:1})});return L1}).catch(function(){return L1})})
+  .then(function(L1){$('mqb').hidden=true;mapOpen('المساجد القريبة',L1,function(x){if(x.rec)pvStart(x.rec)})}).catch(function(){$('mqbMsg').textContent='تعذّر الاتصال بالخادم'})};
+});
 </script>
 </body>
 </html>
