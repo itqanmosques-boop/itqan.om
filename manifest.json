@@ -1,9 +1,9 @@
 {
  "web": {
-  "version": 33,
-  "sha256": "d5b663d58c0309929167668a26e3910bb9e5c7386efa46bae4d4c3d38132fcfd",
+  "version": 34,
+  "sha256": "a79a2665e048f9b0c6e3b8990d13278e7a8df4675b73b2b412bffc43d7da942c",
   "min_apk": 860,
-  "url": "web/index-33.html"
+  "url": "web/index-34.html"
  },
  "apk": {
   "public": {
