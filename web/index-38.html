@@ -395,7 +395,7 @@ function ieTimes(lat,lon,tz,y,m,d,M,ram){
 function compute(y,m,d,lat,lng,M,tz,ramadan){
  var t=ieTimes(lat,lng,tz,y,m,d,M,ramadan);
  if((t.sunset==null||t.sunrise==null)&&Math.abs(lat)>48.5) return compute(y,m,d,lat>0?48.5:-48.5,lng,M,tz,ramadan);// polar day/night: nearest-latitude rule
- var r={fajr:t.fajr,sunrise:t.sunrise,dhuhr:t.dhuhr,asr:t.asr,maghrib:t.maghrib,isha:t.isha};
+ var r={fajr:t.fajr,sunrise:t.sunrise,dhuhr:t.dhuhr,asr:t.asr,maghrib:(t.maghrib==null?t.sunset:t.maghrib),isha:t.isha};// maghrib angle not reached (grazing): use sunset
  if(r.sunset==null)r.sunset=null;
  var dayLen=(t.sunset!=null&&t.sunrise!=null)?ieWrap(t.sunset-t.sunrise):null;
  if(dayLen!=null){var night=1440-dayLen;
