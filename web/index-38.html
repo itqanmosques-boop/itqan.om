@@ -378,7 +378,7 @@ function ieWrap(x){return ((x%1440)+1440)%1440}
 function ieSun(ms){var n=(ms-Date.UTC(2000,0,1,12))/86400000;var L=((280.460+0.9856474*n)%360+360)%360;var g=(((357.528+0.9856003*n)%360+360)%360)*Math.PI/180;var lam=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*Math.PI/180;var eps=(23.439-0.0000004*n)*Math.PI/180;var dec=Math.asin(Math.sin(eps)*Math.sin(lam));var ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam));var e=L-ra*180/Math.PI;e=((e+180)%360+360)%360-180;return{dec:dec,eot:4*e}}
 function ieHA(lat,dec,alt){var p=lat*Math.PI/180,a=alt*Math.PI/180;var c=(Math.sin(a)-Math.sin(p)*Math.sin(dec))/(Math.cos(p)*Math.cos(dec));if(c>1||c<-1)return null;return Math.acos(c)*180/Math.PI}
 function ieAsrAlt(lat,dec,t){return Math.atan(1/(t+Math.tan(Math.abs(lat*Math.PI/180-dec))))*180/Math.PI}
-function ieSolve(dayMs,lon,tz,lat,fn,sign){var ut=12-tz-lon/15,res=null;for(var i=0;i<3;i++){var s=ieSun(dayMs+ut*3600000);var tr=12-lon/15-s.eot/60;var H=fn(lat,s.dec);if(H===null){if(i===2)return null;continue}ut=tr+sign*H/15;res=ut}return res+tz}
+function ieSolve(dayMs,lon,tz,lat,fn,sign){var ut=12-tz-lon/15+sign*6,res=null;for(var i=0;i<4;i++){var s=ieSun(dayMs+ut*3600000);var tr=12-lon/15-s.eot/60;var H=fn(lat,s.dec);if(H===null){if(i===3)return null;continue}ut=tr+sign*H/15;res=ut}return res+tz}
 function ieTransit(dayMs,lon,tz){var ut=12-lon/15;for(var i=0;i<3;i++){var s=ieSun(dayMs+ut*3600000);ut=12-lon/15-s.eot/60}return ut+tz}
 function ieTimes(lat,lon,tz,y,m,d,M,ram){
  var dayMs=Date.UTC(y,m-1,d),im=(ram&&M.imR)||M.im,mg=M.mg||.833,asrF=M.asr||1,o={};
