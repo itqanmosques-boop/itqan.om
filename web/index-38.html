@@ -56,6 +56,7 @@ html,body{height:100%;background:#070B14;color:#F5F1E8;font-family:"Tajawal","No
 .lbl{font-size:min(3.8vw,2vh);color:var(--dim)}
 .cd{font-size:min(6.5vw,3.6vh);font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .date{width:100%;max-width:560px;text-align:center;padding:10px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.rmd{font-size:min(3.2vw,1.7vh);color:#E9C46A;margin-top:4px;font-weight:700}
 .date b{font-size:min(4.4vw,2.3vh)}.date div{font-size:min(3.6vw,1.9vh);color:var(--dim);margin-top:2px}
 .grid{width:100%;max-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .p{height:min(15vw,7.6vh);padding:0 16px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
@@ -229,7 +230,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
   <div class="c"><div class="now" id="now">--:--</div><div class="lbl" id="nextLbl"></div><div class="cd" id="cd"></div><div class="iqbig" id="iqbig"></div></div>
  </div>
  <div class="side">
-  <div class="date"><b id="hijri"></b><div id="greg"></div></div>
+  <div class="date"><b id="hijri"></b><div id="greg"></div><div id="rmd" class="rmd"></div></div>
   <div class="grid" id="grid"></div>
  </div>
  <div class="note" style="display:flex;flex-direction:column;gap:2px;align-items:center"><div id="note">الحساب: وزارة الأوقاف · الفجر 18° · العشاء 18° · +5 د للظهر والعصر والمغرب · توقيت عُمان</div><div class="sig">© adamnet AlKhusaibi <span id="sigV" dir="ltr" style="opacity:.75"></span></div></div>
@@ -454,9 +455,11 @@ function tick(){
  var hij='';try{hij=new Intl.DateTimeFormat('ar-OM-u-ca-islamic-umalqura',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(n.date)}catch(e){}
  document.getElementById('hijri').textContent=hij;
  try{document.getElementById('greg').textContent=new Intl.DateTimeFormat('ar-OM',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(n.date)}catch(e){}
+ try{var rk=n.y+'-'+n.m+'-'+n.d;if(window.__rmK!==rk){window.__rmK=rk;var rdays=daysToRamadan(new Date(Date.UTC(n.y,n.m-1,n.d)));document.getElementById('rmd').textContent=rdays==null?'':'باقي على رمضان ١٤٤٨: '+rdays+' يوماً (تقديري حسب أم القرى، ينتظر إعلان الأوقاف)'}}catch(e){}
  document.getElementById('note').textContent='الحساب: '+M.n+(M.manual?' · مضبوط يدوياً':(M.v?' · مُتحقَّق منه':' · تقريبي'))+(M.asr===2?' · العصر حنفي':'')+' · '+(n.tz>=0?'UTC+':'UTC')+n.tz;
  document.getElementById('place').textContent=farMq?((loc.name||'موقعك')+' · بعيد عن المسجد'):(CFG.mq==='near'&&!MQ&&WMQ?WMQ.n+' · أذان فقط':CFG.mq==='near'&&!MQ&&mqErr?(loc.name||'موقعك')+' · لا مسجد قريب':useMq?mqLabel(MQ):loc.name)||(loc.lat.toFixed(3)+'، '+loc.lng.toFixed(3));
 }
+function daysToRamadan(d){var f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{timeZone:"UTC",month:"numeric",day:"numeric"});for(var i=1;i<=400;i++){var t=new Date(d.getTime()+i*864e5),pa=f.formatToParts(t),m=+pa.find(function(x){return x.type==="month"}).value,dd=+pa.find(function(x){return x.type==="day"}).value;if(m===9&&dd===1)return i}return null}
 function isRamadan(d){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',month:'numeric'}).format(d)==='9'}catch(e){return false}}
 window.onNativeLocation=function(lat,lng,name,cc){if(typeof CFG!=='undefined'&&CFG.locMode==='manual'){loc.cc=cc||loc.cc;return}var moved=!isFinite(loc.lat)||distKm(loc.lat,loc.lng,lat,lng)>1;loc={lat:lat,lng:lng,name:name||(moved?'':loc.name),cc:cc||(moved?'':loc.cc),gps:1};var nearMv=!isFinite(window.__nqLa)||distKm(window.__nqLa,window.__nqLo,lat,lng)>0.15;if(CFG.mq==='near'&&(moved||(nearMv&&Date.now()-(window.__nqT||0)>60000))){window.__nqLa=lat;window.__nqLo=lng;window.__nqT=Date.now();setTimeout(refreshMq,500)}try{localStorage.setItem('itqan.loc',JSON.stringify(loc))}catch(e){}tick()};
 
