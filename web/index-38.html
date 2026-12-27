@@ -455,7 +455,7 @@ function tick(){
  var hij='';try{hij=new Intl.DateTimeFormat('ar-OM-u-ca-islamic-umalqura',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(n.date)}catch(e){}
  document.getElementById('hijri').textContent=hij;
  try{document.getElementById('greg').textContent=new Intl.DateTimeFormat('ar-OM',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(n.date)}catch(e){}
- try{var rk=n.y+'-'+n.m+'-'+n.d;if(window.__rmK!==rk){window.__rmK=rk;var nx=nextOcc(new Date(Date.UTC(n.y,n.m-1,n.d)));document.getElementById('rmd').textContent=!nx?'':(nx.days===0?'اليوم: '+nx.n:'باقي على '+nx.n+': '+nx.days+' يوماً'+(nx.off?'':' (تقديري، ينتظر إعلان الأوقاف)'))}}catch(e){}
+ try{var rk=n.y+'-'+n.m+'-'+n.d;if(window.__rmK!==rk){window.__rmK=rk;var nx=nextOcc(new Date(Date.UTC(n.y,n.m-1,n.d)));document.getElementById('rmd').textContent=!nx?'':(nx.days===0?'اليوم: '+nx.n:'باقي على '+nx.n+': '+nx.days+' يوماً'+(nx.off?' (حسب إعلان الأوقاف)':' (تقديري، ينتظر إعلان الأوقاف)'))}}catch(e){}
  document.getElementById('note').textContent='الحساب: '+M.n+(M.manual?' · مضبوط يدوياً':(M.v?' · مُتحقَّق منه':' · تقريبي'))+(M.asr===2?' · العصر حنفي':'')+' · '+(n.tz>=0?'UTC+':'UTC')+n.tz;
  document.getElementById('place').textContent=farMq?((loc.name||'موقعك')+' · بعيد عن المسجد'):(CFG.mq==='near'&&!MQ&&WMQ?WMQ.n+' · أذان فقط':CFG.mq==='near'&&!MQ&&mqErr?(loc.name||'موقعك')+' · لا مسجد قريب':useMq?mqLabel(MQ):loc.name)||(loc.lat.toFixed(3)+'، '+loc.lng.toFixed(3));
 }
@@ -467,6 +467,8 @@ function nextOcc(d){var f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-l
   if(days===null){off=false;for(var i=0;i<=400;i++){var pa=f.formatToParts(new Date(d.getTime()+i*864e5)),mm=+pa.find(function(x){return x.type==='month'}).value,dd=+pa.find(function(x){return x.type==='day'}).value;if(mm===o.m&&dd===o.d){days=i;break}}}
   if(days!==null&&(!best||days<best.days))best={n:o.n,days:days,off:off}});
  return best}
+function loadOcc(){try{fetch('https://raw.githubusercontent.com/itqanmosques-boop/itqan.om/main/occasions.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.official){OFFICIAL=j.official;window.__rmK=null}}).catch(function(){})}catch(e){}}
+loadOcc();setInterval(loadOcc,3600000);
 function isRamadan(d){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',month:'numeric'}).format(d)==='9'}catch(e){return false}}
 window.onNativeLocation=function(lat,lng,name,cc){if(typeof CFG!=='undefined'&&CFG.locMode==='manual'){loc.cc=cc||loc.cc;return}var moved=!isFinite(loc.lat)||distKm(loc.lat,loc.lng,lat,lng)>1;loc={lat:lat,lng:lng,name:name||(moved?'':loc.name),cc:cc||(moved?'':loc.cc),gps:1};var nearMv=!isFinite(window.__nqLa)||distKm(window.__nqLa,window.__nqLo,lat,lng)>0.15;if(CFG.mq==='near'&&(moved||(nearMv&&Date.now()-(window.__nqT||0)>60000))){window.__nqLa=lat;window.__nqLo=lng;window.__nqT=Date.now();setTimeout(refreshMq,500)}try{localStorage.setItem('itqan.loc',JSON.stringify(loc))}catch(e){}tick()};
 
