@@ -1,22 +1,22 @@
 {
- "web": {
-  "version": 41,
-  "sha256": "932a7ec8b12402a64c6bd1fc35182c394284b150b37e9c1ebb9f956e65a77758",
-  "min_apk": 860,
-  "url": "web/index-38.html"
- },
- "apk": {
-  "public": {
-   "version": 980,
-   "sha256": "7336ff67c10f96bb59d3ce25ced7e82a82ab4fd9c54daf432c78241ab5cf0fed",
-   "url": "apk/itqan-public-980.apk",
-   "notes": "خريطة مساجد الولاية والمحافظة والمساجد القريبة"
+  "web": {
+    "version": 42,
+    "sha256": "f2e9b5f12e2254796f6056a9a79d3cfad9d227a7cca7766caf5b37fe0644fcf4",
+    "min_apk": 860,
+    "url": "web/index-38.html"
   },
-  "ntfy": {
-   "version": 980,
-   "sha256": "a122c1023d62ccb7900292d1a4430be7009cd1b6f8e53e791058eed8e9b98689",
-   "url": "apk/itqan-ntfy-980.apk",
-   "notes": "خريطة مساجد الولاية والمحافظة والمساجد القريبة"
+  "apk": {
+    "public": {
+      "version": 980,
+      "sha256": "7336ff67c10f96bb59d3ce25ced7e82a82ab4fd9c54daf432c78241ab5cf0fed",
+      "url": "apk/itqan-public-980.apk",
+      "notes": "خريطة مساجد الولاية والمحافظة والمساجد القريبة"
+    },
+    "ntfy": {
+      "version": 980,
+      "sha256": "a122c1023d62ccb7900292d1a4430be7009cd1b6f8e53e791058eed8e9b98689",
+      "url": "apk/itqan-ntfy-980.apk",
+      "notes": "خريطة مساجد الولاية والمحافظة والمساجد القريبة"
+    }
   }
- }
 }
