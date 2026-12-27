@@ -455,11 +455,18 @@ function tick(){
  var hij='';try{hij=new Intl.DateTimeFormat('ar-OM-u-ca-islamic-umalqura',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(n.date)}catch(e){}
  document.getElementById('hijri').textContent=hij;
  try{document.getElementById('greg').textContent=new Intl.DateTimeFormat('ar-OM',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(n.date)}catch(e){}
- try{var rk=n.y+'-'+n.m+'-'+n.d;if(window.__rmK!==rk){window.__rmK=rk;var rdays=daysToRamadan(new Date(Date.UTC(n.y,n.m-1,n.d)));document.getElementById('rmd').textContent=rdays==null?'':'باقي على رمضان ١٤٤٨: '+rdays+' يوماً (تقديري حسب أم القرى، ينتظر إعلان الأوقاف)'}}catch(e){}
+ try{var rk=n.y+'-'+n.m+'-'+n.d;if(window.__rmK!==rk){window.__rmK=rk;var nx=nextOcc(new Date(Date.UTC(n.y,n.m-1,n.d)));document.getElementById('rmd').textContent=!nx?'':(nx.days===0?'اليوم: '+nx.n:'باقي على '+nx.n+': '+nx.days+' يوماً'+(nx.off?'':' (تقديري، ينتظر إعلان الأوقاف)'))}}catch(e){}
  document.getElementById('note').textContent='الحساب: '+M.n+(M.manual?' · مضبوط يدوياً':(M.v?' · مُتحقَّق منه':' · تقريبي'))+(M.asr===2?' · العصر حنفي':'')+' · '+(n.tz>=0?'UTC+':'UTC')+n.tz;
  document.getElementById('place').textContent=farMq?((loc.name||'موقعك')+' · بعيد عن المسجد'):(CFG.mq==='near'&&!MQ&&WMQ?WMQ.n+' · أذان فقط':CFG.mq==='near'&&!MQ&&mqErr?(loc.name||'موقعك')+' · لا مسجد قريب':useMq?mqLabel(MQ):loc.name)||(loc.lat.toFixed(3)+'، '+loc.lng.toFixed(3));
 }
-function daysToRamadan(d){var f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{timeZone:"UTC",month:"numeric",day:"numeric"});for(var i=1;i<=400;i++){var t=new Date(d.getTime()+i*864e5),pa=f.formatToParts(t),m=+pa.find(function(x){return x.type==="month"}).value,dd=+pa.find(function(x){return x.type==="day"}).value;if(m===9&&dd===1)return i}return null}
+var OCC=[{k:'ram',n:'بداية رمضان',m:9,d:1},{k:'fit',n:'عيد الفطر',m:10,d:1},{k:'ada',n:'عيد الأضحى',m:12,d:10},{k:'hij',n:'رأس السنة الهجرية',m:1,d:1},{k:'ash',n:'عاشوراء',m:1,d:10},{k:'mawl',n:'المولد النبوي',m:3,d:12},{k:'isr',n:'الإسراء والمعراج',m:7,d:27}];
+var OFFICIAL={}; // عند إعلان الأوقاف رسمياً يُكتب هنا، مثال: {ram:'2027-02-08'}
+function nextOcc(d){var f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',month:'numeric',day:'numeric'}),best=null;
+ OCC.forEach(function(o){var days=null,off=!!OFFICIAL[o.k];
+  if(off){var p=OFFICIAL[o.k].split('-'),t=Date.UTC(+p[0],+p[1]-1,+p[2]);days=Math.round((t-d.getTime())/864e5);if(days<0)days=null}
+  if(days===null){off=false;for(var i=0;i<=400;i++){var pa=f.formatToParts(new Date(d.getTime()+i*864e5)),mm=+pa.find(function(x){return x.type==='month'}).value,dd=+pa.find(function(x){return x.type==='day'}).value;if(mm===o.m&&dd===o.d){days=i;break}}}
+  if(days!==null&&(!best||days<best.days))best={n:o.n,days:days,off:off}});
+ return best}
 function isRamadan(d){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',month:'numeric'}).format(d)==='9'}catch(e){return false}}
 window.onNativeLocation=function(lat,lng,name,cc){if(typeof CFG!=='undefined'&&CFG.locMode==='manual'){loc.cc=cc||loc.cc;return}var moved=!isFinite(loc.lat)||distKm(loc.lat,loc.lng,lat,lng)>1;loc={lat:lat,lng:lng,name:name||(moved?'':loc.name),cc:cc||(moved?'':loc.cc),gps:1};var nearMv=!isFinite(window.__nqLa)||distKm(window.__nqLa,window.__nqLo,lat,lng)>0.15;if(CFG.mq==='near'&&(moved||(nearMv&&Date.now()-(window.__nqT||0)>60000))){window.__nqLa=lat;window.__nqLo=lng;window.__nqT=Date.now();setTimeout(refreshMq,500)}try{localStorage.setItem('itqan.loc',JSON.stringify(loc))}catch(e){}tick()};
 
