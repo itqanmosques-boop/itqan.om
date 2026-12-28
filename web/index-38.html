@@ -1055,7 +1055,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=$('simRep');if(b)b
 var LMAP=null,LLAY=null;
 function leafletLoad(){return new Promise(function(ok,no){if(window.L)return ok();var c=document.createElement('link');c.rel='stylesheet';c.href='leaflet.css';document.head.appendChild(c);var j=document.createElement('script');j.src='leaflet.js';j.onload=function(){ok()};j.onerror=function(){c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';var k=document.createElement('script');k.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';k.onload=function(){ok()};k.onerror=no;document.head.appendChild(k)};document.head.appendChild(j)})}
 function mapOpen(title,items,onPick){$('mapv').hidden=false;$('mapTitle').textContent=title;$('mapInfo').textContent='جارٍ تحميل الخريطة…';
- leafletLoad().then(function(){if(!LMAP){LMAP=L.map('mapEl',{zoomControl:true,attributionControl:true});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(LMAP)}
+ leafletLoad().then(function(){if(!LMAP){LMAP=L.map('mapEl',{zoomControl:true,attributionControl:true});L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'}).addTo(LMAP)}
   setTimeout(function(){LMAP.invalidateSize()},50);if(LLAY)LLAY.remove();LLAY=L.featureGroup().addTo(LMAP);
   var pts=items.filter(function(x){return isFinite(+x.lat)&&isFinite(+x.lon)&&+x.lat!==0});
   var cur=(MQ&&MQ.mid)||CFG.mid;
