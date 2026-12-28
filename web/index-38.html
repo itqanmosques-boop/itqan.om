@@ -84,6 +84,8 @@ html,body{height:100%;background:#070B14;color:#F5F1E8;font-family:"Tajawal","No
 .dCard{border:1.5px solid #D4A437;border-radius:16px;padding:10px 12px;background:#fff;text-align:center;font-weight:700;line-height:1.8;font-size:min(3.4vw,1.9vh);color:#0C4A2E}
 .dCard.big{font-size:min(4.6vw,2.6vh)}
 .dCard.sm{font-size:min(2.9vw,1.6vh);line-height:1.7}
+.triRow{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.triRow .dCard{font-size:min(3.4vw,1.9vh)}
 .dCard .dC{display:inline-block;margin-top:4px;background:#0C4A2E;color:#fff;border-radius:999px;padding:2px 12px;font-size:min(2.8vw,1.5vh)}
 .dua .iqStrip div{background:#fff;border:1px solid #D4A437;color:#0C4A2E}
 .dua .iqStrip b{color:#0C4A2E}
@@ -474,13 +476,13 @@ var lastBg='';setTimeout(paintMutes,0);
 var DUA_PAGES=[
  {t:'الاستغفار والسلام',it:[['أستغفر الله','٣ مرات','big'],['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام','','']]},
  {t:'التهليل',it:[['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت ولا معطي لما منعت ولا ينفع ذا الجد منك الجد','','wide']]},
- {t:'التسبيح وتمام المئة',it:[['سبحان الله','٣٣','sm'],['الحمد لله','٣٣','sm'],['الله أكبر','٣٣','sm'],['تمام المئة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير','','wide']]},
+ {t:'التسبيح وتمام المئة',it:[['سبحان الله','٣٣','tri'],['الحمد لله','٣٣','tri'],['الله أكبر','٣٣','tri'],['تمام المئة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير','','wide']]},
  {t:'آية الكرسي والمعوذات',it:[['آية الكرسي','مرة واحدة دبر كل صلاة مكتوبة','wide'],['المعوذات: الإخلاص، الفلق، الناس','مرة بعد الظهر والعصر والعشاء، وثلاث مرات بعد الفجر والمغرب','wide']]},
  {t:'أدعية',it:[['اللهم أعني على ذكرك وشكرك وحسن عبادتك','','sm'],['اللهم إني أعوذ بك من الكفر والفقر وعذاب القبر','','sm'],['رب قني عذابك يوم تبعث عبادك','','sm'],['اللهم إني أعوذ بك من الجبن والبخل وأرذل العمر وفتنة الدنيا وعذاب القبر','','sm'],['اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً','','wide']]}
 ];
 function adig(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 function duaRender(idx){var P=DUA_PAGES[idx];document.getElementById('duaRib').textContent='أذكار بعد الصلاة';document.getElementById('duaSub').textContent=P.t;document.getElementById('duaPg').textContent='الصفحة '+adig(idx+1)+' من '+adig(DUA_PAGES.length);
- document.getElementById('duaBody').innerHTML=P.it.map(function(x){return '<div class="dCard '+(x[2]||'')+'">'+x[0]+(x[1]?'<br><span class="dC">'+x[1]+'</span>':'')+'</div>'}).join('')}
+ var card=function(x){return '<div class="dCard '+(x[2]==='tri'?'tri':(x[2]||''))+'">'+x[0]+(x[1]?'<br><span class="dC">'+x[1]+'</span>':'')+'</div>'},html='',row='';P.it.forEach(function(x){if(x[2]==='tri'){row+=card(x);return}if(row){html+='<div class="triRow">'+row+'</div>';row=''}html+=card(x)});if(row)html+='<div class="triRow">'+row+'</div>';document.getElementById('duaBody').innerHTML=html}
 function tick(){
  var farMq=CFG.mq&&CFG.mq!=='off'&&MQ&&CFG.locMode!=='manual'&&loc.gps&&distKm(loc.lat,loc.lng,+MQ.lat,+MQ.lon)>5,useMq=(PV&&MQ)||(CFG.mq&&CFG.mq!=='off'&&MQ&&!farMq),LA=useMq?+MQ.lat:loc.lat,LO=useMq?+MQ.lon:loc.lng;var n=omanNow(),cc=countryCode(),M=activeMethod(),ram=isRamadan(n.date),T=compute(n.y,n.m,n.d,LA,LO,M,n.tz,ram),nowMin=n.sec/60;
  IQ=(useMq||CFG.iqSrc==='manual')?iqamaFor(T):null;inAppAlerts(n,T,IQ);try{smTick(n,T,IQ)}catch(e){}document.body.classList.toggle('full',(CFG.img||'full')==='full');
