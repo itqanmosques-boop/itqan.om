@@ -863,7 +863,7 @@ if(IS_WEB){(function(){
  function startGeo(){if(!navigator.geolocation)return;navigator.geolocation.watchPosition(function(p){var la=p.coords.latitude,lo=p.coords.longitude,n=nearCity(la,lo);try{onNativeLocation(la,lo,n[0],n[1])}catch(e){}},function(){},{enableHighAccuracy:true,maximumAge:600000,timeout:30000})}
  var wl=null;function wake(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){wl=null})}).catch(function(){})}catch(e){}}
  document.addEventListener('visibilitychange',function(){if(!document.hidden)wake()});
- document.addEventListener('DOMContentLoaded',function(){var g=$('webGate');if(!g)return;g.hidden=true;var fst=function(){try{$('webGo').onclick()}catch(e){}};document.addEventListener('pointerdown',fst,{once:true});document.addEventListener('keydown',fst,{once:true});setTimeout(function(){if(!WEBAUD)fst()},4000);
+ document.addEventListener('DOMContentLoaded',function(){var g=$('webGate');if(!g)return;g.hidden=false;
   $('webGo').onclick=function(){try{WEBAUD=new Audio();WEBAUD.src='snd/chime_beep.mp3';WEBAUD.volume=0.01;var pr=WEBAUD.play();if(pr&&pr.then)pr.then(function(){WEBAUD.pause();WEBAUD.volume=1}).catch(function(){WEBAUD.volume=1})}catch(e){}
    wake();startGeo();g.hidden=true;try{if(document.documentElement.requestFullscreen&&!/iPhone|iPad/.test(navigator.userAgent))document.documentElement.requestFullscreen()}catch(e){}};
   var fs=document.querySelectorAll('fieldset');fs.forEach(function(f){var lg=f.querySelector('legend');if(lg&&/التحديثات|التشغيل التلقائي|المراقبة المستمرة/.test(lg.textContent))f.classList.add('nativeOnly')});
