@@ -87,6 +87,14 @@ html,body{height:100%;background:#070B14;color:#F5F1E8;font-family:"Tajawal","No
 .dCard .dC{display:inline-block;margin-top:4px;background:#0C4A2E;color:#fff;border-radius:999px;padding:2px 12px;font-size:min(2.8vw,1.5vh)}
 .dua .iqStrip div{background:#fff;border:1px solid #D4A437;color:#0C4A2E}
 .dua .iqStrip b{color:#0C4A2E}
+.duaClock{text-align:center;font-weight:800;color:#0C4A2E;font-size:min(17vw,10vh);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.01em;margin:0 0 6px;direction:ltr}
+.duaClock small{font-size:.3em;color:#8A6A1F;margin-inline-start:.3em;font-weight:700}
+.duaClock .sec,.duaClock small:empty{display:none}
+.iqHead{text-align:center;font-weight:800;color:#8A6A1F;font-size:min(3.2vw,1.8vh);margin-top:12px;letter-spacing:.04em}
+.dua .iqStrip{gap:8px;margin-top:6px}
+.dua .iqStrip div{padding:8px 2px;border-radius:14px;font-weight:700;font-size:min(2.8vw,1.6vh)}
+.dua .iqStrip b{font-size:min(4.6vw,2.7vh);font-weight:800;margin-top:2px;direction:ltr}
+.duaSig{margin-top:12px;text-align:center;font-size:min(2.6vw,1.4vh);color:#8A6A1F;letter-spacing:.06em;direction:ltr;font-weight:700}
 .p{height:min(15vw,7.6vh);padding:0 16px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
 .p>span:first-child{font-size:min(4.6vw,2.4vh);font-weight:700}
 .p>span:nth-child(2){font-size:min(5vw,2.6vh);font-weight:700;font-variant-numeric:tabular-nums}
@@ -262,7 +270,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
   <div class="date"><b id="hijri"></b><div id="greg"></div><div id="rmd" class="rmd"></div></div>
   <div class="grid" id="grid"></div>
   <div class="nightT" id="nightT"></div>
-  <div class="dua" id="dua" hidden onclick="window.__duaAdv=(window.__duaAdv||0)+1;window.__duaKey=null"><div class="duaBrand">إتقان</div><div class="duaRib" id="duaRib"></div><div class="duaSub" id="duaSub"></div><div class="duaPg" id="duaPg"></div><div class="duaBody" id="duaBody"></div><div class="iqStrip" id="iqStrip"></div></div>
+  <div class="dua" id="dua" hidden onclick="window.__duaAdv=(window.__duaAdv||0)+1;window.__duaKey=null"><div class="duaClock" id="duaClock"></div><div class="duaBrand">إتقان</div><div class="duaRib" id="duaRib"></div><div class="duaSub" id="duaSub"></div><div class="duaPg" id="duaPg"></div><div class="duaBody" id="duaBody"></div><div class="iqHead">أوقات الإقامة</div><div class="iqStrip" id="iqStrip"></div><div class="duaSig">© adamnet AlKhusaibi</div></div>
  </div>
  <div class="note" style="display:flex;flex-direction:column;gap:2px;align-items:center"><div id="note">الحساب: وزارة الأوقاف · الفجر 18° · العشاء 18° · +5 د للظهر والعصر والمغرب · توقيت عُمان</div><div class="sig">© adamnet AlKhusaibi <span id="sigV" dir="ltr" style="opacity:.75"></span></div></div>
 </div>
@@ -483,7 +491,7 @@ function tick(){
  for(var i=0;i<ORDER.length;i++){if(ORDER[i]!=='sunrise'&&T[ORDER[i]]>nowMin){next=ORDER[i];break}}
  try{var nk=n.y+'-'+n.m+'-'+n.d+'-'+T.maghrib;if(window.__ntK!==nk){window.__ntK=nk;var tm2=new Date(n.date.getTime()+864e5),TN=compute(tm2.getUTCFullYear(),tm2.getUTCMonth()+1,tm2.getUTCDate(),LA,LO,M,n.tz,ram),night=(TN.fajr+1440)-T.maghrib,mid=h12(Math.floor(T.maghrib+night/2)),third=h12(Math.floor(T.maghrib+2*night/3));document.getElementById('nightT').innerHTML='منتصف الليل <b>'+mid.t+' '+mid.ap+'</b> · ثلث الليل الأخير <b>'+third.t+' '+third.ap+'</b>'}}catch(e){}
  try{var DM=CFG.duaMin==null?5:+CFG.duaMin,duaK=null;['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var st=T[k]+DM;if(nowMin>=st&&nowMin<st+10)duaK=k});
-  document.getElementById('dua').hidden=!duaK;document.getElementById('grid').hidden=!!duaK;document.getElementById('nightT').hidden=!!duaK;
+  document.getElementById('dua').hidden=!duaK;if(duaK)document.getElementById('duaClock').innerHTML=document.getElementById('now').innerHTML;document.getElementById('grid').hidden=!!duaK;document.getElementById('nightT').hidden=!!duaK;
   if(duaK){var el=(nowMin-(T[duaK]+DM))*60+n.sec,idx=(Math.floor(el/20)+(window.__duaAdv||0))%DUA_PAGES.length,dk=duaK+':'+idx;
    if(window.__duaKey!==dk){window.__duaKey=dk;duaRender(idx)}
    document.getElementById('iqStrip').innerHTML=['fajr','dhuhr','asr','maghrib','isha'].map(function(k){var q=IQ&&IQ[k]!=null?h12(IQ[k]):null;return '<div>'+NAMES[k]+'<b>'+(q?q.t+' '+q.ap:'—')+'</b></div>'}).join('')}
