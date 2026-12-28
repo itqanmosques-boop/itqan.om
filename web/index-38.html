@@ -72,6 +72,12 @@ html,body{height:100%;background:#070B14;color:#F5F1E8;font-family:"Tajawal","No
 .ring .kaaba{position:absolute;left:14%;top:14%;width:72%;height:72%;z-index:0;pointer-events:none;animation:kbFloat 6s ease-in-out infinite}
 .ring .kaaba svg{width:100%;height:100%;filter:drop-shadow(0 0 12px rgba(233,196,106,.45))}
 @keyframes kbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.iqBg{position:fixed;inset:0;z-index:60;background:url('kaaba-iq.jpg') center/cover no-repeat #05080e;display:flex;align-items:center;justify-content:center}
+.iqBg[hidden]{display:none!important}
+.iqBg::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,14,.35),rgba(5,8,14,.1) 45%,rgba(5,8,14,.5))}
+.iqBgClock{position:relative;font-weight:800;font-size:min(20vw,20vh);color:#fff;line-height:1;direction:ltr;font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(233,196,106,.65),0 4px 0 #3d2a0a}
+.iqBgClock small{font-size:.3em;margin-inline-start:.2em}
+.iqBgClock .sec,.iqBgClock small:empty{display:none}
 .dua{width:100%;max-width:560px;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-sizing:border-box}
 .duaT{font-weight:800;color:#E9C46A;text-align:center;font-size:min(4vw,2.2vh);margin-bottom:6px}
 .duaL{max-height:40vh;overflow:auto;font-size:min(3.1vw,1.8vh);line-height:1.8}
@@ -287,6 +293,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
   <div class="date"><b id="hijri"></b><div id="greg"></div><div id="rmd" class="rmd"></div></div>
   <div class="grid" id="grid"></div>
   <div class="nightT" id="nightT"></div>
+  <div class="iqBg" id="iqBg" hidden><div class="iqBgClock" id="iqBgClock"></div></div>
   <div class="dua" id="dua" hidden onclick="window.__duaAdv=(window.__duaAdv||0)+1;window.__duaKey=null"><div class="duaClock" id="duaClock"></div><div class="duaBrand">إتقان</div><div class="duaRib" id="duaRib"></div><div class="duaSub" id="duaSub"></div><div class="duaPg" id="duaPg"></div><div class="duaBody" id="duaBody"></div><div class="iqHead">أوقات الإقامة</div><div class="iqStrip" id="iqStrip"></div><div class="duaSig">© adamnet AlKhusaibi</div></div>
  </div>
  <div class="note" style="display:flex;flex-direction:column;gap:2px;align-items:center"><div id="note">الحساب: وزارة الأوقاف · الفجر 18° · العشاء 18° · +5 د للظهر والعصر والمغرب · توقيت عُمان</div><div class="sig">© adamnet AlKhusaibi <span id="sigV" dir="ltr" style="opacity:.75"></span></div></div>
@@ -382,6 +389,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
   <div class="hint">للتلفاز وشاشات المساجد التي ليس فيها حساس: اختر الاتجاه يدوياً، والعمودي للشاشة المعلّقة طولياً.</div>
   <label for="sImg">صورة المسجد<select id="sImg"><option value="full">كاملة بحجم الشاشة</option><option value="shade">مع تظليل أسفلها</option></select></label>
   <label for="sDua">أدعية بعد الأذان (بالدقائق)<input id="sDua" type="number" min="0" max="30" step="1" value="5"></label>
+  <label for="sIqBg">خلفية الكعبة بعد الإقامة (بالدقائق، 0 للإيقاف)<input id="sIqBg" type="number" min="0" max="30" step="1" value="5"></label>
   <label for="sFmt">صيغة الوقت<select id="sFmt"><option value="12">12 ساعة</option><option value="24">24 ساعة</option></select></label>
  </fieldset>
  <fieldset><legend>تطبيق مجاني · شاركه</legend>
@@ -511,6 +519,7 @@ function tick(){
  try{var nk=n.y+'-'+n.m+'-'+n.d+'-'+T.maghrib;if(window.__ntK!==nk){window.__ntK=nk;var tm2=new Date(n.date.getTime()+864e5),TN=compute(tm2.getUTCFullYear(),tm2.getUTCMonth()+1,tm2.getUTCDate(),LA,LO,M,n.tz,ram),night=(TN.fajr+1440)-T.maghrib,mid=h12(Math.floor(T.maghrib+night/2)),third=h12(Math.floor(T.maghrib+2*night/3));document.getElementById('nightT').innerHTML='<div class="nRow"><span>منتصف الليل</span><b>'+mid.t+' '+mid.ap+'</b></div><div class="nRow"><span>ثلث الليل الأخير</span><b>'+third.t+' '+third.ap+'</b></div>'}}catch(e){}
  try{var DM=CFG.duaMin==null?5:+CFG.duaMin,duaK=null;['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var st=T[k]+DM;if(nowMin>=st&&nowMin<st+10)duaK=k});
   document.getElementById('dua').hidden=!duaK;var rEl=document.querySelector('.ring');if(rEl)rEl.style.display=duaK?'none':'';if(duaK)document.getElementById('duaClock').innerHTML=document.getElementById('now').innerHTML;document.getElementById('grid').hidden=!!duaK;document.getElementById('nightT').hidden=!!duaK;
+  try{var IQ=iqamaFor(T),IQM=CFG.iqBgMin==null?5:+CFG.iqBgMin,iqK=null;if(IQM>0&&!duaK){['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){if(IQ[k]!=null&&nowMin>=IQ[k]&&nowMin<IQ[k]+IQM)iqK=k})}var ib=document.getElementById('iqBg');ib.hidden=!iqK;if(iqK)document.getElementById('iqBgClock').innerHTML=document.getElementById('now').innerHTML}catch(e){}
   if(duaK){var el=(nowMin-(T[duaK]+DM))*60+(n.sec%60),idx=(Math.floor(el/30)+(window.__duaAdv||0))%DUA_PAGES.length,dk=duaK+':'+idx;
    if(window.__duaKey!==dk){window.__duaKey=dk;duaRender(idx)}
    try{fitDua()}catch(e){}
@@ -560,7 +569,7 @@ function activeMethod(){var base=CFG.method!=='auto'&&METHODS[CFG.method]?METHOD
 var LBL={OM:'عُمان',AE:'الإمارات',TR:'تركيا',MY:'ماليزيا',SG:'سنغافورة',BN:'بروناي',ID:'إندونيسيا',SA:'السعودية',QA:'قطر',KW:'الكويت',JO:'الأردن',EG:'مصر',DZ:'الجزائر',PK:'باكستان والهند',IR:'إيران',RU:'روسيا',US:'أمريكا الشمالية',FR:'فرنسا',XX:'رابطة العالم الإسلامي'};
 function $(i){return document.getElementById(i)}
 function openSet(){setTimeout(function(){try{fxRefresh();upRender();fsiRender()}catch(e){}},0);var sm=$('sMethod');var _cc=countryCode(),_m=METHODS[_cc]||METHODS.XX;sm.innerHTML='<option value="auto">تلقائي حسب الدولة — '+(_m.n||'')+'</option>'+Object.keys(LBL).map(function(k){return '<option value="'+k+'">'+LBL[k]+' — '+METHODS[k].n+'</option>'}).join('');
- sm.value=CFG.method;$('sAsr').value=String(+CFG.asr||0);$('sLocMode').value=CFG.locMode;$('sName').value=loc.name||'';$('sLat').value=loc.lat;$('sLng').value=loc.lng;$('sFmt').value=CFG.fmt;$('sDua').value=CFG.duaMin==null?5:CFG.duaMin;$('sImg').value=CFG.img||'full';$('sOr').value=CFG.orient||'auto';
+ sm.value=CFG.method;$('sAsr').value=String(+CFG.asr||0);$('sLocMode').value=CFG.locMode;$('sName').value=loc.name||'';$('sLat').value=loc.lat;$('sLng').value=loc.lng;$('sFmt').value=CFG.fmt;$('sDua').value=CFG.duaMin==null?5:CFG.duaMin;$('sIqBg').value=CFG.iqBgMin==null?5:CFG.iqBgMin;$('sImg').value=CFG.img||'full';$('sOr').value=CFG.orient||'auto';
  $('sAuto').textContent='الدولة المكتشفة: '+(LBL[countryCode()]||countryCode())+' · المنطقة الزمنية: '+devTz();
  fillSel('sdAd',ADHANS.concat(IQAMAS.slice(4),CHIMES,NOSND),CFG.sAd!=null?CFG.sAd:'chime_announce');fillSel('sdIq',IQAMAS.concat(CHIMES,ADHANS,NOSND),CFG.sIq!=null?CFG.sIq:'chime_airplane');fillSel('sdPre',CHIMES.concat(NOSND),CFG.sPre!=null?CFG.sPre:'chime_announce');
  if(!CFG.ntfy){CFG.ntfy='itqan-test-'+Math.random().toString(36).slice(2,10);saveCfg()}$('monOn').value=CFG.monOn===0?'0':'1';$('monTopic').value=monTopic();simUi();
@@ -571,7 +580,7 @@ function openSet(){setTimeout(function(){try{fxRefresh();upRender();fsiRender()}
  $('set').classList.add('open');try{tShow()}catch(e){}sm.focus()}
 function closeSet(){$('set').classList.remove('open');$('gearBtn').focus()}
 $('gearBtn').onclick=openSet;$('closeSet').onclick=function(){if(window.ItqanNative&&ItqanNative.stop)ItqanNative.stop();closeSet()};
-$('saveSet').onclick=function(){CFG.method=$('sMethod').value;CFG.asr=+$('sAsr').value;CFG.locMode=$('sLocMode').value;CFG.fmt=$('sFmt').value;CFG.duaMin=Math.max(0,Math.min(30,+$('sDua').value||0));CFG.img=$('sImg').value;CFG.orient=$('sOr').value;if(window.ItqanNative&&ItqanNative.orient)ItqanNative.orient(CFG.orient);var iqm={},bad='',n0=omanNow(),Td=compute(n0.y,n0.m,n0.d,loc.lat,loc.lng,activeMethod(),n0.tz,false);
+$('saveSet').onclick=function(){CFG.method=$('sMethod').value;CFG.asr=+$('sAsr').value;CFG.locMode=$('sLocMode').value;CFG.fmt=$('sFmt').value;CFG.duaMin=Math.max(0,Math.min(30,+$('sDua').value||0));CFG.iqBgMin=Math.max(0,Math.min(30,+$('sIqBg').value||0));CFG.img=$('sImg').value;CFG.orient=$('sOr').value;if(window.ItqanNative&&ItqanNative.orient)ItqanNative.orient(CFG.orient);var iqm={},bad='',n0=omanNow(),Td=compute(n0.y,n0.m,n0.d,loc.lat,loc.lng,activeMethod(),n0.tz,false);
  ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var t=$('iqt_'+k).value,v=$('iqv_'+k).value;if(!t)return;
   if(t==='d'){var d=Math.round(+v);if(!(d>=1&&d<=90)){bad=bad||('إقامة '+NAMES[k]+': أدخل دقائق من 1 إلى 90');return}iqm[k]={t:'d',v:d}}
   else{var mm=/^(\d{1,2}):(\d{2})$/.exec(v||'');if(!mm){bad=bad||('إقامة '+NAMES[k]+': أدخل وقتاً');return}var mins=+mm[1]*60+ +mm[2];if(mins<=Td[k]){bad=bad||('إقامة '+NAMES[k]+' يجب أن تكون بعد الأذان ('+h12(Td[k]).t+')');return}iqm[k]={t:'f',v:mm[1].padStart(2,'0')+':'+mm[2]}}});
