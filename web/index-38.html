@@ -3,7 +3,7 @@
 <head>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ساعة إتقان"><link rel="apple-touch-icon" href="icon-512.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B0F14">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=73;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>var WEBV=74;(function(){var B=412,mv=document.querySelector('meta[name=viewport]');function fit(){try{var sw=screen.width,sh=screen.height,sh2=Math.min(sw,sh);if(!sh2||sh2>=600){mv.setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover');return}var landscape=(window.matchMedia&&matchMedia('(orientation: landscape)').matches);var cur=landscape?Math.max(sw,sh):sh2;var w=Math.round(cur*B/sh2);mv.setAttribute('content','width='+w+', user-scalable=no, viewport-fit=cover')}catch(e){}}fit();addEventListener('orientationchange',function(){setTimeout(fit,250)});addEventListener('resize',function(){clearTimeout(window.__fz);window.__fz=setTimeout(fit,300)})})()</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}#smMic.on{background:#E9C46A;color:#111;animation:smp 1s infinite}@keyframes smp{50%{transform:scale(1.08)}}
 #smBar{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:#E9C46A;color:#111;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.4)}#smBar[hidden]{display:none}#smBar span{flex:1}#smBar button{background:none;border:0;font-size:20px;color:#111}
 #smAsk{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:60;background:#0E141B;border:1px solid #E9C46A;border-radius:18px;padding:14px;color:#F5F1E8;display:flex;flex-direction:column;gap:6px}#smAsk[hidden]{display:none}#smQ{color:#aab;font-size:14px}#smAns{font-size:17px;line-height:1.7}#smAskX{align-self:flex-start;background:none;border:0;color:#E9C46A;font-size:18px}
@@ -431,7 +431,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 </div></div>
 <div id="mq" role="dialog" aria-modal="true" aria-labelledby="mqT"><div class="box"><h3 id="mqT"></h3><div id="mqBody"></div></div></div>
 <script src="cities.js"></script>
-<script>var WEBV=73;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
+<script>var WEBV=74;var IS_WEB=!window.ItqanNative,WEBAUD=null;if(0)0;var PUBLIC=IS_WEB||(function(){try{return !!(window.ItqanNative&&ItqanNative.updateState&&JSON.parse(ItqanNative.updateState()).channel==='public')}catch(e){return false}})();if(PUBLIC)document.documentElement.classList.add('pub');if(IS_WEB)document.documentElement.classList.add('web');
 try{var _d=(window.ItqanNative&&ItqanNative.deviceType)?ItqanNative.deviceType():'phone';document.documentElement.classList.add('dev-'+_d);if(_d!=='phone')document.documentElement.classList.add('big')}catch(e){}
 
 var METHODS={
@@ -1142,6 +1142,35 @@ document.addEventListener('DOMContentLoaded',function(){var go=$('wsGo');if(!go)
 
 function fitApp(){var a=document.getElementById('app');if(!a)return;a.style.zoom='';a.style.transform='';if(!document.documentElement.classList.contains('big'))return;var t=1e9,b=-1e9,l=1e9,r=-1e9;Array.prototype.forEach.call(a.querySelectorAll(':scope > *'),function(e){if(e.hidden||getComputedStyle(e).display==='none')return;var q=e.getBoundingClientRect();if(!q.width&&!q.height)return;t=Math.min(t,q.top);b=Math.max(b,q.bottom);l=Math.min(l,q.left);r=Math.max(r,q.right)});if(t>b)return;var z=Math.min(1,innerHeight/(b-t),innerWidth/(r-l))*0.98;a.style.transformOrigin='50% 0';a.style.zoom=z<1?String(Math.floor(z*1000)/1000):''}
 window.addEventListener('resize',fitApp);window.addEventListener('orientationchange',fitApp);window.addEventListener('load',fitApp);setInterval(fitApp,3000);
+
+(function(){
+ var cv=document.createElement('canvas');cv.id='live';cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none';document.body.insertBefore(cv,document.body.firstChild);
+ var ctx=cv.getContext('2d'),PT=[],last=0;
+ for(var i=0;i<70;i++)PT.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.5,s:Math.random()*.0004+.0001,a:Math.random()*6.28});
+ function rs(){cv.width=Math.min(innerWidth,960);cv.height=Math.max(1,Math.round(cv.width*innerHeight/Math.max(1,innerWidth)))}
+ function frame(ts){requestAnimationFrame(frame);if(!document.documentElement.classList.contains('big')){cv.style.display='none';return}cv.style.display='block';if(ts-last<33)return;last=ts;if(!cv.width||cv.width!==Math.min(innerWidth,960))rs();
+  var W=cv.width,H=cv.height,t=ts/1000,ib=document.getElementById('iqBg'),hot=!!((ib&&!ib.hidden)||window.__duaKey);
+  ctx.clearRect(0,0,W,H);
+  var g=ctx.createRadialGradient(W*(.5+.25*Math.sin(t*.1)),H*(.4+.1*Math.cos(t*.13)),0,W/2,H/2,Math.max(W,H)*.7);
+  g.addColorStop(0,hot?'rgba(233,196,106,.22)':'rgba(60,140,255,.16)');g.addColorStop(1,'rgba(5,10,20,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=hot?'rgba(255,220,140,.9)':'rgba(160,210,255,.8)';
+  PT.forEach(function(q){q.y-=q.s*(hot?3:1.5);if(q.y<0)q.y+=1;var x=(q.x+Math.sin(t+q.a)*.02)*W,y=q.y*H;ctx.globalAlpha=.25+.25*Math.sin(t*2+q.a);ctx.beginPath();ctx.arc(x,y,q.r*(hot?1.4:1),0,6.2832);ctx.fill()});
+  ctx.globalAlpha=1}
+ requestAnimationFrame(frame);
+ var q=document.createElement('div');q.id='qibla';q.style.cssText='position:fixed;right:14px;bottom:14px;width:110px;height:110px;z-index:5;display:none;pointer-events:none';
+ q.innerHTML='<svg viewBox="0 0 100 100" width="110" height="110"><circle cx="50" cy="50" r="46" fill="rgba(5,10,20,.6)" stroke="#E9C46A" stroke-opacity=".6" stroke-width="2"/><circle cx="50" cy="50" r="36" fill="none" stroke="#5aa9ff" stroke-opacity=".35"/><g id="qNeedle" style="transform-origin:50px 50px;transition:transform 1.2s ease"><path d="M50 12 L57 52 L50 46 L43 52 Z" fill="#E9C46A"/><circle cx="50" cy="50" r="4" fill="#fff"/></g><text x="50" y="94" text-anchor="middle" font-size="9" fill="#EAF5FF" id="qTxt"></text></svg>';
+ document.body.appendChild(q);
+ var K=cpBearing(22.4035,57.5106,21.4225,39.8262);
+ document.getElementById('qNeedle').style.transform='rotate('+K.toFixed(1)+'deg)';document.getElementById('qTxt').textContent='القبلة '+Math.round(K)+'°';
+ setInterval(function(){q.style.display=document.documentElement.classList.contains('big')?'block':'none'},2000);
+ function speakAr(t){try{if(!('speechSynthesis' in window)||localStorage.getItem('itqan.voice')==='0'||!t)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+ var lastK=null,iqOn=false;
+ setInterval(function(){
+  var k=window.__duaKey;if(k&&k!==lastK){lastK=k;var b=document.querySelector('.duaBody');if(b)speakAr(b.innerText.replace(/\s+/g,' ').slice(0,400))}
+  var on=!!(ib_()&&!ib_().hidden);if(on&&!iqOn){speakAr('أقيموا الصلاة')}iqOn=on;
+ },1500);
+ function ib_(){return document.getElementById('iqBg')}
+})();
 </script>
 </body>
 </html>
