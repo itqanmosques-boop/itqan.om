@@ -229,6 +229,7 @@ html.big .brand::before,html.big .brand::after{content:"";position:absolute;top:
 html.big .brand::before{right:100%}
 html.big .brand::after{left:100%}
 html.big .brand{margin-inline:.9em}
+@media (orientation:portrait){html.big .brand{font-size:min(5.6vh,9vw);margin-inline:.6em;margin-top:0;line-height:1.05}html.big .brand::before,html.big .brand::after{width:.5em;height:.5em;margin-top:-.25em}}
 
 @media (orientation:landscape){
  html.big .ring .c{position:absolute;inset:9%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
