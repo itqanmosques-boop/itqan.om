@@ -223,6 +223,13 @@ html.pub .monOnly{display:none!important}
 @media (orientation:landscape){html.big .p>span:nth-child(2){font-size:min(9.6vh,4.4vw)!important}html.big .p>span:first-child{font-size:min(5.6vh,2.7vw)!important}}
 .iqbig{display:none}
 html.big #worldBtn{display:none!important}
+html.big #smMic,html.big #cpBtn{display:none!important}
+html.big .brand{position:relative;font-size:min(7.5vh,5.8vw);margin-top:.2em;font-family:'Amiri','Scheherazade New','Noto Naskh Arabic','Traditional Arabic',serif;font-weight:700;line-height:1.2;padding:0 .4em;background:linear-gradient(180deg,#fff3cf 0%,#E9C46A 55%,#b8862f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #3d2a0a) drop-shadow(0 0 14px rgba(233,196,106,.5))}
+html.big .brand::before,html.big .brand::after{content:"";position:absolute;top:50%;width:.6em;height:.6em;margin-top:-.3em;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='none' stroke='%23E9C46A' stroke-width='1.6'><path d='M20 2 L25 14 L38 14 L27 22 L31 36 L20 28 L9 36 L13 22 L2 14 L15 14 Z'/><circle cx='20' cy='20' r='6'/></g></svg>") center/contain no-repeat;filter:drop-shadow(0 0 4px rgba(233,196,106,.7))}
+html.big .brand::before{right:100%}
+html.big .brand::after{left:100%}
+html.big .brand{margin-inline:.9em}
+
 @media (orientation:landscape){
  html.big .ring .c{position:absolute;inset:9%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
  html.big .now{white-space:nowrap;font-size:min(15.5vh,7.2vw)!important;display:flex;align-items:baseline;justify-content:center}
