@@ -61,8 +61,9 @@ html,body{height:100%;background:#070B14;color:#F5F1E8;font-family:"Tajawal","No
 .rmd{font-size:min(3.2vw,1.7vh);color:#E9C46A;margin-top:4px;font-weight:700}
 .date b{font-size:min(4.4vw,2.3vh)}.date div{font-size:min(3.6vw,1.9vh);color:var(--dim);margin-top:2px}
 .grid{width:100%;max-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.nightT{width:100%;max-width:560px;text-align:center;font-size:min(6.8vw,3.6vh);line-height:1.5;color:#F5F1E8;font-weight:600;text-shadow:0 2px 6px rgba(0,0,0,.9);background:rgba(7,11,20,.78)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.nightT{width:100%;max-width:560px;text-align:center;font-size:min(4.8vw,2.7vh);line-height:1.35;color:#F5F1E8;font-weight:600;text-shadow:0 2px 6px rgba(0,0,0,.9);background:rgba(7,11,20,.78)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
 .nightT b{color:#FFD76A;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.95)}
+.nightT .nRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:3px 4px}.nightT .nRow span{font-weight:600}.nightT .nRow b{font-size:1.12em}
 .grid[hidden],.nightT[hidden],.dua[hidden],.kaaba[hidden]{display:none!important}
 .ring .c{position:absolute;inset:8%;z-index:1;transform:rotateX(12deg);transform-style:preserve-3d}
 .ring .now{font-size:19cqi!important;white-space:nowrap;background:linear-gradient(180deg,#ffffff 0%,#d6ecff 42%,#5aa9ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #14305c) drop-shadow(0 12px 22px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(90,170,255,.6))}
@@ -504,7 +505,7 @@ function tick(){
  var cur='isha',next=null;
  ORDER.forEach(function(k){if(nowMin>=T[k])cur=k});
  for(var i=0;i<ORDER.length;i++){if(ORDER[i]!=='sunrise'&&T[ORDER[i]]>nowMin){next=ORDER[i];break}}
- try{var nk=n.y+'-'+n.m+'-'+n.d+'-'+T.maghrib;if(window.__ntK!==nk){window.__ntK=nk;var tm2=new Date(n.date.getTime()+864e5),TN=compute(tm2.getUTCFullYear(),tm2.getUTCMonth()+1,tm2.getUTCDate(),LA,LO,M,n.tz,ram),night=(TN.fajr+1440)-T.maghrib,mid=h12(Math.floor(T.maghrib+night/2)),third=h12(Math.floor(T.maghrib+2*night/3));document.getElementById('nightT').innerHTML='منتصف الليل <b>'+mid.t+' '+mid.ap+'</b> · ثلث الليل الأخير <b>'+third.t+' '+third.ap+'</b>'}}catch(e){}
+ try{var nk=n.y+'-'+n.m+'-'+n.d+'-'+T.maghrib;if(window.__ntK!==nk){window.__ntK=nk;var tm2=new Date(n.date.getTime()+864e5),TN=compute(tm2.getUTCFullYear(),tm2.getUTCMonth()+1,tm2.getUTCDate(),LA,LO,M,n.tz,ram),night=(TN.fajr+1440)-T.maghrib,mid=h12(Math.floor(T.maghrib+night/2)),third=h12(Math.floor(T.maghrib+2*night/3));document.getElementById('nightT').innerHTML='<div class="nRow"><span>منتصف الليل</span><b>'+mid.t+' '+mid.ap+'</b></div><div class="nRow"><span>ثلث الليل الأخير</span><b>'+third.t+' '+third.ap+'</b></div>'}}catch(e){}
  try{var DM=CFG.duaMin==null?5:+CFG.duaMin,duaK=null;['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var st=T[k]+DM;if(nowMin>=st&&nowMin<st+10)duaK=k});
   document.getElementById('dua').hidden=!duaK;var rEl=document.querySelector('.ring');if(rEl)rEl.style.display=duaK?'none':'';if(duaK)document.getElementById('duaClock').innerHTML=document.getElementById('now').innerHTML;document.getElementById('grid').hidden=!!duaK;document.getElementById('nightT').hidden=!!duaK;
   if(duaK){var el=(nowMin-(T[duaK]+DM))*60+(n.sec%60),idx=(Math.floor(el/20)+(window.__duaAdv||0))%DUA_PAGES.length,dk=duaK+':'+idx;
