@@ -1,7 +1,7 @@
 {
   "web": {
-    "version": 54,
-    "sha256": "9e1568f4aa749c55059d67c82af8a067893b1d388329080863b8efc6921a505f",
+    "version": 55,
+    "sha256": "ebc430ae03e9b1b31370ccb0c32469f53efaf1f763224b6766a8b88f292689a6",
     "min_apk": 860,
     "url": "web/index-38.html"
   },
