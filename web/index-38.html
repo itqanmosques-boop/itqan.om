@@ -74,6 +74,7 @@ html,body{height:100%;background:#070B14;color:#F5F1E8;font-family:"Tajawal","No
 .iqStrip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px;text-align:center}
 .iqStrip div{background:rgba(255,255,255,.06);border-radius:12px;padding:6px 2px;font-size:min(2.6vw,1.5vh)}
 .iqStrip b{display:block;font-size:min(3.4vw,2vh);color:#fff}
+@media (orientation:landscape){.dua{max-width:min(760px,70vw)!important}}
 .dua{background:#FBF6EA;border:2px solid #D4A437;color:#0C4A2E;border-radius:22px;padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.35);cursor:pointer}
 .duaBrand{text-align:center;font-weight:800;color:#0C4A2E;font-size:min(4.2vw,2.4vh)}
 .duaRib{margin:6px auto;background:#0C4A2E;color:#fff;border:2px solid #D4A437;border-radius:999px;padding:6px 18px;text-align:center;font-weight:800;font-size:min(4.4vw,2.4vh);width:max-content;max-width:90%}
@@ -481,8 +482,10 @@ var DUA_PAGES=[
  {t:'أدعية',it:[['اللهم أعني على ذكرك وشكرك وحسن عبادتك','','sm'],['اللهم إني أعوذ بك من الكفر والفقر وعذاب القبر','','sm'],['رب قني عذابك يوم تبعث عبادك','','sm'],['اللهم إني أعوذ بك من الجبن والبخل وأرذل العمر وفتنة الدنيا وعذاب القبر','','sm'],['اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً','','wide']]}
 ];
 function adig(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function fitDua(){var d=document.getElementById('dua');if(!d||d.hidden)return;d.style.zoom=1;var r=d.getBoundingClientRect(),room=window.innerHeight-r.top-10,zh=room/d.scrollHeight,zw=(window.innerWidth*0.94)/d.scrollWidth;d.style.zoom=Math.max(0.35,Math.min(1.5,zh,zw))}
+window.addEventListener('resize',function(){try{fitDua()}catch(e){}});window.addEventListener('orientationchange',function(){setTimeout(function(){try{fitDua()}catch(e){}},300)});
 function duaRender(idx){var P=DUA_PAGES[idx];document.getElementById('duaRib').textContent='أذكار بعد الصلاة';document.getElementById('duaSub').textContent=P.t;document.getElementById('duaPg').textContent='الصفحة '+adig(idx+1)+' من '+adig(DUA_PAGES.length);
- var card=function(x){return '<div class="dCard '+(x[2]==='tri'?'tri':(x[2]||''))+'">'+x[0]+(x[1]?'<br><span class="dC">'+x[1]+'</span>':'')+'</div>'},html='',row='';P.it.forEach(function(x){if(x[2]==='tri'){row+=card(x);return}if(row){html+='<div class="triRow">'+row+'</div>';row=''}html+=card(x)});if(row)html+='<div class="triRow">'+row+'</div>';document.getElementById('duaBody').innerHTML=html}
+ var card=function(x){return '<div class="dCard '+(x[2]==='tri'?'tri':(x[2]||''))+'">'+x[0]+(x[1]?'<br><span class="dC">'+x[1]+'</span>':'')+'</div>'},html='',row='';P.it.forEach(function(x){if(x[2]==='tri'){row+=card(x);return}if(row){html+='<div class="triRow">'+row+'</div>';row=''}html+=card(x)});if(row)html+='<div class="triRow">'+row+'</div>';document.getElementById('duaBody').innerHTML=html;fitDua()}
 function tick(){
  var farMq=CFG.mq&&CFG.mq!=='off'&&MQ&&CFG.locMode!=='manual'&&loc.gps&&distKm(loc.lat,loc.lng,+MQ.lat,+MQ.lon)>5,useMq=(PV&&MQ)||(CFG.mq&&CFG.mq!=='off'&&MQ&&!farMq),LA=useMq?+MQ.lat:loc.lat,LO=useMq?+MQ.lon:loc.lng;var n=omanNow(),cc=countryCode(),M=activeMethod(),ram=isRamadan(n.date),T=compute(n.y,n.m,n.d,LA,LO,M,n.tz,ram),nowMin=n.sec/60;
  IQ=(useMq||CFG.iqSrc==='manual')?iqamaFor(T):null;inAppAlerts(n,T,IQ);try{smTick(n,T,IQ)}catch(e){}document.body.classList.toggle('full',(CFG.img||'full')==='full');
