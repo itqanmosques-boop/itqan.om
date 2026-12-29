@@ -83,6 +83,12 @@ html.big .note>div:last-child{font-size:min(3.6vh,2vw)!important;font-weight:800
 .fpItem.on{outline:2px solid #E9C46A}
 .fpItem small{display:block;font-family:Arial,sans-serif;font-size:12px;color:#E9C46A;text-align:start}
 .duaBody,.duaBody *,.duaSub,.duaRib{font-family:var(--duaFont,inherit)!important}
+.cmBox{display:flex;flex-direction:column;gap:8px;margin:10px 0;padding:10px;border:1px solid #2a3442;border-radius:14px;background:#0B1220}
+.cmBox label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.cmBox input,.cmBox select{font:inherit;background:#121A2B;color:#F5F1E8;border:1px solid #2a3442;border-radius:10px;padding:8px}
+.cmRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cmRow span{min-width:56px;font-size:14px}.cmRow input[type=time]{width:110px}.cmRow select{flex:1;min-width:140px}
+.cmBtn{font:inherit;background:#121A2B;color:#F5F1E8;border:1px solid #2a3442;border-radius:12px;padding:10px;cursor:pointer}
+.cmPri{background:#E9C46A;color:#111;font-weight:800}
 </style>
 <title>ساعة إتقان</title>
 <style>
@@ -414,6 +420,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
  </fieldset>
  <fieldset><legend>توقيت الإقامة</legend>
   <label for="iqSrc">المصدر<select id="iqSrc"><option value="server">من خادم ب (المسجد المختار)</option><option value="manual">يدوي على هذه الساعة</option></select></label>
+<div class="cmBox"><div class="fpLbl">إضافة مسجد جديد</div><label>اسم المسجد<input id="cmName" type="text" placeholder="مثال: مسجد ذو النورين"></label><div class="cmRow"><label>خط العرض<input id="cmLat" type="number" step="0.000001"></label><label>خط الطول<input id="cmLng" type="number" step="0.000001"></label></div><button type="button" id="cmHere" class="cmBtn">استخدم موقعي الآن</button><div class="fpLbl">توقيت الإقامة لكل صلاة: أدخل وقت الإقامة، فيحسب التطبيق الفرق تلقائيًا، أو اختر وقتًا ثابتًا</div><div class="cmRow"><span>الفجر</span><input type="time" id="cmT_fajr"><select id="cmM_fajr"><option value="d">فرق تلقائي بعد الأذان</option><option value="f">وقت ثابت</option></select></div><div class="cmRow"><span>الظهر</span><input type="time" id="cmT_dhuhr"><select id="cmM_dhuhr"><option value="d">فرق تلقائي بعد الأذان</option><option value="f">وقت ثابت</option></select></div><div class="cmRow"><span>العصر</span><input type="time" id="cmT_asr"><select id="cmM_asr"><option value="d">فرق تلقائي بعد الأذان</option><option value="f">وقت ثابت</option></select></div><div class="cmRow"><span>المغرب</span><input type="time" id="cmT_maghrib"><select id="cmM_maghrib"><option value="d">فرق تلقائي بعد الأذان</option><option value="f">وقت ثابت</option></select></div><div class="cmRow"><span>العشاء</span><input type="time" id="cmT_isha"><select id="cmM_isha"><option value="d">فرق تلقائي بعد الأذان</option><option value="f">وقت ثابت</option></select></div><button type="button" id="cmSave" class="cmBtn cmPri">حفظ المسجد وتطبيق إعداداته</button><div id="cmMsg" class="fpLbl"></div></div>
   <div id="iqRows" style="display:flex;flex-direction:column;gap:10px"></div>
   <label for="iqMq">المسجد الذي تُضبط إقامته<select id="iqMq"></select></label>
   <button class="btn" type="button" id="iqSave">💾 حفظ إعدادات الإقامة للمسجد</button>
@@ -1157,6 +1164,27 @@ function fpShowCur(){var b=$('fpBtn');if(!b)return;var i=(CFG.duaFont==null)?-1:
 function fpMark(){var L=$('fpList');if(!L)return;var i=(CFG.duaFont==null)?-1:+CFG.duaFont;[].forEach.call(L.children,function(d){d.classList.toggle('on',+d.dataset.k===i)})}
 function fpBuild(){var L=$('fpList');if(!L||L.dataset.b)return;L.dataset.b=1;FONTS.forEach(function(F,k){var d=document.createElement('div');d.className='fpItem';d.style.fontFamily="'"+F.f+"'";d.dataset.k=k;d.textContent=FP_SAMPLE;var sm=document.createElement('small');sm.textContent=(k+1)+'. '+F.n;d.appendChild(sm);d.onclick=function(){CFG.duaFont=k;saveCfg();fpApply();fpShowCur();fpMark();L.hidden=true};L.appendChild(d)});$('fpBtn').onclick=function(){L.hidden=!L.hidden;fpMark()}}
 document.addEventListener('DOMContentLoaded',function(){fpBuild();fpShowCur();fpApply()});
+/* إضافة مسجد جديد بإحداثياته وإعدادات الإقامة */
+(function(){var K=['fajr','dhuhr','asr','maghrib','isha'];
+ function msg(t,ok){var m=$('cmMsg');if(m){m.textContent=t;m.style.color=ok?'#9fe6b4':'#ffb4a8'}}
+ document.addEventListener('DOMContentLoaded',function(){
+  var h=$('cmHere');if(h)h.onclick=function(){$('cmLat').value=loc.lat;$('cmLng').value=loc.lng;msg('أُخذت إحداثيات موقعك الحالي',true)};
+  var sv=$('cmSave');if(!sv)return;
+  sv.onclick=function(){var name=($('cmName').value||'').trim(),lat=+$('cmLat').value,lon=+$('cmLng').value;
+   if(!name){msg('اكتب اسم المسجد',false);return}
+   if(!isFinite(lat)||!isFinite(lon)||lat<-90||lat>90||lon<-180||lon>180||(lat===0&&lon===0)){msg('أدخل خط عرض وخط طول صحيحين',false);return}
+   var n=omanNow(),M=activeMethod(),T=compute(n.y,n.m,n.d,lat,lon,M,n.tz,isRamadan(n.date)),iqm={};
+   for(var i=0;i<K.length;i++){var k=K[i],v=$('cmT_'+k).value;if(!v){msg('أدخل وقت إقامة الصلاة المطلوبة',false);return}
+    var a=v.split(':'),f=(+a[0])*60+(+a[1]);
+    if($('cmM_'+k).value==='d'){var dd=f-T[k];if(dd<=0){msg('وقت الإقامة يجب أن يكون بعد الأذان',false);return}iqm[k]={t:'d',v:dd}}
+    else{if(f<=T[k]){msg('وقت الإقامة يجب أن يكون بعد الأذان',false);return}iqm[k]={t:'t',v:v}}}
+   loc.lat=lat;loc.lng=lon;loc.name=name;
+   try{localStorage.setItem('itqan.loc',JSON.stringify(loc))}catch(e){}
+   CFG.iqm=iqm;CFG.iqSrc='manual';CFG.mq='off';saveCfg();
+   msg('تم حفظ «'+name+'» وتطبيق إعداداته على الساعة',true);tick();
+  };
+ });
+})();
 /* خريطة المساجد */
 var LMAP=null,LLAY=null;
 function leafletLoad(){return new Promise(function(ok,no){if(window.L)return ok();var c=document.createElement('link');c.rel='stylesheet';c.href='leaflet.css';document.head.appendChild(c);var j=document.createElement('script');j.src='leaflet.js';j.onload=function(){ok()};j.onerror=function(){c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';var k=document.createElement('script');k.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';k.onload=function(){ok()};k.onerror=no;document.head.appendChild(k)};document.head.appendChild(j)})}
