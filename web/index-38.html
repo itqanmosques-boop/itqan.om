@@ -261,6 +261,10 @@ html.big #worldBtn{display:none!important}
 html.big #smMic,html.big #cpBtn{display:none!important}
 html.big #qibla{display:none!important}
 html.big #app{padding:3vh 4vw!important;box-sizing:border-box}
+.dRow{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;column-gap:1.6em;row-gap:.2em}
+.dRow .rmd{margin-top:0}
+html.big .dRow{flex-wrap:nowrap;white-space:nowrap;column-gap:1em}
+html.big .dRow div{font-size:min(3vw,2.2vh)!important}
 html.big .brand{position:relative;font-size:min(7.5vh,5.8vw);margin-top:.2em;font-family:'Amiri','Scheherazade New','Noto Naskh Arabic','Traditional Arabic',serif;font-weight:700;line-height:1.2;padding:0 .4em;background:linear-gradient(180deg,#fff3cf 0%,#E9C46A 55%,#b8862f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #3d2a0a) drop-shadow(0 0 14px rgba(233,196,106,.5))}
 html.big .brand{margin-inline:.9em}
 html.big .nightT{font-size:min(4.2vw,2.4vh)!important;line-height:1.4}
@@ -319,7 +323,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
   <div class="c"><div class="now" id="now">--:--</div><div class="lbl" id="nextLbl"></div><div class="cd" id="cd"></div><div class="iqbig" id="iqbig"></div></div>
  </div>
  <div class="side">
-  <div class="date"><b id="hijri"></b><div id="greg"></div><div id="rmd" class="rmd"></div></div>
+  <div class="date"><b id="hijri"></b><div class="dRow"><div id="greg"></div><div id="rmd" class="rmd"></div></div></div>
   <div class="grid" id="grid"></div>
   <div class="nightT" id="nightT"></div>
   <div class="iqBg" id="iqBg" hidden><div class="iqBgClock" id="iqBgClock"></div></div>
