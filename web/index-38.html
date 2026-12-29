@@ -1175,10 +1175,10 @@ function mapOpen(title,items,onPick){$('mapv').hidden=false;$('mapTitle').textCo
   ['lyOm','lyG','lyW','lyV'].forEach(function(id){var e=$(id);if(e)e.checked=false});var ld=$('lay');if(ld)ld.open=false;
   LYR.base=L.featureGroup().addTo(LMAP);LLAY=LYR.base;
   var pts=mapPts(items);drawPts(LYR.base,pts,onPick);
-  if(!LIVEM){LIVEM=L.circleMarker([loc.lat||0,loc.lng||0],{radius:7,color:'#fff',weight:2,fillColor:'#2a6cff',fillOpacity:1}).addTo(LMAP).bindTooltip('موقعي')}
   if(LIVET)clearInterval(LIVET);LIVET=setInterval(function(){if($('mapv').hidden){clearInterval(LIVET);LIVET=null;return}if(loc&&loc.gps&&LIVEM)LIVEM.setLatLng([loc.lat,loc.lng])},1000);
   if(loc&&loc.gps&&LIVEM)LIVEM.setLatLng([loc.lat,loc.lng]);
   if(pts.length)LMAP.fitBounds(LYR.base.getBounds().pad(.15),{maxZoom:16});else LMAP.setView([loc.lat||23.6,loc.lng||58.4],10);
+  if(!LIVEM){LIVEM=L.circleMarker([loc.lat||0,loc.lng||0],{radius:7,color:'#fff',weight:2,fillColor:'#2a6cff',fillOpacity:1}).addTo(LMAP).bindTooltip('موقعي')}
   $('mapInfo').textContent=pts.length+' مسجداً على الخريطة'+(onPick?' · اضغط مسجداً ثم «اختر هذا المسجد»':'')+(pts.some(function(x){return x.world})?' · الأزرق من خريطة العالم (أذان فقط)':'');
   layBuild()}).catch(function(){$('mapInfo').textContent='تعذّر تحميل الخريطة · تحقق من الإنترنت'})}
 function layShow(name,items,onPick,color){var mi=$('mapInfo');if(!LMAP)return;if(LYR[name])LYR[name].remove();LYR[name]=L.featureGroup().addTo(LMAP);drawPts(LYR[name],mapPts(items),onPick,color);mi.textContent=mapPts(items).length+' مسجداً أُضيف من '+name}
