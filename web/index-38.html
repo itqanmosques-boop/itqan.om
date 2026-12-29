@@ -415,7 +415,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
   <label for="sOr">اتجاه الشاشة<select id="sOr"><option value="auto">تلقائي (حسب الحساس)</option><option value="land">أفقي</option><option value="port">عمودي</option><option value="rland">أفقي مقلوب</option><option value="rport">عمودي مقلوب</option></select></label>
   <div class="hint">للتلفاز وشاشات المساجد التي ليس فيها حساس: اختر الاتجاه يدوياً، والعمودي للشاشة المعلّقة طولياً.</div>
   <label for="sImg">صورة المسجد<select id="sImg"><option value="full">كاملة بحجم الشاشة</option><option value="shade">مع تظليل أسفلها</option></select></label>
-  <label for="sDua">أدعية بعد الأذان (بالدقائق)<input id="sDua" type="number" min="0" max="30" step="1" value="5"></label>
+  <label for="sDua">مدة الأذكار بعد الإقامة (بالدقائق)<input id="sDua" type="number" min="0" max="30" step="1" value="5"></label>
   <label for="sIqBg">خلفية الكعبة بعد الإقامة (بالدقائق، 0 للإيقاف)<input id="sIqBg" type="number" min="0" max="30" step="1" value="5"></label>
   <label for="sFmt">صيغة الوقت<select id="sFmt"><option value="12">12 ساعة</option><option value="24">24 ساعة</option></select></label>
  </fieldset>
@@ -544,10 +544,10 @@ function tick(){
  ORDER.forEach(function(k){if(nowMin>=T[k])cur=k});
  for(var i=0;i<ORDER.length;i++){if(ORDER[i]!=='sunrise'&&T[ORDER[i]]>nowMin){next=ORDER[i];break}}
  try{var nk=n.y+'-'+n.m+'-'+n.d+'-'+T.maghrib;if(window.__ntK!==nk){window.__ntK=nk;var tm2=new Date(n.date.getTime()+864e5),TN=compute(tm2.getUTCFullYear(),tm2.getUTCMonth()+1,tm2.getUTCDate(),LA,LO,M,n.tz,ram),night=(TN.fajr+1440)-T.maghrib,mid=h12(Math.floor(T.maghrib+night/2)),third=h12(Math.floor(T.maghrib+2*night/3));document.getElementById('nightT').innerHTML='<div class="nRow"><span>منتصف الليل</span><b>'+mid.t+' '+mid.ap+'</b></div><div class="nRow"><span>ثلث الليل الأخير</span><b>'+third.t+' '+third.ap+'</b></div>'}}catch(e){}
- try{var DM=CFG.duaMin==null?5:+CFG.duaMin,duaK=null;['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var st=T[k]+DM;if(nowMin>=st&&nowMin<st+10)duaK=k});
+ try{var DUR=CFG.duaDur==null?5:+CFG.duaDur,KBM=CFG.iqBgMin==null?5:+CFG.iqBgMin,duaK=null,duaS=null;['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var st=(IQ&&IQ[k]!=null)?IQ[k]+KBM:T[k]+10;if(nowMin>=st&&nowMin<st+DUR){duaK=k;duaS=st}});
   document.getElementById('dua').hidden=!duaK;var rEl=document.querySelector('.ring');if(rEl)rEl.style.display=duaK?'none':'';if(duaK)document.getElementById('duaClock').innerHTML=document.getElementById('now').innerHTML;document.getElementById('grid').hidden=!!duaK;document.getElementById('nightT').hidden=!!duaK;
   try{var IQ=iqamaFor(T),IQM=CFG.iqBgMin==null?5:+CFG.iqBgMin,iqK=null;if(IQM>0&&!duaK){['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){if(IQ[k]!=null&&nowMin>=IQ[k]&&nowMin<IQ[k]+IQM)iqK=k})}var ib=document.getElementById('iqBg');ib.hidden=!iqK;if(iqK)document.getElementById('iqBgClock').innerHTML=document.getElementById('now').innerHTML}catch(e){}
-  if(duaK){var el=(nowMin-(T[duaK]+DM))*60+(n.sec%60),idx=(Math.floor(el/30)+(window.__duaAdv||0))%DUA_PAGES.length,dk=duaK+':'+idx;
+  if(duaK){var el=(nowMin-duaS)*60+(n.sec%60),idx=(Math.floor(el/30)+(window.__duaAdv||0))%DUA_PAGES.length,dk=duaK+':'+idx;
    if(window.__duaKey!==dk){window.__duaKey=dk;duaRender(idx)}
    try{fitDua()}catch(e){}
    document.getElementById('iqStrip').innerHTML=['fajr','dhuhr','asr','maghrib','isha'].map(function(k){var q=IQ&&IQ[k]!=null?h12(IQ[k]):null;return '<div>'+NAMES[k]+'<b>'+(q?q.t+' '+q.ap:'—')+'</b></div>'}).join('')}
@@ -564,7 +564,7 @@ function tick(){
  document.getElementById('arc').setAttribute('stroke-dasharray',(691*frac).toFixed(1)+' 691');(function(){var rg=document.querySelector('.ring'),big=document.documentElement.classList.contains('big'),on=big&&/لإقامة/.test(lblTxt)&&left<=60&&left>=0;rg.classList.toggle('iqcd',on);
  if(on){document.getElementById('iqbig').textContent=left;document.getElementById('arc').setAttribute('stroke-dasharray',(691*(60-left)/60).toFixed(1)+' 691')}})();
  ORDER.forEach(function(k){var e=document.getElementById('p-'+k),t=h12(T[k]);e.children[1].innerHTML=t.t+'<i>'+t.ap+'</i>';var q=IQ&&IQ[k],qe=document.getElementById('iq-'+k);if(q!=null){var qt=h12(q),key=qt.t+qt.ap+(muted('iq',k)?1:0);if(qe.dataset.key!==key){qe.dataset.key=key;qe.innerHTML='<span>الإقامة<button type="button" class="mute" data-mute="iq" data-k="'+k+'"></button></span><span>'+qt.t+' '+qt.ap+'</span>';paintMutes()}}else{qe.innerHTML='';qe.dataset.key=''}e.className='p'+(k===cur?' on':'')});
- var bg=pickBg(cur,Math.floor(Date.UTC(n.y,n.m-1,n.d)/864e5));var dBgM=CFG.duaMin==null?5:+CFG.duaMin;if(cur!=='sunrise'&&nowMin>=T[cur]&&nowMin<T[cur]+dBgM)bg='kaaba-bg.jpg';if(bg!==lastBg){document.getElementById('bg').style.backgroundImage='url('+bg+')';lastBg=bg}
+ var bg=pickBg(cur,Math.floor(Date.UTC(n.y,n.m-1,n.d)/864e5));if(bg!==lastBg){document.getElementById('bg').style.backgroundImage='url('+bg+')';lastBg=bg}
  var hij='';try{hij=new Intl.DateTimeFormat('ar-OM-u-ca-islamic-umalqura',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(n.date)}catch(e){}
  document.getElementById('hijri').textContent=hij;
  try{document.getElementById('greg').textContent=new Intl.DateTimeFormat('ar-OM',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(n.date)}catch(e){}
@@ -596,7 +596,7 @@ function activeMethod(){var base=CFG.method!=='auto'&&METHODS[CFG.method]?METHOD
 var LBL={OM:'عُمان',AE:'الإمارات',TR:'تركيا',MY:'ماليزيا',SG:'سنغافورة',BN:'بروناي',ID:'إندونيسيا',SA:'السعودية',QA:'قطر',KW:'الكويت',JO:'الأردن',EG:'مصر',DZ:'الجزائر',PK:'باكستان والهند',IR:'إيران',RU:'روسيا',US:'أمريكا الشمالية',FR:'فرنسا',XX:'رابطة العالم الإسلامي'};
 function $(i){return document.getElementById(i)}
 function openSet(){setTimeout(function(){try{fxRefresh();upRender();fsiRender()}catch(e){}},0);var sm=$('sMethod');var _cc=countryCode(),_m=METHODS[_cc]||METHODS.XX;sm.innerHTML='<option value="auto">تلقائي حسب الدولة — '+(_m.n||'')+'</option>'+Object.keys(LBL).map(function(k){return '<option value="'+k+'">'+LBL[k]+' — '+METHODS[k].n+'</option>'}).join('');
- sm.value=CFG.method;$('sAsr').value=String(+CFG.asr||0);$('sLocMode').value=CFG.locMode;$('sName').value=loc.name||'';$('sLat').value=loc.lat;$('sLng').value=loc.lng;$('sFmt').value=CFG.fmt;$('sDua').value=CFG.duaMin==null?5:CFG.duaMin;$('sIqBg').value=CFG.iqBgMin==null?5:CFG.iqBgMin;$('sImg').value=CFG.img||'full';$('sOr').value=CFG.orient||'auto';
+ sm.value=CFG.method;$('sAsr').value=String(+CFG.asr||0);$('sLocMode').value=CFG.locMode;$('sName').value=loc.name||'';$('sLat').value=loc.lat;$('sLng').value=loc.lng;$('sFmt').value=CFG.fmt;$('sDua').value=CFG.duaDur==null?5:CFG.duaDur;$('sIqBg').value=CFG.iqBgMin==null?5:CFG.iqBgMin;$('sImg').value=CFG.img||'full';$('sOr').value=CFG.orient||'auto';
  $('sAuto').textContent='الدولة المكتشفة: '+(LBL[countryCode()]||countryCode())+' · المنطقة الزمنية: '+devTz();
  fillSel('sdAd',ADHANS.concat(IQAMAS.slice(4),CHIMES,NOSND),CFG.sAd!=null?CFG.sAd:'chime_announce');fillSel('sdIq',IQAMAS.concat(CHIMES,ADHANS,NOSND),CFG.sIq!=null?CFG.sIq:'chime_airplane');fillSel('sdPre',CHIMES.concat(NOSND),CFG.sPre!=null?CFG.sPre:'chime_announce');
  if(!CFG.ntfy){CFG.ntfy='itqan-test-'+Math.random().toString(36).slice(2,10);saveCfg()}$('monOn').value=CFG.monOn===0?'0':'1';$('monTopic').value=monTopic();simUi();
@@ -607,7 +607,7 @@ function openSet(){setTimeout(function(){try{fxRefresh();upRender();fsiRender()}
  $('set').classList.add('open');try{tShow()}catch(e){}sm.focus()}
 function closeSet(){$('set').classList.remove('open');$('gearBtn').focus()}
 $('gearBtn').onclick=openSet;$('closeSet').onclick=function(){if(window.ItqanNative&&ItqanNative.stop)ItqanNative.stop();closeSet()};
-$('saveSet').onclick=function(){CFG.method=$('sMethod').value;CFG.asr=+$('sAsr').value;CFG.locMode=$('sLocMode').value;CFG.fmt=$('sFmt').value;CFG.duaMin=Math.max(0,Math.min(30,+$('sDua').value||0));CFG.iqBgMin=Math.max(0,Math.min(30,+$('sIqBg').value||0));CFG.img=$('sImg').value;CFG.orient=$('sOr').value;if(window.ItqanNative&&ItqanNative.orient)ItqanNative.orient(CFG.orient);var iqm={},bad='',n0=omanNow(),Td=compute(n0.y,n0.m,n0.d,loc.lat,loc.lng,activeMethod(),n0.tz,false);
+$('saveSet').onclick=function(){CFG.method=$('sMethod').value;CFG.asr=+$('sAsr').value;CFG.locMode=$('sLocMode').value;CFG.fmt=$('sFmt').value;CFG.duaDur=Math.max(1,Math.min(30,+$('sDua').value||5));CFG.iqBgMin=Math.max(0,Math.min(30,+$('sIqBg').value||0));CFG.img=$('sImg').value;CFG.orient=$('sOr').value;if(window.ItqanNative&&ItqanNative.orient)ItqanNative.orient(CFG.orient);var iqm={},bad='',n0=omanNow(),Td=compute(n0.y,n0.m,n0.d,loc.lat,loc.lng,activeMethod(),n0.tz,false);
  ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var t=$('iqt_'+k).value,v=$('iqv_'+k).value;if(!t)return;
   if(t==='d'){var d=Math.round(+v);if(!(d>=1&&d<=90)){bad=bad||('إقامة '+NAMES[k]+': أدخل دقائق من 1 إلى 90');return}iqm[k]={t:'d',v:d}}
   else{var mm=/^(\d{1,2}):(\d{2})$/.exec(v||'');if(!mm){bad=bad||('إقامة '+NAMES[k]+': أدخل وقتاً');return}var mins=+mm[1]*60+ +mm[2];if(mins<=Td[k]){bad=bad||('إقامة '+NAMES[k]+' يجب أن تكون بعد الأذان ('+h12(Td[k]).t+')');return}iqm[k]={t:'f',v:mm[1].padStart(2,'0')+':'+mm[2]}}});
