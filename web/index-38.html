@@ -572,7 +572,7 @@ function tick(){
  if(on){document.getElementById('iqbig').textContent=left;document.getElementById('arc').setAttribute('stroke-dasharray',(691*(60-left)/60).toFixed(1)+' 691')}})();
  ORDER.forEach(function(k){var e=document.getElementById('p-'+k),t=h12(T[k]);e.children[1].innerHTML=t.t+'<i>'+t.ap+'</i>';var q=IQ&&IQ[k],qe=document.getElementById('iq-'+k);if(q!=null){var qt=h12(q),key=qt.t+qt.ap+(muted('iq',k)?1:0);if(qe.dataset.key!==key){qe.dataset.key=key;qe.innerHTML='<span>الإقامة<button type="button" class="mute" data-mute="iq" data-k="'+k+'"></button></span><span>'+qt.t+' '+qt.ap+'</span>';paintMutes()}}else{qe.innerHTML='';qe.dataset.key=''}e.className='p'+(k===cur?' on':'')});
  var bg=pickBg(cur,Math.floor(Date.UTC(n.y,n.m-1,n.d)/864e5));if(bg!==lastBg){document.getElementById('bg').style.backgroundImage='url('+bg+')';lastBg=bg}
- var hij='';try{hij=new Intl.DateTimeFormat('ar-OM-u-ca-islamic-umalqura',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(n.date)}catch(e){}
+ var hij='';try{hij=new Intl.DateTimeFormat('ar-OM-u-ca-islamic-umalqura',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(n.date.getTime()-HJ_SHIFT(n.date)))}catch(e){}
  document.getElementById('hijri').textContent=hij;
  try{document.getElementById('greg').textContent=new Intl.DateTimeFormat('ar-OM',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(n.date)}catch(e){}
  try{var rk=n.y+'-'+n.m+'-'+n.d;if(window.__rmK!==rk){window.__rmK=rk;var nx=nextOcc(new Date(Date.UTC(n.y,n.m-1,n.d)));document.getElementById('rmd').textContent=!nx?'':(nx.days===0?'اليوم: '+nx.n:'باقي على '+nx.n+': '+nx.days+' يوماً'+(nx.off?' (حسب إعلان الأوقاف)':''))}}catch(e){}
@@ -581,10 +581,12 @@ function tick(){
 }
 var OCC=[{k:'ram',n:'بداية رمضان',m:9,d:1},{k:'fit',n:'عيد الفطر',m:10,d:1},{k:'ada',n:'عيد الأضحى',m:12,d:10},{k:'hij',n:'رأس السنة الهجرية',m:1,d:1},{k:'ash',n:'عاشوراء',m:1,d:10},{k:'mawl',n:'المولد النبوي',m:3,d:12},{k:'isr',n:'الإسراء والمعراج',m:7,d:27}];
 var OFFICIAL={}; // عند إعلان الأوقاف رسمياً يُكتب هنا، مثال: {ram:'2027-02-08'}
-function nextOcc(d){var f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',month:'numeric',day:'numeric'}),best=null;
+// تصحيح الهجري حسب بيان الوزارة: 1 رجب 1448 = 11 ديسمبر 2026. يُحدَّث عند كل بيان رسمي لبداية شهر.
+var HJ_FROM=Date.UTC(2026,11,11);function HJ_SHIFT(d){return d.getTime()>=HJ_FROM?864e5:0}
+function nextOcc(d){var f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',month:'numeric',day:'numeric'}),best=null,sh=HJ_SHIFT(d);
  OCC.forEach(function(o){var days=null,off=!!OFFICIAL[o.k];
   if(off){var p=OFFICIAL[o.k].split('-'),t=Date.UTC(+p[0],+p[1]-1,+p[2]);days=Math.round((t-d.getTime())/864e5);if(days<0)days=null}
-  if(days===null){off=false;for(var i=0;i<=400;i++){var pa=f.formatToParts(new Date(d.getTime()+i*864e5)),mm=+pa.find(function(x){return x.type==='month'}).value,dd=+pa.find(function(x){return x.type==='day'}).value;if(mm===o.m&&dd===o.d){days=i;break}}}
+  if(days===null){off=false;for(var i=0;i<=400;i++){var pa=f.formatToParts(new Date(d.getTime()+i*864e5-sh)),mm=+pa.find(function(x){return x.type==='month'}).value,dd=+pa.find(function(x){return x.type==='day'}).value;if(mm===o.m&&dd===o.d){days=i;break}}}
   if(days!==null&&(!best||days<best.days))best={n:o.n,days:days,off:off}});
  return best}
 function loadOcc(){try{fetch('https://raw.githubusercontent.com/itqanmosques-boop/itqan.om/main/occasions.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.official){OFFICIAL=j.official;window.__rmK=null}}).catch(function(){})}catch(e){}}
