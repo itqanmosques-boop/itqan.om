@@ -34,6 +34,7 @@ html.dev-tv #cpBtn{display:none}
 #mapv{position:fixed;inset:0;z-index:68;background:#0B0F14;display:flex;flex-direction:column}#mapv[hidden]{display:none}
 #mapv .bar{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;color:#F5F1E8}#mapv .bar b{flex:1;font-size:17px}
 #mapv .bar button{background:#E9C46A;color:#111;border:0;border-radius:12px;padding:8px 14px;font-weight:800}
+#lay{position:relative}#lay summary{list-style:none;cursor:pointer;background:#E9C46A;color:#111;border-radius:12px;padding:8px 12px;font-weight:800;white-space:nowrap}#lay summary::-webkit-details-marker{display:none}#layBox{position:absolute;top:calc(100% + 6px);left:0;right:auto;z-index:999;width:min(88vw,340px);background:#121A2B;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;color:#F5F1E8;max-height:70vh;overflow:auto}#layBox label{display:flex;align-items:center;gap:8px;font-size:14px}#layBox select{font:inherit;font-size:14px;background:#0B1220;color:#F5F1E8;border:1px solid var(--line);border-radius:10px;padding:6px;min-width:0;flex:1}#layBox .sub{display:flex;gap:6px;margin-inline-start:24px}#layBox .dis{opacity:.5}
 #mapEl{flex:1;min-height:200px}#mapInfo{padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);color:#aab;font-size:13px}
 .mpop{direction:rtl;text-align:right;font-family:inherit;min-width:180px}.mpop b{font-size:15px}.mpop button{margin-top:6px;width:100%;background:#E9C46A;border:0;border-radius:10px;padding:8px;font-weight:800}
 @media (orientation:landscape){html #app{padding-top:calc(3vh + 6vh)!important}}
@@ -312,7 +313,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 <div id="cp" hidden><div class="cpb"><div style="display:flex;width:100%;justify-content:space-between;align-items:center"><b>بوصلة المسجد</b><button class="gear" id="cpX" type="button" aria-label="إخفاء البوصلة">✕</button></div>
 <div id="cpName"></div><div id="cpDial"><i>N</i><div id="cpArrow"></div></div><div id="cpInfo"></div><div id="cpHint"></div></div></div>
 <div id="srp" hidden><div class="in"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">📊 تقرير اختبار السنوات</b><span style="display:flex;gap:8px"><button class="btn" id="srpSh" type="button">مشاركة</button><button class="btn sec" id="srpX" type="button">إغلاق</button></span></div><div id="srpBody"></div></div></div>
-<div id="mapv" hidden><div class="bar"><b id="mapTitle">الخريطة</b><button type="button" id="mapX">إغلاق</button></div><div id="mapEl"></div><div id="mapInfo"></div></div>
+<div id="mapv" hidden><div class="bar"><b id="mapTitle">الخريطة</b><details id="lay"><summary>المساجد ▾</summary><div id="layBox"></div></details><button type="button" id="mapX">إغلاق</button></div><div id="mapEl"></div><div id="mapInfo"></div></div>
 <div id="pvBar" hidden><span id="pvName"></span><button type="button" id="pvClose" aria-label="إغلاق المعاينة">✕</button></div>
 <div id="updBar" hidden><span id="updTxt"></span><span id="updPb" hidden style="flex:0 0 30%;height:8px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden"><i id="updPf" style="display:block;height:100%;width:0;background:#E9C46A;transition:width .3s"></i></span><button type="button" id="updGo">تحديث</button><button type="button" id="updX" aria-label="لاحقاً">✕</button></div>
 <div id="adk" hidden><div class="adbox"><button type="button" id="adkX" aria-label="إغلاق">✕</button><div id="adkT"></div><div id="adkTm"></div><div class="adDua"></div></div></div>
@@ -1104,19 +1105,54 @@ document.addEventListener('DOMContentLoaded',function(){var b=$('simRep');if(b)b
 /* خريطة المساجد */
 var LMAP=null,LLAY=null;
 function leafletLoad(){return new Promise(function(ok,no){if(window.L)return ok();var c=document.createElement('link');c.rel='stylesheet';c.href='leaflet.css';document.head.appendChild(c);var j=document.createElement('script');j.src='leaflet.js';j.onload=function(){ok()};j.onerror=function(){c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';var k=document.createElement('script');k.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';k.onload=function(){ok()};k.onerror=no;document.head.appendChild(k)};document.head.appendChild(j)})}
+var LMAP=null,LLAY=null,LYR={},LIVEM=null,LIVET=null,OMANC=null,WILC={};
+function mapPts(items){return items.filter(function(x){return isFinite(+x.lat)&&isFinite(+x.lon)&&+x.lat!==0})}
+function drawPts(group,items,onPick,color){var cur=(MQ&&MQ.mid)||CFG.mid;
+ items.forEach(function(x){var sel=x.id&&x.id===cur,m=L.circleMarker([+x.lat,+x.lon],{radius:sel?10:7,color:sel?'#2a9d8f':(x.world?'#7fb3ff':(color||'#E9C46A')),weight:2,fillColor:sel?'#2a9d8f':(x.world?'#3a5f8f':(color?color:'#b8902f')),fillOpacity:.9}).addTo(group);
+  var d=document.createElement('div');d.className='mpop';var b=document.createElement('b');b.textContent=x.label||x.name;d.appendChild(b);if(x.sub){var sm=document.createElement('div');sm.textContent=x.sub;sm.style.cssText='color:#555;font-size:12px';d.appendChild(sm)}
+  if(onPick&&!x.world){var bt=document.createElement('button');bt.type='button';bt.textContent=sel?'✓ المسجد المختار':'اختر هذا المسجد';bt.onclick=function(){$('mapv').hidden=true;onPick(x)};d.appendChild(bt)}
+  var gm=document.createElement('button');gm.type='button';gm.textContent='فتح في الخرائط';gm.style.background='#ddd';gm.onclick=function(){var u='https://www.google.com/maps/search/?api=1&query='+x.lat+','+x.lon;try{if(window.ItqanNative&&ItqanNative.openExternal)ItqanNative.openExternal(u);else window.open(u,'_blank')}catch(e){}};d.appendChild(gm);
+  m.bindPopup(d);m.bindTooltip(x.name||'',{direction:'top'})})}
 function mapOpen(title,items,onPick){$('mapv').hidden=false;$('mapTitle').textContent=title;$('mapInfo').textContent='جارٍ تحميل الخريطة…';
  leafletLoad().then(function(){if(!LMAP){LMAP=L.map('mapEl',{zoomControl:true,attributionControl:true});L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors'}).addTo(LMAP)}
-  setTimeout(function(){LMAP.invalidateSize()},50);if(LLAY)LLAY.remove();LLAY=L.featureGroup().addTo(LMAP);
-  var pts=items.filter(function(x){return isFinite(+x.lat)&&isFinite(+x.lon)&&+x.lat!==0});
-  var cur=(MQ&&MQ.mid)||CFG.mid;
-  pts.forEach(function(x){var sel=x.id&&x.id===cur,m=L.circleMarker([+x.lat,+x.lon],{radius:sel?10:7,color:sel?'#2a9d8f':(x.world?'#7fb3ff':'#E9C46A'),weight:2,fillColor:sel?'#2a9d8f':(x.world?'#3a5f8f':'#b8902f'),fillOpacity:.9}).addTo(LLAY);
-   var d=document.createElement('div');d.className='mpop';var b=document.createElement('b');b.textContent=x.label||x.name;d.appendChild(b);if(x.sub){var sm=document.createElement('div');sm.textContent=x.sub;sm.style.cssText='color:#555;font-size:12px';d.appendChild(sm)}
-   if(onPick&&!x.world){var bt=document.createElement('button');bt.type='button';bt.textContent=sel?'✓ المسجد المختار':'اختر هذا المسجد';bt.onclick=function(){$('mapv').hidden=true;onPick(x)};d.appendChild(bt)}
-   var gm=document.createElement('button');gm.type='button';gm.textContent='فتح في الخرائط';gm.style.background='#ddd';gm.onclick=function(){var u='https://www.google.com/maps/search/?api=1&query='+x.lat+','+x.lon;try{if(window.ItqanNative&&ItqanNative.openExternal)ItqanNative.openExternal(u);else window.open(u,'_blank')}catch(e){}};d.appendChild(gm);
-   m.bindPopup(d);m.bindTooltip(x.name||'',{direction:'top'})});
-  if(loc&&loc.gps)L.circleMarker([loc.lat,loc.lng],{radius:6,color:'#fff',fillColor:'#e76f51',fillOpacity:1}).addTo(LLAY).bindTooltip('موقعك');
-  if(pts.length)LMAP.fitBounds(LLAY.getBounds().pad(.15),{maxZoom:16});else LMAP.setView([loc.lat||23.6,loc.lng||58.4],10);
-  $('mapInfo').textContent=pts.length+' مسجداً على الخريطة'+(onPick?' · اضغط مسجداً ثم «اختر هذا المسجد»':'')+(pts.some(function(x){return x.world})?' · الأزرق من خريطة العالم (أذان فقط)':'')}).catch(function(){$('mapInfo').textContent='تعذّر تحميل الخريطة · تحقق من الإنترنت'})}
+  setTimeout(function(){LMAP.invalidateSize()},50);
+  for(var k in LYR){if(LYR[k])LYR[k].remove()}LYR={};
+  ['lyOm','lyG','lyW','lyV'].forEach(function(id){var e=$(id);if(e)e.checked=false});var ld=$('lay');if(ld)ld.open=false;
+  LYR.base=L.featureGroup().addTo(LMAP);LLAY=LYR.base;
+  var pts=mapPts(items);drawPts(LYR.base,pts,onPick);
+  if(!LIVEM){LIVEM=L.circleMarker([loc.lat||0,loc.lng||0],{radius:7,color:'#fff',weight:2,fillColor:'#2a6cff',fillOpacity:1}).addTo(LMAP).bindTooltip('موقعي')}
+  if(LIVET)clearInterval(LIVET);LIVET=setInterval(function(){if($('mapv').hidden){clearInterval(LIVET);LIVET=null;return}if(loc&&loc.gps&&LIVEM)LIVEM.setLatLng([loc.lat,loc.lng])},1000);
+  if(loc&&loc.gps&&LIVEM)LIVEM.setLatLng([loc.lat,loc.lng]);
+  if(pts.length)LMAP.fitBounds(LYR.base.getBounds().pad(.15),{maxZoom:16});else LMAP.setView([loc.lat||23.6,loc.lng||58.4],10);
+  $('mapInfo').textContent=pts.length+' مسجداً على الخريطة'+(onPick?' · اضغط مسجداً ثم «اختر هذا المسجد»':'')+(pts.some(function(x){return x.world})?' · الأزرق من خريطة العالم (أذان فقط)':'');
+  layBuild()}).catch(function(){$('mapInfo').textContent='تعذّر تحميل الخريطة · تحقق من الإنترنت'})}
+function layShow(name,items,onPick,color){var mi=$('mapInfo');if(!LMAP)return;if(LYR[name])LYR[name].remove();LYR[name]=L.featureGroup().addTo(LMAP);drawPts(LYR[name],mapPts(items),onPick,color);mi.textContent=mapPts(items).length+' مسجداً أُضيف من '+name}
+function layHide(name){if(LYR[name]){LYR[name].remove();delete LYR[name]}}
+function layAll(){ // all Oman mosques, cached once
+ if(OMANC)return Promise.resolve(OMANC);
+ return rpc('mosque_places').then(function(r){var gs={};r.forEach(function(x){(gs[x.governorate]=gs[x.governorate]||[]).push(x)});var jobs=[];Object.keys(gs).forEach(function(g){gs[g].forEach(function(x){jobs.push(rpc('mosques_in',{g:g,w:x.wilayat}).then(function(rr){return rr.map(function(y){y.gov=g;y.wil=x.wilayat;return y})}).catch(function(){return []}))})});return Promise.all(jobs)}).then(function(all){OMANC=[].concat.apply([],all);return OMANC})}
+function layWil(g,w){var k=g+'|'+w;if(WILC[k])return Promise.resolve(WILC[k]);return rpc('mosques_in',{g:g,w:w}).then(function(rr){WILC[k]=rr.map(function(y){y.gov=g;y.wil=w;return y});return WILC[k]})}
+function layItem(y){return {id:y.id,name:y.name,label:(y.kind||'')+' '+y.name,sub:[y.village,y.wil,y.gov].filter(Boolean).join(' · '),lat:y.lat,lon:y.lon}}
+function layBuild(){var box=$('layBox');if(!box||box.dataset.b)return;box.dataset.b=1;
+ box.innerHTML='<label class="dis"><input type="checkbox" disabled> مساجد العالم (يحتاج مصدر بيانات)</label>'+
+ '<label class="dis"><input type="checkbox" disabled> مساجد دولة معينة (يحتاج مصدر بيانات)</label>'+
+ '<label><input type="checkbox" id="lyOm"> مساجد سلطنة عمان</label>'+
+ '<label><input type="checkbox" id="lyG"> مساجد محافظة محددة</label><div class="sub"><select id="lyGs"></select></div>'+
+ '<label><input type="checkbox" id="lyW"> مساجد ولاية محددة</label><div class="sub"><select id="lyWs"></select></div>'+
+ '<label><input type="checkbox" id="lyV"> مساجد القرية المحددة</label><div class="sub"><select id="lyVs"></select></div>';
+ var gs=$('lyGs'),ws=$('lyWs'),vs=$('lyVs');
+ function fillG(){gs.innerHTML='';var o0=document.createElement('option');o0.value='';o0.textContent='اختر المحافظة';gs.appendChild(o0);Object.keys(PLACES||{}).sort().forEach(function(g){var o=document.createElement('option');o.value=g;o.textContent=g;gs.appendChild(o)})}
+ function fillW(g){ws.innerHTML='';var o0=document.createElement('option');o0.value='';o0.textContent='اختر الولاية';ws.appendChild(o0);((PLACES&&PLACES[g])||[]).forEach(function(x){var o=document.createElement('option');o.value=x.wilayat;o.textContent=x.wilayat;ws.appendChild(o)})}
+ function ensurePlaces(){return PLACES?Promise.resolve():rpc('mosque_places').then(function(r){PLACES={};r.forEach(function(x){(PLACES[x.governorate]=PLACES[x.governorate]||[]).push(x)})})}
+ function refreshVil(list){vs.innerHTML='';var o0=document.createElement('option');o0.value='';o0.textContent='اختر القرية';vs.appendChild(o0);var seen={};list.forEach(function(y){if(y.village&&!seen[y.village]){seen[y.village]=1;var o=document.createElement('option');o.value=y.village;o.textContent=y.village;vs.appendChild(o)}})}
+ $('lyOm').onchange=function(){if(!this.checked){layHide('oman');return}layAll().then(function(all){layShow('oman',all.map(layItem),null,'#c9a227')})};
+ $('lyG').onchange=function(){if(!this.checked){layHide('gov');return}ensurePlaces().then(function(){fillG();if(gs.value)gs.onchange()})};
+ gs.onchange=function(){var g=gs.value;if(!g||!$('lyG').checked)return;fillW(g);Promise.all(((PLACES&&PLACES[g])||[]).map(function(x){return layWil(g,x.wilayat)})).then(function(all){layShow('gov',[].concat.apply([],all).map(layItem),null,'#d9a441')})};
+ $('lyW').onchange=function(){if(!this.checked){layHide('wil');return}ensurePlaces().then(function(){fillG();var g=gs.value;if(!g){gs.focus();return}fillW(g);if(ws.value)ws.onchange()})};
+ ws.onchange=function(){var g=gs.value,w=ws.value;if(!w||!$('lyW').checked)return;layWil(g,w).then(function(r){layShow('wil',r.map(layItem),null,'#e9c46a');refreshVil(r)})};
+ $('lyV').onchange=function(){if(!this.checked){layHide('vil');return}var g=gs.value,w=ws.value;ensurePlaces().then(function(){fillG();if(g)fillW(g);if(!w){ws.focus();return}layWil(g,w).then(function(r){refreshVil(r);if(vs.value)vs.onchange()})})};
+ vs.onchange=function(){var v=vs.value;if(!v||!$('lyV').checked)return;layWil(gs.value,ws.value).then(function(r){layShow('vil',r.filter(function(y){return y.village===v}).map(layItem),null,'#f4a261')})};
+}
 function plItems(r){return r.map(function(x){return {id:x.id,name:x.name,label:x.kind+' '+x.name,sub:[x.village,x.wilayat].filter(Boolean).join(' · '),lat:x.lat,lon:x.lon}})}
 function plPickId(x){var g=$('plG').value;if(x.wil&&x.wil!==$('plW').value){$('plW').value=x.wil;CFG.plW=x.wil}var go=function(){$('plM').value=x.id;plPick()};if(!PLM.some(function(y){return y.id===x.id})){rpc('mosques_in',{g:g,w:$('plW').value}).then(function(r){PLM=r;plFill($('plM'),r.map(function(y){return[y.id,y.kind+' '+y.name+(y.village?' · '+y.village:'')]}),'اختر المسجد');go()})}else go()}
 document.addEventListener('DOMContentLoaded',function(){
