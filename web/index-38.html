@@ -399,6 +399,13 @@ html.big .top>*{pointer-events:auto}
  #nightT{order:9}
  .note{order:10}
 }
+
+/* ===== اسم المسجد: نص عريض بدل الشارة، وخط وحجم قابلان للتحديد ===== */
+.place{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0 4px!important;border-radius:0!important;text-align:right;line-height:1.25!important;font-weight:800!important;color:#F5F1E8!important;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);font-family:var(--placeFont,inherit)!important;font-size:var(--placeSize,16px)!important;max-width:none!important;cursor:pointer}
+.place .l1,.place .l2{display:block}
+/* خيوط ذهبية محبوكة */
+.place{color:transparent!important;text-shadow:none!important;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(90,55,10,.22) 0 1px,transparent 1px 3px),linear-gradient(180deg,#fff6d6 0%,#F2D27A 22%,#C9961F 48%,#FFE7A3 62%,#A9741A 84%,#F7DC8E 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.75)) drop-shadow(0 0 6px rgba(233,196,106,.35))}
+
 </style>
 </head>
 <body>
@@ -444,6 +451,7 @@ html.big .top>*{pointer-events:auto}
 <div id="set" role="dialog" aria-modal="true" aria-label="الإعدادات"><div class="box">
  <h2>الإعدادات <span style="display:inline-flex;gap:8px"><button class="btn" id="saveSet" type="button">حفظ</button><button class="btn sec" id="closeSet" type="button">إغلاق</button></span></h2>
  <div style="margin:6px 0 10px"><button class="btn sec logoBtn" id="updBtn" type="button" style="width:100%"><span class="logoTxt">تحديث الآن</span></button><div id="updMsg" style="font-size:13px;opacity:.8;margin-top:4px"></div></div>
+ <div id="plBox" style="margin:6px 0 10px"><div style="font-size:14px;opacity:.9;margin-bottom:4px">خط اسم المسجد وحجمه</div><select id="sPlaceFont" style="width:100%"></select><input type="range" id="sPlaceSize" min="10" max="40" step="1" style="width:100%;margin-top:6px"><div id="sPlaceSizeV" style="font-size:13px;opacity:.8"></div></div>
  <fieldset><legend>طريقة الحساب</legend>
   <label for="sMethod">الطريقة<select id="sMethod"></select></label>
   <label for="sAsr">مذهب العصر<select id="sAsr"><option value="0">تلقائي حسب الدولة</option><option value="1">الجمهور (ظل المثل)</option><option value="2">الحنفي (ظل المثلين)</option></select></label>
@@ -1356,6 +1364,47 @@ window.addEventListener('resize',fitApp);window.addEventListener('orientationcha
   var on=!!(ib_()&&!ib_().hidden);if(on&&!iqOn){speakAr('أقيموا الصلاة')}iqOn=on;
  },1500);
  function ib_(){return document.getElementById('iqBg')}
+})();
+</script>
+
+<script>
+(function(){
+ var busy=false,obs=null;
+ function fmt(el){
+  if(!el||busy)return;
+  var t=(el.textContent||'').trim(); if(!t)return;
+  var i=t.indexOf(' '), a=i>0?t.slice(0,i):t, b=i>0?t.slice(i+1):'';
+  busy=true;
+  el.textContent='';
+  var s1=document.createElement('span'); s1.className='l1'; s1.textContent=a; el.appendChild(s1);
+  if(b){var s2=document.createElement('span'); s2.className='l2'; s2.textContent=b; el.appendChild(s2);}
+  if(obs)obs.takeRecords();
+  busy=false;
+ }
+ function plApply(){
+  var r=document.documentElement.style, i=(CFG.placeFont==null)?-1:+CFG.placeFont;
+  r.setProperty('--placeFont',(i>=0&&FONTS[i])?"'"+FONTS[i].f+"'":'inherit');
+  r.setProperty('--placeSize',(CFG.placeSize||16)+'px');
+ }
+ window.plApply=plApply;
+ document.addEventListener('DOMContentLoaded',function(){
+  var el=document.getElementById('place');
+  if(el){obs=new MutationObserver(function(){fmt(el)});obs.observe(el,{childList:true,characterData:true,subtree:true});fmt(el);}
+  plApply();
+  var sel=document.getElementById('sPlaceFont'), rng=document.getElementById('sPlaceSize'), v=document.getElementById('sPlaceSizeV');
+  if(sel){
+   var o=document.createElement('option'); o.value=''; o.textContent='الخط الافتراضي'; sel.appendChild(o);
+   FONTS.forEach(function(F,k){var op=document.createElement('option'); op.value=k; op.textContent=F.n; op.style.fontFamily="'"+F.f+"'"; sel.appendChild(op);});
+   sel.value=(CFG.placeFont==null)?'':String(CFG.placeFont);
+   sel.onchange=function(){CFG.placeFont=sel.value===''?null:+sel.value;plApply()};
+  }
+  if(rng){
+   rng.value=CFG.placeSize||16; if(v)v.textContent='حجم الخط: '+rng.value+' px';
+   rng.oninput=function(){CFG.placeSize=+rng.value; if(v)v.textContent='حجم الخط: '+rng.value+' px'; plApply()};
+  }
+  var save=document.getElementById('saveSet');
+  if(save)save.addEventListener('click',function(){saveCfg()});
+ });
 })();
 </script>
 </body>
