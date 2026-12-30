@@ -414,6 +414,26 @@ html.big .top>*{pointer-events:auto}
  html.big #app{padding-top:6vh!important}
  html.big .top{top:2vh!important}
 }
+
+/* ===== خط وحجم الصلوات والتاريخ (افتراضي = بدون تغيير) ===== */
+#grid .p,#grid .p *{font-family:var(--prFont,inherit)!important}
+#grid .p{zoom:var(--prZ,1)}
+#hijri,#greg,#rmd{font-family:var(--dtFont,inherit)!important}
+#hijri,#greg{zoom:var(--dtZ,1)}
+
+/* ===== الشروق: أوقات منتصف الليل وثلث الليل داخل بطاقة الشروق، ومدة 15 دقيقة فوقه (الوضع الأفقي فقط) ===== */
+.ntCopy,.sr15{display:none}
+@media (orientation:landscape){
+ #nightT{display:none!important}
+ .ntCopy{display:block!important;grid-column:1/-1!important;grid-row:auto!important;align-self:auto!important;width:auto!important;max-width:none!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 0 0!important;font-size:min(1.8vw,1vh)!important;line-height:1.35!important;font-weight:700!important;text-align:start!important;color:#F5F1E8}
+ .ntCopy .nRow{display:flex!important;justify-content:space-between;gap:10px;padding:0!important}
+ .ntCopy .nRow span{color:#8FD3FF!important;font-weight:800!important}
+ .ntCopy .nRow b{color:#FFD76A!important;font-weight:900!important}
+ .ntCopy .nRow:nth-child(2) span{color:#B8F5D6!important}
+ .ntCopy .nRow:nth-child(2) b{color:#6FF0B0!important}
+ .sr15{display:inline-block!important;font-size:min(1.5vw,0.85vh);font-weight:700;color:#E9C46A;line-height:1.1;margin-bottom:2px}
+ #p-sunrise>span:first-child{flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+}
 </style>
 </head>
 <body>
@@ -460,6 +480,8 @@ html.big .top>*{pointer-events:auto}
  <h2>الإعدادات <span style="display:inline-flex;gap:8px"><button class="btn" id="saveSet" type="button">حفظ</button><button class="btn sec" id="closeSet" type="button">إغلاق</button></span></h2>
  <div style="margin:6px 0 10px"><button class="btn sec logoBtn" id="updBtn" type="button" style="width:100%"><span class="logoTxt">تحديث الآن</span></button><div id="updMsg" style="font-size:13px;opacity:.8;margin-top:4px"></div></div>
  <div id="plBox" style="margin:6px 0 10px"><div style="font-size:14px;opacity:.9;margin-bottom:4px">خط اسم المسجد وحجمه</div><select id="sPlaceFont" style="width:100%"></select><input type="range" id="sPlaceSize" min="10" max="40" step="1" style="width:100%;margin-top:6px"><div id="sPlaceSizeV" style="font-size:13px;opacity:.8"></div></div>
+ <div id="prBox" style="margin:6px 0 10px"><div style="font-size:14px;opacity:.9;margin-bottom:4px">خط الصلوات (الأسماء والأوقات) وحجمه</div><select id="sPrFont" style="width:100%"></select><input type="range" id="sPrSize" min="70" max="150" step="5" style="width:100%;margin-top:6px"><div id="sPrSizeV" style="font-size:13px;opacity:.8"></div></div>
+ <div id="dtBox" style="margin:6px 0 10px"><div style="font-size:14px;opacity:.9;margin-bottom:4px">خط التاريخ وحجمه</div><select id="sDtFont" style="width:100%"></select><input type="range" id="sDtSize" min="70" max="150" step="5" style="width:100%;margin-top:6px"><div id="sDtSizeV" style="font-size:13px;opacity:.8"></div></div>
  <fieldset><legend>طريقة الحساب</legend>
   <label for="sMethod">الطريقة<select id="sMethod"></select></label>
   <label for="sAsr">مذهب العصر<select id="sAsr"><option value="0">تلقائي حسب الدولة</option><option value="1">الجمهور (ظل المثل)</option><option value="2">الحنفي (ظل المثلين)</option></select></label>
@@ -1413,6 +1435,52 @@ window.addEventListener('resize',fitApp);window.addEventListener('orientationcha
   var save=document.getElementById('saveSet');
   if(save)save.addEventListener('click',function(){saveCfg()});
  });
+})();
+</script>
+
+<script>
+(function(){
+ var G=[{k:'pr',id:'Pr',v:'--prFont',z:'--prZ'},{k:'dt',id:'Dt',v:'--dtFont',z:'--dtZ'}];
+ function fontApply(){
+  var r=document.documentElement.style;
+  G.forEach(function(g){
+   var c=CFG[g.k+'Font'], i=(c==null)?-1:+c;
+   r.setProperty(g.v,(i>=0&&FONTS[i])?"'"+FONTS[i].f+"'":'inherit');
+   r.setProperty(g.z,String((CFG[g.k+'Pct']||100)/100));
+  });
+ }
+ window.fontApply=fontApply;
+ document.addEventListener('DOMContentLoaded',function(){
+  fontApply();
+  G.forEach(function(g){
+   var sel=document.getElementById('s'+g.id+'Font'), rng=document.getElementById('s'+g.id+'Size'), v=document.getElementById('s'+g.id+'SizeV');
+   if(sel){
+    var o=document.createElement('option'); o.value=''; o.textContent='الخط الافتراضي'; sel.appendChild(o);
+    FONTS.forEach(function(F,k){var op=document.createElement('option'); op.value=k; op.textContent=F.n; op.style.fontFamily="'"+F.f+"'"; sel.appendChild(op);});
+    sel.value=(CFG[g.k+'Font']==null)?'':String(CFG[g.k+'Font']);
+    sel.onchange=function(){CFG[g.k+'Font']=sel.value===''?null:+sel.value;fontApply()};
+   }
+   if(rng){
+    rng.value=CFG[g.k+'Pct']||100; if(v)v.textContent='الحجم: '+rng.value+'%';
+    rng.oninput=function(){CFG[g.k+'Pct']=+rng.value; if(v)v.textContent='الحجم: '+rng.value+'%'; fontApply()};
+   }
+  });
+ });
+})();
+</script>
+
+<script>
+(function(){
+ function sync(){
+  var sr=document.getElementById('p-sunrise'), nt=document.getElementById('nightT');
+  if(!sr||!nt)return;
+  var first=sr.firstElementChild;
+  if(first&&!sr.querySelector('.sr15')){var t=document.createElement('span');t.className='sr15';t.textContent='15 دقيقة';first.insertBefore(t,first.firstChild);}
+  var c=sr.querySelector('.ntCopy');
+  if(!c){c=document.createElement('div');c.className='nightT ntCopy';sr.appendChild(c);}
+  if(c.innerHTML!==nt.innerHTML)c.innerHTML=nt.innerHTML;
+ }
+ document.addEventListener('DOMContentLoaded',function(){sync();setInterval(sync,1000)});
 })();
 </script>
 </body>
