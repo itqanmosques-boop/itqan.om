@@ -347,7 +347,20 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 #webGate b{color:#E9C46A;font-size:20px}#webGate button{background:#E9C46A;color:#111;border:0;border-radius:14px;padding:14px;font-size:18px;font-weight:800}
 </style>
 <style>.logoTxt{font-family:'Amiri','Scheherazade New','Noto Naskh Arabic',serif;font-weight:700;background:linear-gradient(180deg,#fff3cf 0%,#E9C46A 55%,#b8862f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;line-height:1.2;white-space:nowrap}.logoGear{width:auto;min-width:44px;padding:0 10px;border-radius:22px}.logoGear .logoTxt{font-size:19px}.logoBtn .logoTxt{font-size:22px}</style>
-<style>.brandTop{display:none!important}@media (orientation:portrait){.place{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw;font-size:13px!important;padding:6px 12px!important}.now small{position:static;display:inline-block;vertical-align:baseline}}</style>
+<style>.brandTop{display:none!important}@media (orientation:portrait){.place{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw;font-size:13px!important;padding:6px 12px!important}.now small{position:static;display:inline-block;vertical-align:baseline}}
+/* ===== ساعة ثلاثية الأبعاد (التلفاز والشاشات الكبيرة) ===== */
+html.big .ring{width:min(80vh,44vw)!important;transform-style:preserve-3d;transform:rotateX(12deg);animation:tilt3d 14s ease-in-out infinite}
+html.big .ring svg{transform:rotate(-90deg) translateZ(40px);filter:drop-shadow(0 14px 14px rgba(0,0,0,.55))}
+html.big .ring .c{transform:none!important}
+html.big .dial3d{position:absolute;inset:6.5%;border-radius:50%;transform:translateZ(-10px);
+ background:radial-gradient(circle at 34% 24%,rgba(190,225,255,.22) 0%,rgba(190,225,255,0) 34%),radial-gradient(circle at 50% 55%,#13234a 0%,#0a1430 55%,#040914 100%);
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.07),inset 0 -22px 46px rgba(0,0,0,.75),inset 0 16px 34px rgba(120,190,255,.14),0 0 0 .9vw #0b1222,0 0 0 1.1vw rgba(233,196,106,.55),0 2.4vw 4vw rgba(0,0,0,.65)}
+html.big .dial3d::before,html.big .dial3d::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
+html.big .dial3d::before{background:repeating-conic-gradient(rgba(190,220,255,.8) 0 .35deg,transparent .35deg 6deg);-webkit-mask:radial-gradient(circle,transparent 86%,#000 87%,#000 93%,transparent 94%);mask:radial-gradient(circle,transparent 86%,#000 87%,#000 93%,transparent 94%);opacity:.6}
+html.big .dial3d::after{background:repeating-conic-gradient(#FFE3A0 0 1.1deg,transparent 1.1deg 30deg);-webkit-mask:radial-gradient(circle,transparent 82%,#000 83%,#000 92%,transparent 93%);mask:radial-gradient(circle,transparent 82%,#000 83%,#000 92%,transparent 93%);opacity:.9}
+@keyframes tilt3d{0%,100%{transform:rotateX(12deg) rotateY(-5deg)}50%{transform:rotateX(9deg) rotateY(5deg)}}
+@media (prefers-reduced-motion:reduce){html.big .ring{animation:none}}
+</style>
 </head>
 <body>
 <div id="world" class="wd" hidden><div class="wbox"><div class="whead"><b>مواقيت العالم</b><button class="gear" id="wClose" type="button" aria-label="إغلاق">✕</button></div>
@@ -376,7 +389,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 <div id="app">
  <div class="top"><div style="display:flex;gap:8px;align-items:center;min-width:0"><div class="place" id="place">جارٍ تحديد الموقع…</div><button class="gear" id="cpBtn" type="button" aria-label="بوصلة المسجد">🧭</button></div><div style="display:flex;gap:10px;align-items:center"><div class="brand brandTop">إتقان</div><button class="gear" id="smMic" type="button" aria-label="اسأل الساعة" hidden>🎤</button><button class="gear" id="worldBtn" type="button" aria-label="مواقيت العالم"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button><button class="gear logoGear" id="gearBtn" type="button" aria-label="الإعدادات"><span class="logoTxt">إتقان</span></button><button class="gear" id="setBtn" type="button" aria-label="الإعدادات">⚙️</button></div></div>
  <div class="ring">
-  <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="110" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/><circle id="arc" cx="120" cy="120" r="110" fill="none" stroke="#E9C46A" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 691" style="filter:drop-shadow(0 0 8px rgba(233,196,106,.6))"/></svg>
+  <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="110" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/><circle id="arc" cx="120" cy="120" r="110" fill="none" stroke="#E9C46A" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 691" style="filter:drop-shadow(0 0 8px rgba(233,196,106,.6))"/></svg><div class="dial3d" aria-hidden="true"></div>
   <div class="c"><div class="now" id="now">--:--</div><div class="lbl" id="nextLbl"></div><div class="cd" id="cd"></div><div class="iqbig" id="iqbig"></div></div>
  </div>
  <div class="side">
@@ -1274,7 +1287,7 @@ function wsSearch(){var q=$('wsQ').value.trim();if(q.length<2){$('wsMsg').textCo
 document.addEventListener('DOMContentLoaded',function(){var go=$('wsGo');if(!go)return;go.onclick=wsSearch;$('wsQ').addEventListener('keydown',function(e){if(e.key==='Enter')wsSearch()});
  $('wsMap').onclick=function(){$('world').hidden=true;mapOpen('نتائج البحث: '+$('wsQ').value,WSR.map(function(x){return {name:x.name,label:x.name,sub:[x.area,x.cc].filter(Boolean).join(' · '),lat:x.lat,lon:x.lon,world:x.src!=='B'}}),null)}});
 
-function fitApp(){var a=document.getElementById('app');if(!a)return;a.style.zoom='';a.style.transform='';if(!document.documentElement.classList.contains('big')&&!matchMedia('(orientation:landscape)').matches)return;var t=1e9,b=-1e9,l=1e9,r=-1e9;Array.prototype.forEach.call(a.querySelectorAll(':scope > *'),function(e){if(e.hidden||getComputedStyle(e).display==='none')return;var q=e.getBoundingClientRect();if(!q.width&&!q.height)return;t=Math.min(t,q.top);b=Math.max(b,q.bottom);l=Math.min(l,q.left);r=Math.max(r,q.right)});if(t>b)return;var big=document.documentElement.classList.contains('big');var z=big?Math.min(innerHeight/b,innerWidth/r)*0.99:Math.min(1,innerHeight/b,innerWidth/r)*0.86;a.style.transformOrigin='50% 0';a.style.zoom=(big||z<1)?String(Math.floor(z*1000)/1000):''}
+function fitApp(){var a=document.getElementById('app');if(!a)return;a.style.zoom='';a.style.transform='';if(!document.documentElement.classList.contains('big')&&!matchMedia('(orientation:landscape)').matches)return;var t=1e9,b=-1e9,l=1e9,r=-1e9;Array.prototype.forEach.call(a.querySelectorAll(':scope > *'),function(e){if(e.hidden||getComputedStyle(e).display==='none')return;var q=e.getBoundingClientRect();if(!q.width&&!q.height)return;t=Math.min(t,q.top);b=Math.max(b,q.bottom);l=Math.min(l,q.left);r=Math.max(r,q.right)});if(t>b)return;var big=document.documentElement.classList.contains('big');var z=big?Math.min(innerHeight/b,innerWidth/r)*0.93:Math.min(1,innerHeight/b,innerWidth/r)*0.86;a.style.transformOrigin='50% 0';a.style.zoom=(big||z<1)?String(Math.floor(z*1000)/1000):''}
 window.addEventListener('resize',fitApp);window.addEventListener('orientationchange',fitApp);window.addEventListener('load',fitApp);setInterval(fitApp,3000);
 
 (function(){
