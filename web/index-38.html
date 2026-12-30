@@ -389,6 +389,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 
 <div id="set" role="dialog" aria-modal="true" aria-label="الإعدادات"><div class="box">
  <h2>الإعدادات <span style="display:inline-flex;gap:8px"><button class="btn" id="saveSet" type="button">حفظ</button><button class="btn sec" id="closeSet" type="button">إغلاق</button></span></h2>
+ <div style="margin:6px 0 10px"><button class="btn sec" id="updBtn" type="button" style="width:100%">تحديث الآن</button><div id="updMsg" style="font-size:13px;opacity:.8;margin-top:4px"></div></div>
  <fieldset><legend>طريقة الحساب</legend>
   <label for="sMethod">الطريقة<select id="sMethod"></select></label>
   <label for="sAsr">مذهب العصر<select id="sAsr"><option value="0">تلقائي حسب الدولة</option><option value="1">الجمهور (ظل المثل)</option><option value="2">الحنفي (ظل المثلين)</option></select></label>
@@ -671,7 +672,8 @@ function openSet(){setTimeout(function(){try{fxRefresh();upRender();fsiRender()}
  ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){$('iqt_'+k).onchange=function(){var inp=$('iqv_'+k);inp.value='';inp.type=this.value==='f'?'time':'number'}});$('nAd').value=CFG.nAd===0?'0':'1';$('nBeep').value=CFG.beep===0?'0':'1';$('nIq').value=CFG.nIq===0?'0':'1';$('nPre').value=CFG.nPre||0;$('mList').innerHTML='';$('mqInfo').textContent=MQ?('الحالي: '+mqLabel(MQ)+(mqErr?' · '+mqErr:'')):(mqErr||'');
  $('set').classList.add('open');try{tShow()}catch(e){}sm.focus()}
 function closeSet(){$('set').classList.remove('open');$('gearBtn').focus()}
-$('gearBtn').onclick=openSet;$('closeSet').onclick=function(){if(window.ItqanNative&&ItqanNative.stop)ItqanNative.stop();closeSet()};
+$('gearBtn').onclick=openSet;$('updBtn').onclick=function(){var b=this,m=document.getElementById('updMsg');b.disabled=true;m.textContent='جارٍ فحص التحديث…';try{if(window.ItqanNative&&ItqanNative.checkUpdate)ItqanNative.checkUpdate()}catch(e){}setTimeout(function(){location.reload()},1200)};
+$('closeSet').onclick=function(){if(window.ItqanNative&&ItqanNative.stop)ItqanNative.stop();closeSet()};
 $('saveSet').onclick=function(){CFG.method=$('sMethod').value;CFG.asr=+$('sAsr').value;CFG.locMode=$('sLocMode').value;CFG.fmt=$('sFmt').value;CFG.duaDur=Math.max(1,Math.min(30,+$('sDua').value||5));CFG.iqBgMin=Math.max(0,Math.min(30,+$('sIqBg').value||0));CFG.img=$('sImg').value;CFG.orient=$('sOr').value;if(window.ItqanNative&&ItqanNative.orient)ItqanNative.orient(CFG.orient);var iqm={},bad='',n0=omanNow(),Td=compute(n0.y,n0.m,n0.d,loc.lat,loc.lng,activeMethod(),n0.tz,false);
  ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var t=$('iqt_'+k).value,v=$('iqv_'+k).value;if(!t)return;
   if(t==='d'){var d=Math.round(+v);if(!(d>=1&&d<=90)){bad=bad||('إقامة '+NAMES[k]+': أدخل دقائق من 1 إلى 90');return}iqm[k]={t:'d',v:d}}
