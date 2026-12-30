@@ -1486,5 +1486,21 @@ window.addEventListener('resize',fitApp);window.addEventListener('orientationcha
  document.addEventListener('DOMContentLoaded',function(){sync();setInterval(sync,1000)});
 })();
 </script>
+
+<script>
+(function(){
+ var r=document.querySelector('.ring'); if(!r)return;
+ var app=document.getElementById('app');
+ function land(){return matchMedia('(orientation:landscape)').matches && !document.documentElement.classList.contains('big')}
+ function zoom(){return (app&&parseFloat(app.style.zoom))||1}
+ function apply(){ if(!land())return; r.style.touchAction='none'; try{var p=JSON.parse(localStorage.getItem('itqan.ringPos')||'null'); if(p){r.style.left=p.x+'px';r.style.top=p.y+'px';r.style.right='auto'}}catch(e){} }
+ apply(); window.addEventListener('resize',apply); window.addEventListener('orientationchange',apply);
+ var drag=null;
+ r.addEventListener('pointerdown',function(e){ if(!land())return; var rc=r.getBoundingClientRect(); var par=r.offsetParent.getBoundingClientRect(); drag={dx:e.clientX-rc.left,dy:e.clientY-rc.top,pl:par.left,pt:par.top}; if(r.setPointerCapture)r.setPointerCapture(e.pointerId); });
+ r.addEventListener('pointermove',function(e){ if(!drag)return; var z=zoom(); r.style.left=((e.clientX-drag.dx-drag.pl)/z)+'px'; r.style.top=((e.clientY-drag.dy-drag.pt)/z)+'px'; r.style.right='auto'; });
+ function end(){ if(!drag)return; try{localStorage.setItem('itqan.ringPos',JSON.stringify({x:parseFloat(r.style.left),y:parseFloat(r.style.top)}))}catch(e){} drag=null; }
+ r.addEventListener('pointerup',end); r.addEventListener('pointercancel',end);
+})();
+</script>
 </body>
 </html>
