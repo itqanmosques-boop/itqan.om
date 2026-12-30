@@ -482,9 +482,6 @@ html.big .top>*{pointer-events:auto}
 <div id="set" role="dialog" aria-modal="true" aria-label="الإعدادات"><div class="box">
  <h2>الإعدادات <span style="display:inline-flex;gap:8px"><button class="btn" id="saveSet" type="button">حفظ</button><button class="btn sec" id="closeSet" type="button">إغلاق</button></span></h2>
  <div style="margin:6px 0 10px"><button class="btn sec logoBtn" id="updBtn" type="button" style="width:100%"><span class="logoTxt">تحديث الآن</span></button><div id="updMsg" style="font-size:13px;opacity:.8;margin-top:4px"></div></div>
- <div id="plBox" style="margin:6px 0 10px"><div style="font-size:14px;opacity:.9;margin-bottom:4px">خط اسم المسجد وحجمه</div><select id="sPlaceFont" style="width:100%"></select><input type="range" id="sPlaceSize" min="10" max="40" step="1" style="width:100%;margin-top:6px"><div id="sPlaceSizeV" style="font-size:13px;opacity:.8"></div></div>
- <div id="prBox" style="margin:6px 0 10px"><div style="font-size:14px;opacity:.9;margin-bottom:4px">خط الصلوات (الأسماء والأوقات) وحجمه</div><select id="sPrFont" style="width:100%"></select><input type="range" id="sPrSize" min="70" max="150" step="5" style="width:100%;margin-top:6px"><div id="sPrSizeV" style="font-size:13px;opacity:.8"></div></div>
- <div id="dtBox" style="margin:6px 0 10px"><div style="font-size:14px;opacity:.9;margin-bottom:4px">خط التاريخ وحجمه</div><select id="sDtFont" style="width:100%"></select><input type="range" id="sDtSize" min="70" max="150" step="5" style="width:100%;margin-top:6px"><div id="sDtSizeV" style="font-size:13px;opacity:.8"></div></div>
  <fieldset><legend>طريقة الحساب</legend>
   <label for="sMethod">الطريقة<select id="sMethod"></select></label>
   <label for="sAsr">مذهب العصر<select id="sAsr"><option value="0">تلقائي حسب الدولة</option><option value="1">الجمهور (ظل المثل)</option><option value="2">الحنفي (ظل المثلين)</option></select></label>
@@ -586,6 +583,15 @@ html.big .top>*{pointer-events:auto}
  </fieldset>
  <fieldset><legend>الأجهزة</legend><div id="devCnt" style="line-height:1.9">جارٍ العدّ…</div><div class="hint">عدد الأجهزة التي تعمل عليها الساعة (يُحسب بمعرّف مجهول لكل جهاز، بلا أي بيانات شخصية).</div></fieldset>
 <div class="hint" style="text-align:center">ساعة إتقان · تصميم وتطوير <span dir="ltr">adamnet AlKhusaibi <span class="sigV2"></span></span></div>
+<fieldset><legend>الخطوط</legend>
+<div id="plBox" style="margin:6px 0 10px"><div style="font-size:14px;opacity:.9;margin-bottom:4px">خط اسم المسجد وحجمه</div><select id="sPlaceFont" style="width:100%"></select><input type="range" id="sPlaceSize" min="10" max="40" step="1" style="width:100%;margin-top:6px"><div id="sPlaceSizeV" style="font-size:13px;opacity:.8"></div></div>
+<div id="prBox" style="margin:6px 0 10px"><div style="font-size:14px;opacity:.9;margin-bottom:4px">خط الصلوات (الأسماء والأوقات) وحجمه</div><select id="sPrFont" style="width:100%"></select><input type="range" id="sPrSize" min="70" max="150" step="5" style="width:100%;margin-top:6px"><div id="sPrSizeV" style="font-size:13px;opacity:.8"></div></div>
+<div id="dtBox" style="margin:6px 0 10px"><div style="font-size:14px;opacity:.9;margin-bottom:4px">خط التاريخ وحجمه</div><select id="sDtFont" style="width:100%"></select><input type="range" id="sDtSize" min="70" max="150" step="5" style="width:100%;margin-top:6px"><div id="sDtSizeV" style="font-size:13px;opacity:.8"></div></div>
+<div class="hint">تركيبات جاهزة: اضغط واحدة لتطبيق خطوط المسجد والصلوات والتاريخ، ثم «حفظ». الأحجام لا تتغير.</div>
+<button class="btn sec" type="button" data-fp="0">كلاسيكي أنيق: أميري للكل</button>
+<button class="btn sec" type="button" data-fp="1">ذهبي تقليدي: عارف رقعة للمسجد، ليتيف للصلوات</button>
+<button class="btn sec" type="button" data-fp="2">عصري واضح: تجوال للمسجد، كايرو للصلوات</button>
+</fieldset>
  <div style="display:flex;gap:10px"><button class="btn sec" id="resetSet" type="button" style="flex:1">إعادة الضبط</button></div>
 </div></div>
 <div id="mq" role="dialog" aria-modal="true" aria-labelledby="mqT"><div class="box"><h3 id="mqT"></h3><div id="mqBody"></div></div></div>
@@ -1220,7 +1226,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=$('iqSave');if(b)b
  var free='🕌 *ساعة إتقان*\nمواقيت الأذان والإقامة لمسجدك، بدقة ومجاناً بالكامل · بلا إعلانات ولا اشتراكات.';
  document.addEventListener('DOMContentLoaded',function(){var a=$('shAnd'),i=$('shIos');if(!a||!i)return;
   a.onclick=function(){wa(free+'\n\n📲 *لأجهزة أندرويد وبوكس التلفاز*\n\n*١. التنزيل*\n'+APK+'\n\n*٢. التثبيت*\nافتح الملف بعد اكتمال التنزيل ← «تثبيت».\n\n*٣. إذا ظهرت رسالة من Google*\n• «تم حظر التطبيق» أو «تطبيق غير آمن» ← اضغط *«مزيد من التفاصيل»* ثم *«التثبيت على أي حال»*.\n• «السماح بالتثبيت من هذا المصدر» ← اضغط *«الإعدادات»* وفعّل السماح، ثم ارجع واضغط «تثبيت».\nتظهر هذه الرسالة لأن التطبيق يُوزَّع مباشرة وليس من متجر Play، وهو آمن.\n\n*٤. أول تشغيل*\nاسمح بالموقع والإشعارات، فتختار الساعة أقرب مسجد وتنبّهك بالأذان والإقامة.\n\n📺 *للبوكس:* افتح الرابط من تطبيق *Downloader*. وإذا ظهرت شاشة سوداء عند السماح، فعّل «مصادر غير معروفة» من إعدادات الأمان في الجهاز.\n\n🔄 التحديثات تصل تلقائياً بعد التثبيت.')};
-  i.onclick=function(){wa(free+'\n\n🍏 *للآيفون والآيباد*\n\n*١. افتح الرابط في Safari*\n'+WEB+'\n\n*٢. أضفها كتطبيق*\nزر المشاركة (المربع والسهم ⬆️) ← *«إضافة إلى الشاشة الرئيسية»* ← «إضافة».\n\n*٣. أول تشغيل*\nافتحها من الأيقونة ← اضغط *«ابدأ»* ← اسمح بالموقع.\n\n💡 يعمل صوت الأذان والإقامة والساعة مفتوحة على الشاشة.\n🔄 تتحدث وحدها تلقائياً.')};
+  i.onclick=function(){var msg=free+'\n\n🍏 *للآيفون والآيباد*\n\n*١. افتح الرابط في Safari*\n'+WEB+'\n\n*٢. أضفها كتطبيق*\nزر المشاركة (المربع والسهم ⬆️) ← *«إضافة إلى الشاشة الرئيسية»* ← «إضافة».\n\n*٣. أول تشغيل*\nافتحها من الأيقونة ← اضغط *«ابدأ»* ← اسمح بالموقع.\n\n💡 يعمل صوت الأذان والإقامة والساعة مفتوحة على الشاشة.\n🔄 تتحدث وحدها تلقائياً.';var RAW='https://raw.githubusercontent.com/itqanmosques-boop/itqan.om/main/web/index-38.html';fetch(RAW,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var f=new File([b],'itqan-clock.html',{type:'text/html'});if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],title:'ساعة إتقان',text:msg})}throw 0}).catch(function(e){if(e&&e.name==='AbortError')return;wa(msg)})};
   if(/iPhone|iPad|iPod/.test(navigator.userAgent)){i.className='btn';a.className='btn sec';i.parentNode.insertBefore(i,a)}})})();
 
 function srpOpen(){var H=[],Y=[],st={};try{H=JSON.parse(localStorage.getItem('itqan.simhist')||'[]');Y=JSON.parse(localStorage.getItem('itqan.simyears')||'[]');st=MON.stats||JSON.parse(localStorage.getItem('itqan.simstats')||'{}')}catch(e){}
@@ -1484,6 +1490,23 @@ window.addEventListener('resize',fitApp);window.addEventListener('orientationcha
   if(c.innerHTML!==nt.innerHTML)c.innerHTML=nt.innerHTML;
  }
  document.addEventListener('DOMContentLoaded',function(){sync();setInterval(sync,1000)});
+})();
+</script>
+
+<script>
+(function(){
+ var PRE=[{pl:'Amiri',pr:'Amiri',dt:'Amiri'},{pl:'Aref Ruqaa',pr:'Lateef',dt:'Amiri'},{pl:'Tajawal',pr:'Cairo',dt:'Tajawal'}];
+ function fi(n){for(var i=0;i<FONTS.length;i++)if(FONTS[i].n===n)return i;return null}
+ document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-fp]'); if(!b)return;
+  var p=PRE[+b.getAttribute('data-fp')]; if(!p)return;
+  CFG.placeFont=fi(p.pl); CFG.prFont=fi(p.pr); CFG.dtFont=fi(p.dt);
+  var set=function(id,v){var el=document.getElementById(id); if(el)el.value=(v==null)?'':String(v)};
+  set('sPlaceFont',CFG.placeFont); set('sPrFont',CFG.prFont); set('sDtFont',CFG.dtFont);
+  try{saveCfg()}catch(x){}
+  try{fontApply()}catch(x){}
+  try{plApply()}catch(x){}
+ });
 })();
 </script>
 </body>
