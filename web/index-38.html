@@ -360,6 +360,22 @@ html.big .dial3d::before{background:repeating-conic-gradient(rgba(190,220,255,.8
 html.big .dial3d::after{background:repeating-conic-gradient(#FFE3A0 0 1.1deg,transparent 1.1deg 30deg);-webkit-mask:radial-gradient(circle,transparent 82%,#000 83%,#000 92%,transparent 93%);mask:radial-gradient(circle,transparent 82%,#000 83%,#000 92%,transparent 93%);opacity:.9}
 @keyframes tilt3d{0%,100%{transform:rotateX(12deg) rotateY(-5deg)}50%{transform:rotateX(9deg) rotateY(5deg)}}
 @media (prefers-reduced-motion:reduce){html.big .ring{animation:none}}
+
+/* ===== نسق الشاشة الأفقية الموحّد (الهاتف والتلفاز): منتصف الليل وثلثه الأخير أسفل العشاء ===== */
+@media (orientation:landscape){
+ .side{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(3,minmax(0,1fr)) auto;gap:1.6vh 1.2vw;align-content:start}
+ .side>.date{grid-column:1/-1}
+ .side>.grid{display:contents}
+ .side>.nightT{grid-column:2;grid-row:5;max-width:none;width:auto;align-self:stretch}
+ .side>.iqBg,.side>.dua{grid-column:1/-1;grid-row:2/6}
+}
+
+/* ===== منتصف الليل وثلثه الأخير: خط عريض وألوان مميزة ===== */
+.nightT{font-weight:800!important}
+.nightT .nRow span{color:#8FD3FF!important;font-weight:900!important;text-shadow:0 0 10px rgba(46,168,255,.55),0 2px 6px rgba(0,0,0,.9)}
+.nightT .nRow b{color:#FFD76A!important;font-weight:900!important}
+.nightT .nRow:nth-child(2) span{color:#B8F5D6!important}
+.nightT .nRow:nth-child(2) b{color:#6FF0B0!important}
 </style>
 </head>
 <body>
