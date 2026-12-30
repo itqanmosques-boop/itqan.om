@@ -376,6 +376,14 @@ html.big .dial3d::after{background:repeating-conic-gradient(#FFE3A0 0 1.1deg,tra
 .nightT .nRow b{color:#FFD76A!important;font-weight:900!important}
 .nightT .nRow:nth-child(2) span{color:#B8F5D6!important}
 .nightT .nRow:nth-child(2) b{color:#6FF0B0!important}
+
+/* ===== تثبيت الأزرار العلوية ومنع قص منتصف الليل على التلفاز ===== */
+@media (orientation:landscape){
+ .side{max-height:none!important;overflow:visible!important}
+ .note{grid-row:3;grid-column:1/3}
+}
+html.big .top{position:fixed;top:2.4vh;left:3vw;right:3vw;width:auto;z-index:60;pointer-events:none}
+html.big .top>*{pointer-events:auto}
 </style>
 </head>
 <body>
