@@ -85,6 +85,8 @@ html.big .note>div:last-child{font-size:min(3.6vh,2vw)!important;font-weight:800
 .duaBody,.duaBody *,.duaSub,.duaRib{font-family:var(--duaFont,inherit)!important}
 .cmBox{display:flex;flex-direction:column;gap:8px;margin:10px 0;padding:10px;border:1px solid #2a3442;border-radius:14px;background:#0B1220}
 .cmBox label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+#set .cmBox label{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;flex:1;min-width:0}
+#set .cmBox input[type=text],#set .cmBox input[type=number]{width:100%;max-width:none;flex:none;box-sizing:border-box;min-width:0}
 .cmBox input,.cmBox select{font:inherit;background:#121A2B;color:#F5F1E8;border:1px solid #2a3442;border-radius:10px;padding:8px}
 .cmRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cmRow span{min-width:56px;font-size:14px}.cmRow input[type=time]{width:110px}.cmRow select{flex:1;min-width:140px}
 .cmBtn{font:inherit;background:#121A2B;color:#F5F1E8;border:1px solid #2a3442;border-radius:12px;padding:10px;cursor:pointer}
