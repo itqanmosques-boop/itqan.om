@@ -347,6 +347,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 #webGate b{color:#E9C46A;font-size:20px}#webGate button{background:#E9C46A;color:#111;border:0;border-radius:14px;padding:14px;font-size:18px;font-weight:800}
 </style>
 <style>.logoTxt{font-family:'Amiri','Scheherazade New','Noto Naskh Arabic',serif;font-weight:700;background:linear-gradient(180deg,#fff3cf 0%,#E9C46A 55%,#b8862f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;line-height:1.2;white-space:nowrap}.logoGear{width:auto;min-width:44px;padding:0 10px;border-radius:22px}.logoGear .logoTxt{font-size:19px}.logoBtn .logoTxt{font-size:22px}</style>
+<style>@media (orientation:portrait){.brandTop{display:none!important}.place{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw;font-size:13px!important;padding:6px 12px!important}.now small{position:static;display:inline-block;vertical-align:baseline}}</style>
 </head>
 <body>
 <div id="world" class="wd" hidden><div class="wbox"><div class="whead"><b>مواقيت العالم</b><button class="gear" id="wClose" type="button" aria-label="إغلاق">✕</button></div>
@@ -373,7 +374,7 @@ html.web .nativeOnly,html.web #fsiBtn,html.web #batBtn{display:none!important}
 <div id="webGate" hidden><div class="gb"><b>ساعة إتقان</b><div>اضغط «ابدأ» ليعمل صوت الأذان والإقامة وتبقى الشاشة مضاءة، ويُحدَّد موقعك لحساب المواقيت.</div><div style="font-size:13px;color:#aab">يعمل الصوت والصفحة مفتوحة فقط. لإضافتها إلى الشاشة الرئيسية: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</div><button type="button" id="webGo">ابدأ</button></div></div>
 <div id="bg"></div><div id="shade"></div>
 <div id="app">
- <div class="top"><div style="display:flex;gap:8px;align-items:center;min-width:0"><div class="place" id="place">جارٍ تحديد الموقع…</div><button class="gear" id="cpBtn" type="button" aria-label="بوصلة المسجد">🧭</button></div><div style="display:flex;gap:10px;align-items:center"><div class="brand">إتقان</div><button class="gear" id="smMic" type="button" aria-label="اسأل الساعة" hidden>🎤</button><button class="gear" id="worldBtn" type="button" aria-label="مواقيت العالم"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button><button class="gear logoGear" id="gearBtn" type="button" aria-label="الإعدادات"><span class="logoTxt">إتقان</span></button></div></div>
+ <div class="top"><div style="display:flex;gap:8px;align-items:center;min-width:0"><div class="place" id="place">جارٍ تحديد الموقع…</div><button class="gear" id="cpBtn" type="button" aria-label="بوصلة المسجد">🧭</button></div><div style="display:flex;gap:10px;align-items:center"><div class="brand brandTop">إتقان</div><button class="gear" id="smMic" type="button" aria-label="اسأل الساعة" hidden>🎤</button><button class="gear" id="worldBtn" type="button" aria-label="مواقيت العالم"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button><button class="gear logoGear" id="gearBtn" type="button" aria-label="الإعدادات"><span class="logoTxt">إتقان</span></button></div></div>
  <div class="ring">
   <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="110" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/><circle id="arc" cx="120" cy="120" r="110" fill="none" stroke="#E9C46A" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 691" style="filter:drop-shadow(0 0 8px rgba(233,196,106,.6))"/></svg>
   <div class="c"><div class="now" id="now">--:--</div><div class="lbl" id="nextLbl"></div><div class="cd" id="cd"></div><div class="iqbig" id="iqbig"></div></div>
@@ -562,7 +563,8 @@ function compute(y,m,d,lat,lng,M,tz,ramadan){
  }
  var o={};ORDER.forEach(function(k){var v=r[k];o[k]=v==null?NaN:Math.round(ieWrap(v)+((M.adj||{})[k]||0))});return o;
 }
-function omanNow(){var now=new Date(nowMs()),off=-now.getTimezoneOffset()/60,d=new Date(now.getTime()+off*3600e3);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),sec:d.getUTCHours()*3600+d.getUTCMinutes()*60+d.getUTCSeconds(),date:d,tz:off}}
+function ofsNow(d){try{if(loc&&+loc.lat>16&&+loc.lat<26.5&&+loc.lng>51.5&&+loc.lng<60.5)return 4}catch(e){}return -d.getTimezoneOffset()/60}
+function omanNow(){var now=new Date(nowMs()),off=ofsNow(now),d=new Date(now.getTime()+off*3600e3);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),sec:d.getUTCHours()*3600+d.getUTCMinutes()*60+d.getUTCSeconds(),date:d,tz:off}}
 function p2(n){return(n<10?'0':'')+n}
 function h12(min){min=((min%1440)+1440)%1440;var h=Math.floor(min/60),mm=min%60;if(CFG.fmt==='24')return{t:p2(h)+':'+p2(mm),ap:''};return{t:p2(h%12||12)+':'+p2(mm),ap:h<12?'ص':'م'}}
 var grid=document.getElementById('grid');
@@ -742,7 +744,7 @@ setInterval(refreshMq,10*60*1000);
 var lastSched='';
 function pushAlerts(){if(!window.ItqanNative||SIM||PV)return;try{
  var useMq=CFG.mq&&CFG.mq!=='off'&&MQ,LA=useMq?+MQ.lat:loc.lat,LO=useMq?+MQ.lon:loc.lng,M=activeMethod(),place=useMq?mqLabel(MQ):(loc.name||''),ev=[];
- var now=new Date(),off=-now.getTimezoneOffset()/60,base=new Date(now.getTime()+off*3600e3);
+ var now=new Date(),off=ofsNow(now),base=new Date(now.getTime()+off*3600e3);
  for(var d=0;d<14;d++){var dd=new Date(base.getTime()+d*864e5),y=dd.getUTCFullYear(),m=dd.getUTCMonth()+1,da=dd.getUTCDate(),mid0=Date.UTC(y,m-1,da)-off*3600e3,
   T=compute(y,m,da,LA,LO,M,off,isRamadan(dd)),Q=iqamaFor(T)||{};
   ['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var at=function(min){return mid0+min*60000};
