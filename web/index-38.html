@@ -406,6 +406,12 @@ html.big .top>*{pointer-events:auto}
 /* خيوط ذهبية محبوكة */
 .place{color:transparent!important;text-shadow:none!important;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(90,55,10,.22) 0 1px,transparent 1px 3px),linear-gradient(180deg,#fff6d6 0%,#F2D27A 22%,#C9961F 48%,#FFE7A3 62%,#A9741A 84%,#F7DC8E 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.75)) drop-shadow(0 0 6px rgba(233,196,106,.35))}
 
+
+/* ===== منع تداخل الأزرار العلوية مع التاريخ وشارة المسجد على التلفاز ===== */
+@media (orientation:landscape){
+ html.big #app{padding-top:11vh!important}
+ html.big .top{top:2vh!important}
+}
 </style>
 </head>
 <body>
@@ -1334,7 +1340,7 @@ function wsSearch(){var q=$('wsQ').value.trim();if(q.length<2){$('wsMsg').textCo
 document.addEventListener('DOMContentLoaded',function(){var go=$('wsGo');if(!go)return;go.onclick=wsSearch;$('wsQ').addEventListener('keydown',function(e){if(e.key==='Enter')wsSearch()});
  $('wsMap').onclick=function(){$('world').hidden=true;mapOpen('نتائج البحث: '+$('wsQ').value,WSR.map(function(x){return {name:x.name,label:x.name,sub:[x.area,x.cc].filter(Boolean).join(' · '),lat:x.lat,lon:x.lon,world:x.src!=='B'}}),null)}});
 
-function fitApp(){var a=document.getElementById('app');if(!a)return;a.style.zoom='';a.style.transform='';if(!document.documentElement.classList.contains('big')&&!matchMedia('(orientation:landscape)').matches)return;var t=1e9,b=-1e9,l=1e9,r=-1e9;Array.prototype.forEach.call(a.querySelectorAll(':scope > *'),function(e){if(e.hidden||getComputedStyle(e).display==='none')return;var q=e.getBoundingClientRect();if(!q.width&&!q.height)return;t=Math.min(t,q.top);b=Math.max(b,q.bottom);l=Math.min(l,q.left);r=Math.max(r,q.right)});if(t>b)return;var big=document.documentElement.classList.contains('big');var z=big?Math.min(innerHeight/b,innerWidth/r)*0.93:Math.min(1,innerHeight/b,innerWidth/r)*0.86;a.style.transformOrigin='50% 0';a.style.zoom=(big||z<1)?String(Math.floor(z*1000)/1000):''}
+function fitApp(){var a=document.getElementById('app');if(!a)return;a.style.zoom='';a.style.transform='';if(!document.documentElement.classList.contains('big')&&!matchMedia('(orientation:landscape)').matches)return;var t=1e9,b=-1e9,l=1e9,r=-1e9;Array.prototype.forEach.call(a.querySelectorAll(':scope > *'),function(e){if(e.hidden||getComputedStyle(e).display==='none')return;var q=e.getBoundingClientRect();if(!q.width&&!q.height)return;t=Math.min(t,q.top);b=Math.max(b,q.bottom);l=Math.min(l,q.left);r=Math.max(r,q.right)});if(t>b)return;var big=document.documentElement.classList.contains('big');var z=big?Math.min(innerHeight/b,innerWidth/r)*0.86:Math.min(1,innerHeight/b,innerWidth/r)*0.86;a.style.transformOrigin='50% 0';a.style.zoom=(big||z<1)?String(Math.floor(z*1000)/1000):''}
 window.addEventListener('resize',fitApp);window.addEventListener('orientationchange',fitApp);window.addEventListener('load',fitApp);setInterval(fitApp,3000);
 
 (function(){
