@@ -593,6 +593,7 @@ html.big .top>*{pointer-events:auto}
   <label for="sImg">صورة المسجد<select id="sImg"><option value="full">كاملة بحجم الشاشة</option><option value="shade">مع تظليل أسفلها</option></select></label>
   <label for="sDua">مدة الأذكار بعد الإقامة (بالدقائق)<input id="sDua" type="number" min="0" max="30" step="1" value="5"></label>
   <label for="sDuaSz">حجم الأذكار والأدعية (%، افتراضي 100)<input id="sDuaSz" type="number" min="60" max="200" step="5" value="100"></label>
+  <button class="btn sec" id="dpBtn" type="button">معاينة الأذكار (دقيقة واحدة)</button>
   <label for="sIqBg">خلفية الكعبة بعد الإقامة (بالدقائق، 0 للإيقاف)<input id="sIqBg" type="number" min="0" max="30" step="1" value="5"></label>
   <div class="fpBox"><div class="fpLbl">خط الأذكار والأدعية (اضغط لاختيار الخط)</div><button type="button" id="fpBtn" class="fpBtn"></button><div id="fpList" class="fpList" hidden></div></div>
   <label for="sFmt">صيغة الوقت<select id="sFmt"><option value="12">12 ساعة</option><option value="24">24 ساعة</option></select></label>
@@ -733,8 +734,8 @@ function tick(){
  ORDER.forEach(function(k){if(nowMin>=T[k])cur=k});
  for(var i=0;i<ORDER.length;i++){if(ORDER[i]!=='sunrise'&&T[ORDER[i]]>nowMin){next=ORDER[i];break}}
  try{var nk=n.y+'-'+n.m+'-'+n.d+'-'+T.maghrib;if(window.__ntK!==nk){window.__ntK=nk;var tm2=new Date(n.date.getTime()+864e5),TN=compute(tm2.getUTCFullYear(),tm2.getUTCMonth()+1,tm2.getUTCDate(),LA,LO,M,n.tz,ram),night=(TN.fajr+1440)-T.maghrib,mid=h12(Math.floor(T.maghrib+night/2)),third=h12(Math.floor(T.maghrib+2*night/3));document.getElementById('nightT').innerHTML='<div class="nRow"><span>منتصف الليل</span><b>'+mid.t+' '+mid.ap+'</b></div><div class="nRow"><span>ثلث الليل الأخير</span><b>'+third.t+' '+third.ap+'</b></div>'}}catch(e){}
- try{var DUR=CFG.duaDur==null?5:+CFG.duaDur,KBM=CFG.iqBgMin==null?5:+CFG.iqBgMin,duaK=null,duaS=null;['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var st=(IQ&&IQ[k]!=null)?IQ[k]+KBM:T[k]+10;if(nowMin>=st&&nowMin<st+DUR){duaK=k;duaS=st}});
-  document.getElementById('dua').hidden=!duaK;document.getElementById('kaabaS').hidden=!duaK;var rEl=document.querySelector('.ring');if(rEl)rEl.style.display=duaK?'none':'';if(duaK)document.getElementById('duaClock').innerHTML=document.getElementById('now').innerHTML;document.getElementById('grid').hidden=!!duaK;document.getElementById('nightT').hidden=!!duaK;
+ try{var DUR=CFG.duaDur==null?5:+CFG.duaDur,KBM=CFG.iqBgMin==null?5:+CFG.iqBgMin,duaK=null,duaS=null;['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){var st=(IQ&&IQ[k]!=null)?IQ[k]+KBM:T[k]+10;if(nowMin>=st&&nowMin<st+DUR){duaK=k;duaS=st}});if(window.__duaPrevUntil&&Date.now()<window.__duaPrevUntil){duaK='prev';duaS=nowMin}
+  document.getElementById('dua').hidden=!duaK;document.getElementById('kaabaS').hidden=!duaK||duaK==='prev';var rEl=document.querySelector('.ring');if(rEl)rEl.style.display=duaK?'none':'';if(duaK)document.getElementById('duaClock').innerHTML=document.getElementById('now').innerHTML;document.getElementById('grid').hidden=!!duaK;document.getElementById('nightT').hidden=!!duaK;
   try{var IQ=iqamaFor(T),IQM=CFG.iqBgMin==null?5:+CFG.iqBgMin,iqK=null;if(IQM>0&&!duaK){['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){if(IQ[k]!=null&&nowMin>=IQ[k]&&nowMin<IQ[k]+IQM)iqK=k})}var ib=document.getElementById('iqBg');ib.hidden=!iqK;if(iqK)document.getElementById('iqBgClock').innerHTML=document.getElementById('now').innerHTML}catch(e){}
   if(duaK){var el=(nowMin-duaS)*60+(n.sec%60),idx=(Math.floor(el/30)+(window.__duaAdv||0))%DUA_PAGES.length,dk=duaK+':'+idx;
    if(window.__duaKey!==dk){window.__duaKey=dk;duaRender(idx)}
@@ -819,6 +820,8 @@ $('saveSet').onclick=function(){CFG.method=$('sMethod').value;CFG.asr=+$('sAsr')
  if(CFG.locMode==='manual'){var la=+$('sLat').value,ln=+$('sLng').value;if(isFinite(la)&&isFinite(ln)&&Math.abs(la)<=90&&Math.abs(ln)<=180){loc={lat:la,lng:ln,name:$('sName').value||'',cc:loc.cc};try{localStorage.setItem('itqan.loc',JSON.stringify(loc))}catch(e){}}}
  saveCfg();closeSet();tick();refreshMq();lastSched='';setTimeout(pushAlerts,2500)};
 $('resetSet').onclick=function(){CFG={method:'auto',asr:1,locMode:'auto',fmt:'12',adj:{}};saveCfg();closeSet();tick()};
+$('dpBtn').onclick=function(){window.__duaPrevUntil=Date.now()+60000;window.__duaKey=null;try{closeSet()}catch(e){};tick()};
+$('sDuaSz').addEventListener('input',function(){CFG.duaSize=Math.max(60,Math.min(200,+this.value||100));window.__duaKey=null;try{if(window.__duaPrevUntil&&Date.now()<window.__duaPrevUntil)tick()}catch(e){}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Backspace'&&!/INPUT|SELECT/.test((document.activeElement||{}).tagName||'')){if($('mq').classList.contains('open')){e.preventDefault();closeMq()}else if($('set').classList.contains('open')){e.preventDefault();closeSet()}}});
 
 var API='https://ypcqnwhtevrmkapbdhko.supabase.co/functions/v1/api';
