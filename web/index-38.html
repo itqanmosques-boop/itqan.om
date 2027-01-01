@@ -91,6 +91,7 @@ html.big .note>div:last-child{font-size:min(3.6vh,2vw)!important;font-weight:800
 .cmRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cmRow span{min-width:56px;font-size:14px}.cmRow input[type=time]{width:110px}.cmRow select{flex:1;min-width:140px}
 .cmBtn{font:inherit;background:#121A2B;color:#F5F1E8;border:1px solid #2a3442;border-radius:12px;padding:10px;cursor:pointer}
 .cmPri{background:#E9C46A;color:#111;font-weight:800}
+
 </style>
 <title>ساعة إتقان</title>
 <style>
@@ -442,6 +443,20 @@ html.big .top>*{pointer-events:auto}
  .sr15{display:inline-block!important;font-size:min(1.5vw,0.85vh);font-weight:700;color:#E9C46A;line-height:1.1;margin-bottom:2px}
  #p-sunrise>span:first-child{flex-direction:column!important;align-items:flex-start!important;gap:0!important}
 }
+/* Dua screen: written text on the background only, no frames */
+.dua,.dua::before,.dua::after{background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;outline:none!important}
+.dua{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;cursor:default}
+.dua::before,.dua::after{display:none!important;content:none!important}
+.duaBrand,.duaRib,.duaSub,.duaPg{background:none!important;border:none!important;box-shadow:none!important}
+.duaBody .dLine{border:none!important;background:none!important;color:#FFFFFF;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);padding:10px 6px;font-weight:700}
+.dua .iqStrip div{background:none!important;border:none!important;box-shadow:none!important;color:#FFFFFF;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.dua .iqStrip b{color:#FFFFFF!important}
+.duaClock{background:none!important;border:none!important;box-shadow:none!important}
+.duaRib{color:#F3D88A!important;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9)!important;font-weight:800}
+.duaSub{color:#FFFFFF!important;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.duaBody .dLine{font-size:clamp(30px,7vw,64px)!important;line-height:1.6!important;font-weight:900!important}
+.duaBody .dLine .dC{font-size:.5em;font-weight:800;opacity:.95}
+.dua{min-height:86vh}
 </style>
 </head>
 <body>
