@@ -701,6 +701,7 @@ function fitDua(){var d=document.getElementById('dua');if(!d||d.hidden)return;d.
 window.addEventListener('resize',function(){try{fitDua()}catch(e){}});window.addEventListener('orientationchange',function(){setTimeout(function(){try{fitDua()}catch(e){}},300)});
 function duaRender(idx){var P=DUA_PAGES[idx];document.getElementById('duaRib').textContent='أذكار بعد الصلاة';document.getElementById('duaSub').textContent=P.t;document.getElementById('duaPg').textContent='الصفحة '+adig(idx+1)+' من '+adig(DUA_PAGES.length);
  var card=function(x){return '<div class="dCard '+(x[2]==='tri'?'tri':(x[2]||''))+'">'+x[0]+(x[1]?'<br><span class="dC">'+x[1]+'</span>':'')+'</div>'},html='',row='';P.it.forEach(function(x){if(x[2]==='tri'){row+=card(x);return}if(row){html+='<div class="triRow">'+row+'</div>';row=''}html+=card(x)});if(row)html+='<div class="triRow">'+row+'</div>';document.getElementById('duaBody').innerHTML=html;fitDua()}
+var FRI_TXT=['📖 تذكير: اقرأ سورة الكهف، فهي نورٌ ما بين الجمعتين','🚿 الاغتسال يوم الجمعة، والتطيّب ولبس أحسن الثياب','🕌 التبكير إلى المسجد والإنصات للخطبة، ومن لغا فلا جمعة له','🤲 أكثر من الصلاة والسلام على النبي ﷺ','📿 سُبْحَانَ اللهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ','📿 لا إلهَ إلَّا اللهُ وحدَه لا شريكَ له، له الملكُ وله الحمدُ وهو على كلِّ شيءٍ قديرٌ','🤲 اللهم اغفر لي ذنبي كله، دقه وجله، وأوله وآخره، وعلانيته وسره','🤲 اللهم اغفر لي ما قدمت وما أخرت، وما أسررت وما أعلنت، وما أسرفت، وما أنت أعلم به مني، أنت المقدم وأنت المؤخر، لا إله إلا أنت','⏳ ساعة الإجابة آخر ساعة بعد العصر، فاجتهد في الدعاء'];
 function tick(){
  var farMq=CFG.mq&&CFG.mq!=='off'&&MQ&&CFG.locMode!=='manual'&&loc.gps&&distKm(loc.lat,loc.lng,+MQ.lat,+MQ.lon)>5,useMq=(PV&&MQ)||(CFG.mq&&CFG.mq!=='off'&&MQ&&!farMq),LA=useMq?+MQ.lat:loc.lat,LO=useMq?+MQ.lon:loc.lng;var n=omanNow(),cc=countryCode(),M=activeMethod(),ram=isRamadan(n.date),T=compute(n.y,n.m,n.d,LA,LO,M,n.tz,ram),nowMin=n.sec/60;
  IQ=(useMq||CFG.iqSrc==='manual')?iqamaFor(T):null;inAppAlerts(n,T,IQ);try{smTick(n,T,IQ)}catch(e){}document.body.classList.toggle('full',(CFG.img||'full')==='full');
@@ -724,7 +725,14 @@ function tick(){
  if(nowMin<T.fajr)cur='isha';
  var lblTxt='المتبقي لأذان '+NAMES[next];if(IQ&&IQ[cur]!=null&&nowMin>=T[cur]&&nowMin<IQ[cur]){nextMin=IQ[cur];prevMin=T[cur];lblTxt='المتبقي لإقامة '+NAMES[cur]}
  var left=Math.max(0,Math.round(nextMin*60-n.sec)),lh=Math.floor(left/3600),lm=Math.floor(left/60)%60,ls=left%60;
- document.getElementById('nextLbl').textContent=lblTxt;try{adkCheck(n,T)}catch(e){}if(!window.__ok){window.__ok=1;try{window.ItqanNative&&ItqanNative.webOk&&ItqanNative.webOk()}catch(e){}}try{monTick(n,T,IQ,lblTxt,useMq,cur)}catch(e){}
+ document.getElementById('nextLbl').textContent=lblTxt;
+ try{var isF=n.date.getUTCDay()===5,dhL=document.querySelector('#p-dhuhr > span');
+  if(dhL&&dhL.firstChild&&dhL.firstChild.nodeType===3)dhL.firstChild.nodeValue=isF?'الجمعة':NAMES.dhuhr;
+  if(isF){if(lblTxt==='المتبقي لأذان '+NAMES.dhuhr)document.getElementById('nextLbl').textContent='المتبقي لأذان الجمعة';
+   var fk=n.y+'-'+n.m+'-'+n.d+'-'+Math.floor(n.sec/300);
+   if(window.__frK!==fk){window.__frK=fk;document.getElementById('nightT').innerHTML='<div class="nRow" style="justify-content:center;width:100%"><span style="white-space:normal;text-align:center;line-height:1.6;font-size:14px">'+FRI_TXT[Math.floor(n.sec/300)%FRI_TXT.length]+'</span></div>';}
+  }else if(window.__frK){window.__frK='';window.__ntK=null;}
+ }catch(e){}try{adkCheck(n,T)}catch(e){}if(!window.__ok){window.__ok=1;try{window.ItqanNative&&ItqanNative.webOk&&ItqanNative.webOk()}catch(e){}}try{monTick(n,T,IQ,lblTxt,useMq,cur)}catch(e){}
  document.getElementById('cd').textContent=(lh?p2(lh)+':':'')+p2(lm)+':'+p2(ls);
  var frac=Math.min(1,Math.max(0,(nowMin-prevMin)/(nextMin-prevMin)));
  document.getElementById('arc').setAttribute('stroke-dasharray',(691*frac).toFixed(1)+' 691');(function(){var rg=document.querySelector('.ring'),big=document.documentElement.classList.contains('big'),on=big&&/لإقامة/.test(lblTxt)&&left<=60&&left>=0;rg.classList.toggle('iqcd',on);
